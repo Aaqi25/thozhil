@@ -1,16 +1,14 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { Plus, Search, BookOpen, Trash2 } from 'lucide-react';
+import { Plus, Search } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
-import { Table } from '../components/ui/Table';
-import { Spinner } from '../components/ui/Spinner';
 import { Modal } from '../components/ui/Modal';
 import { EmptyState } from '../components/ui/EmptyState';
 
 export const QuestionBank = () => {
-  const { interviews, templates, addQuestionToBank, loading } = useApp();
+  const { interviews, templates, addQuestionToBank } = useApp();
   const [categoryFilter, setCategoryFilter] = useState('ALL');
   const [difficultyFilter, setDifficultyFilter] = useState('ALL');
   const [search, setSearch] = useState('');
@@ -72,12 +70,12 @@ export const QuestionBank = () => {
   const categories = ['ALL', 'React', 'System Design', 'JavaScript', 'Web Performance', 'Security', 'Architecture', 'Communication'];
 
   return (
-    <div className="space-y-6 flex-1 flex flex-col text-left font-sans text-slate-900">
+    <div className="space-y-6 flex-1 flex flex-col text-left font-sans text-ink">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-line">
         <div>
-          <h1 className="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">Question Library</h1>
-          <p className="text-xs text-slate-500 mt-0.5">Standard technical evaluation questions categorized by skills and difficulty.</p>
+          <h1 className="text-xl md:text-2xl font-semibold text-ink tracking-tight">Question Library</h1>
+          <p className="text-xs text-muted mt-0.5">Standard technical evaluation questions categorized by skills and difficulty.</p>
         </div>
         <Button
           onClick={() => setModalOpen(true)}
@@ -90,17 +88,17 @@ export const QuestionBank = () => {
       </div>
 
       {/* Filters Area */}
-      <div className="bg-white rounded-xl border border-slate-200 p-4 space-y-3 select-none shadow-xs">
+      <div className="bg-white/75 rounded-xl border border-line p-4 space-y-3 select-none">
         {/* Categories horizontal pill bar */}
         <div className="flex items-center space-x-1.5 overflow-x-auto pb-1">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setCategoryFilter(cat)}
-              className={`px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-all border ${
+              className={`px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors border ${
                 cat === categoryFilter
-                  ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
-                  : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                  ? 'bg-brand text-white border-brand '
+                  : 'bg-white/75 border-line text-body hover:text-ink hover:bg-rail/60'
               }`}
             >
               {cat === 'ALL' ? 'All Categories' : cat}
@@ -109,20 +107,20 @@ export const QuestionBank = () => {
         </div>
 
         {/* Difficulty and search box */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-100">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-line">
           <div className="relative w-full sm:w-72">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-muted absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Search question prompts..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full bg-white border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 transition-all"
+              className="w-full glass-card rounded-control pl-8 pr-3 py-1.5 text-xs text-ink placeholder:text-muted focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition-colors"
             />
           </div>
 
           <div className="flex items-center space-x-2">
-            <span className="text-xs text-slate-500 font-medium">Difficulty:</span>
+            <span className="text-xs text-muted font-medium">Difficulty:</span>
             <div className="flex space-x-1">
               {['ALL', 'Easy', 'Medium', 'Hard'].map((diff) => (
                 <button
@@ -130,8 +128,8 @@ export const QuestionBank = () => {
                   onClick={() => setDifficultyFilter(diff)}
                   className={`text-xs font-semibold px-2.5 py-1 rounded-lg transition-colors border ${
                     diff === difficultyFilter
-                      ? 'bg-slate-900 text-white border-slate-900'
-                      : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                      ? 'border-brand/25 bg-tint-strong text-brand-deep'
+                      : 'bg-white/70 text-body border-line hover:bg-tint'
                   }`}
                 >
                   {diff}
@@ -151,9 +149,9 @@ export const QuestionBank = () => {
           onAction={() => setModalOpen(true)}
         />
       ) : (
-        <div className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+        <div className="bg-white/75 rounded-xl border border-line overflow-hidden">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50/90 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500 select-none">
+            <thead className="bg-rail/60 border-b border-line text-[11px] font-semibold text-muted select-none">
               <tr>
                 <th className="px-5 py-3">Question Prompt</th>
                 <th className="px-5 py-3">Skill Category</th>
@@ -161,23 +159,23 @@ export const QuestionBank = () => {
                 <th className="px-5 py-3">Origin Assessment</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-line">
               {filteredQuestions.map((q, idx) => (
-                <tr key={q.id || idx} className="hover:bg-slate-50/70 transition-colors">
+                <tr key={q.id || idx} className="hover:bg-rail/70 transition-colors">
                   <td className="px-5 py-3.5 max-w-lg">
-                    <span className="font-medium text-slate-900 leading-relaxed block">{q.text}</span>
+                    <span className="font-medium text-ink leading-relaxed block">{q.text}</span>
                   </td>
                   <td className="px-5 py-3.5">
                     <Badge variant="secondary" size="xs">{q.category}</Badge>
                   </td>
                   <td className="px-5 py-3.5">
                     <span className={`font-semibold ${
-                      q.difficulty === 'Hard' ? 'text-red-600' : q.difficulty === 'Medium' ? 'text-blue-600' : 'text-emerald-600'
+                      q.difficulty === 'Hard' ? 'text-danger' : q.difficulty === 'Medium' ? 'text-brand' : 'text-success'
                     }`}>
                       {q.difficulty}
                     </span>
                   </td>
-                  <td className="px-5 py-3.5 text-slate-500">
+                  <td className="px-5 py-3.5 text-muted">
                     {q.interviewTitle || 'Standard Bank'}
                   </td>
                 </tr>
@@ -196,22 +194,22 @@ export const QuestionBank = () => {
       >
         <form onSubmit={handleSubmit(handleAddQuestion)} className="space-y-4 text-left">
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700 block">Question Prompt</label>
+            <label className="text-xs font-semibold text-body block">Question Prompt</label>
             <textarea
               rows={3}
               {...register('text', { required: 'Question prompt is required' })}
               placeholder="e.g. Describe the trade-offs between optimistic UI updates and server-verified state..."
-              className="w-full bg-white border border-slate-200 rounded-lg p-2.5 text-xs text-slate-900 focus:outline-none focus:border-blue-600"
+              className="w-full glass-card rounded-control p-2.5 text-xs text-ink focus:outline-none focus:border-brand"
             />
-            {errors.text && <span className="text-[11px] text-red-600 font-medium">{errors.text.message}</span>}
+            {errors.text && <span className="text-[11px] text-danger font-medium">{errors.text.message}</span>}
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-700 block">Category</label>
+              <label className="text-xs font-semibold text-body block">Category</label>
               <select
                 {...register('category')}
-                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-600"
+                className="w-full glass-card rounded-control px-3 py-2 text-xs text-ink focus:outline-none focus:border-brand"
               >
                 <option value="React">React</option>
                 <option value="System Design">System Design</option>
@@ -224,10 +222,10 @@ export const QuestionBank = () => {
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-700 block">Difficulty</label>
+              <label className="text-xs font-semibold text-body block">Difficulty</label>
               <select
                 {...register('difficulty')}
-                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-600"
+                className="w-full glass-card rounded-control px-3 py-2 text-xs text-ink focus:outline-none focus:border-brand"
               >
                 <option value="Easy">Easy</option>
                 <option value="Medium">Medium</option>
@@ -236,7 +234,7 @@ export const QuestionBank = () => {
             </div>
           </div>
 
-          <div className="flex items-center justify-end space-x-2 pt-3 border-t border-slate-100">
+          <div className="flex items-center justify-end space-x-2 pt-3 border-t border-line">
             <Button
               type="button"
               variant="outline"

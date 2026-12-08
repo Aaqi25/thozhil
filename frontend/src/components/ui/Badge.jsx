@@ -1,5 +1,33 @@
 import React from 'react';
 
+const VARIANTS = {
+  primary: 'bg-tint-strong text-brand-deep border-brand/20',
+  secondary: 'bg-tint text-body border-line',
+  success: 'bg-success/10 text-success border-success/25',
+  warning: 'bg-warning/10 text-warning border-warning/25',
+  danger: 'bg-danger/10 text-danger border-danger/25',
+  info: 'bg-tint text-brand-deep border-brand/20',
+  live: 'bg-tint-strong text-brand-deep border-brand/20',
+  neutral: 'bg-white/75 text-muted border-line',
+};
+
+const DOTS = {
+  primary: 'bg-brand',
+  secondary: 'bg-muted',
+  success: 'bg-success',
+  warning: 'bg-warning',
+  danger: 'bg-danger',
+  info: 'bg-brand',
+  live: 'bg-brand',
+  neutral: 'bg-muted',
+};
+
+const SIZES = {
+  xs: 'gap-1 px-2 py-0.5 text-[10px]',
+  sm: 'gap-1.5 px-2.5 py-0.5 text-xs',
+  md: 'gap-1.5 px-3 py-1 text-xs font-medium',
+};
+
 export const Badge = ({
   children,
   variant = 'primary',
@@ -8,44 +36,14 @@ export const Badge = ({
   icon: Icon = null,
   className = '',
 }) => {
-  const baseStyles = 'inline-flex items-center font-medium rounded-full border select-none';
-  
-  const variants = {
-    primary: 'bg-blue-50 text-blue-700 border-blue-200',
-    secondary: 'bg-slate-100 text-slate-700 border-slate-200',
-    success: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-    warning: 'bg-amber-50 text-amber-800 border-amber-200',
-    danger: 'bg-red-50 text-red-800 border-red-200',
-    info: 'bg-sky-50 text-sky-800 border-sky-200',
-    live: 'bg-blue-50 text-blue-700 border-blue-200',
-    neutral: 'bg-slate-50 text-slate-600 border-slate-200',
-  };
-
-  const dotColors = {
-    primary: 'bg-blue-600',
-    secondary: 'bg-slate-500',
-    success: 'bg-emerald-600',
-    warning: 'bg-amber-600',
-    danger: 'bg-red-600',
-    info: 'bg-sky-600',
-    live: 'bg-blue-600',
-    neutral: 'bg-slate-400',
-  };
-
-  const sizes = {
-    xs: 'px-2 py-0.5 text-[10px] gap-1',
-    sm: 'px-2.5 py-0.5 text-xs gap-1.5',
-    md: 'px-3 py-1 text-xs gap-1.5 font-medium',
-  };
-
   return (
-    <span className={`${baseStyles} ${variants[variant] || variants.primary} ${sizes[size] || sizes.sm} ${className}`}>
-      {dot && (
-        <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dotColors[variant] || dotColors.primary}`} />
-      )}
-      {Icon && (
-        <Icon className="w-3 h-3 shrink-0" />
-      )}
+    <span
+      className={`inline-flex select-none items-center rounded-md border font-medium ${
+        VARIANTS[variant] || VARIANTS.primary
+      } ${SIZES[size] || SIZES.sm} ${className}`}
+    >
+      {dot && <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${DOTS[variant] || DOTS.primary}`} />}
+      {Icon && <Icon className="h-3 w-3 shrink-0" />}
       <span>{children}</span>
     </span>
   );

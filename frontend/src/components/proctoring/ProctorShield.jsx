@@ -332,27 +332,27 @@ export const ProctorShield = ({
   return (
     <>
       {/* 1. Top Proctoring Active Status HUD */}
-      <div className="fixed top-2 left-1/2 -translate-x-1/2 z-40 bg-slate-900/90 backdrop-blur-md border border-slate-700/80 px-4 py-1.5 rounded-full shadow-lg flex items-center space-x-3 text-xs text-white select-none pointer-events-none">
-        <div className="flex items-center space-x-1.5 text-emerald-400 font-semibold">
-          <ShieldCheck className="w-4 h-4 text-emerald-400" />
+      <div className="fixed top-2 left-1/2 -translate-x-1/2 z-40 bg-ink/90 backdrop-blur-md border border-line/80 px-4 py-1.5 rounded-full shadow-float flex items-center space-x-3 text-xs text-white select-none pointer-events-none">
+        <div className="flex items-center space-x-1.5 text-success font-semibold">
+          <ShieldCheck className="w-4 h-4 text-success" />
           <span>SEA Proctoring Active</span>
         </div>
 
-        <span className="text-slate-600">|</span>
+        <span className="text-body">|</span>
 
-        <div className="flex items-center space-x-1 text-slate-300">
-          <Monitor className="w-3.5 h-3.5 text-blue-400" />
+        <div className="flex items-center space-x-1 text-muted">
+          <Monitor className="w-3.5 h-3.5 text-brand" />
           <span>Screen Monitored</span>
         </div>
 
-        <span className="text-slate-600">|</span>
+        <span className="text-body">|</span>
 
         <div className="flex items-center space-x-1 font-mono">
-          <span className="text-slate-400">Violations:</span>
-          <span className={`font-bold px-1.5 py-0.2 rounded ${
-            violationCount === 0 ? 'bg-emerald-950 text-emerald-300' :
-            violationCount === 1 ? 'bg-amber-950 text-amber-300' :
-            'bg-red-950 text-red-300 animate-pulse'
+          <span className="text-muted">Violations:</span>
+          <span className={`font-semibold px-1.5 py-0.5 rounded ${
+            violationCount === 0 ? 'bg-success/10 text-success' :
+            violationCount === 1 ? 'bg-warning/15 text-warning' :
+            'bg-danger/15 text-danger'
           }`}>
             {violationCount} / {maxViolations}
           </span>
@@ -361,30 +361,30 @@ export const ProctorShield = ({
 
       {/* 2. Floating shortcut/cheat attempt notice */}
       {shortcutWarning && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-red-600 text-white px-4 py-2.5 rounded-xl shadow-xl flex items-center space-x-2 text-xs font-semibold animate-slideUp">
-          <AlertTriangle className="w-4 h-4 text-amber-200 shrink-0" />
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-danger text-white px-4 py-2.5 rounded-xl shadow-float flex items-center space-x-2 text-xs font-semibold">
+          <AlertTriangle className="w-4 h-4 text-white shrink-0" />
           <span>{shortcutWarning}</span>
         </div>
       )}
 
       {/* 3. Strict Fullscreen Exit Warning Modal */}
       {fullscreenWarning && !isPermanentlyBlocked && (
-        <div className="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4 text-left select-none">
-          <div className="bg-white rounded-xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4 text-center">
-            <div className="w-12 h-12 rounded-xl bg-slate-100 text-slate-700 border border-slate-200 mx-auto flex items-center justify-center shadow-xs">
+        <div className="fixed inset-0 z-50 bg-ink/75 backdrop-blur-xs flex items-center justify-center p-4 text-left select-none">
+          <div className="glass-overlay rounded-card max-w-md w-full p-6 space-y-4 text-center">
+            <div className="w-12 h-12 rounded-xl bg-tint text-body border border-line mx-auto flex items-center justify-center">
               <Maximize2 className="w-6 h-6" />
             </div>
 
             <div className="space-y-1">
-              <h3 className="text-base font-bold text-slate-900">Fullscreen Required</h3>
-              <p className="text-xs text-slate-500 leading-relaxed">
+              <h3 className="text-base font-semibold text-ink">Fullscreen Required</h3>
+              <p className="text-xs text-muted leading-relaxed">
                 This assessment requires a continuous full-screen session to maintain examination integrity.
               </p>
             </div>
 
-            <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-600 text-left space-y-1">
-              <span className="font-semibold text-slate-800 block">Proctoring Rule:</span>
-              <span className="text-[11px] block text-slate-500">Exiting fullscreen or switching windows is monitored and logged as a session infraction.</span>
+            <div className="p-3 bg-rail/60 border border-line rounded-lg text-xs text-body text-left space-y-1">
+              <span className="font-semibold text-ink block">Proctoring Rule:</span>
+              <span className="text-[11px] block text-muted">Exiting fullscreen or switching windows is monitored and logged as a session infraction.</span>
             </div>
 
             <Button
@@ -402,53 +402,53 @@ export const ProctorShield = ({
 
       {/* 4. Tab Switch / Window Blur 20-Second Return Countdown Modal */}
       {isTabViolated && !isPermanentlyBlocked && (
-        <div className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 text-left select-none animate-fadeIn">
-          <div className="bg-white rounded-xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 space-y-5 text-center animate-slideUp">
+        <div className="fixed inset-0 z-50 bg-ink/75 backdrop-blur-sm flex items-center justify-center p-4 text-left select-none">
+          <div className="glass-overlay rounded-card max-w-md w-full p-6 space-y-5 text-center">
             
             {/* Top Icon & Status Pill */}
             <div className="flex flex-col items-center space-y-2">
-              <div className="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 border border-amber-200/80 flex items-center justify-center shadow-xs">
-                <ShieldAlert className="w-6 h-6 text-amber-600" />
+              <div className="w-12 h-12 rounded-xl bg-warning/10 text-warning border border-warning/25 flex items-center justify-center">
+                <ShieldAlert className="w-6 h-6 text-warning" />
               </div>
-              <div className="inline-flex items-center space-x-1.5 bg-amber-50 text-amber-800 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border border-amber-200">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+              <div className="inline-flex items-center space-x-1.5 bg-warning/10 text-warning px-2.5 py-0.5 rounded-full text-[11px] font-semibold border border-warning/25">
+                <span className="w-1.5 h-1.5 rounded-full bg-warning" />
                 <span>Security Notice • Strike {violationCount} of {maxViolations}</span>
               </div>
             </div>
 
             {/* Title & Description */}
             <div className="space-y-1.5">
-              <h2 className="text-lg font-bold text-slate-900 tracking-tight">
+              <h2 className="text-lg font-semibold text-ink tracking-tight">
                 Assessment Window Unfocused
               </h2>
-              <p className="text-xs text-slate-500 leading-relaxed max-w-sm mx-auto">
+              <p className="text-xs text-muted leading-relaxed max-w-sm mx-auto">
                 A browser tab switch or window blur event was detected. Please confirm your return to keep your assessment active.
               </p>
             </div>
 
             {/* Grace Period Timer Container */}
-            <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-2.5 text-left">
+            <div className="p-4 bg-rail/60 border border-line rounded-lg space-y-2.5 text-left">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-700 flex items-center space-x-1.5">
-                  <Clock className="w-4 h-4 text-slate-500" />
+                <span className="text-xs font-semibold text-body flex items-center space-x-1.5">
+                  <Clock className="w-4 h-4 text-muted" />
                   <span>Return Grace Window</span>
                 </span>
-                <span className="text-sm font-bold font-mono text-slate-900">
+                <span className="text-sm font-semibold font-mono text-ink">
                   00:{secondsRemaining < 10 ? `0${secondsRemaining}` : secondsRemaining}
                 </span>
               </div>
 
               {/* Clean Progress Meter */}
-              <div className="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+              <div className="w-full bg-line rounded-full h-1.5 overflow-hidden">
                 <div 
-                  className={`h-full rounded-full transition-all duration-1000 ${
-                    secondsRemaining > 10 ? 'bg-amber-500' : 'bg-red-500'
+                  className={`h-full rounded-full transition-colors duration-1000 ${
+                    secondsRemaining > 10 ? 'bg-warning' : 'bg-danger'
                   }`}
                   style={{ width: `${(secondsRemaining / returnTimeoutSeconds) * 100}%` }}
                 />
               </div>
 
-              <p className="text-[11px] text-slate-500 leading-normal">
+              <p className="text-[11px] text-muted leading-normal">
                 Click below to resume your assessment. If the countdown expires or if 3 cumulative strikes are recorded, your assessment will be submitted automatically.
               </p>
             </div>
@@ -460,11 +460,11 @@ export const ProctorShield = ({
                   key={s}
                   className={`flex items-center space-x-1.5 px-3 py-1 rounded text-[11px] border ${
                     s <= violationCount
-                      ? 'bg-amber-50 text-amber-900 border-amber-300 font-semibold'
-                      : 'bg-slate-50 text-slate-400 border-slate-200'
+                      ? 'bg-warning/10 text-warning border-warning/30 font-semibold'
+                      : 'bg-rail/60 text-muted border-line'
                   }`}
                 >
-                  <span className={`w-1.5 h-1.5 rounded-full ${s <= violationCount ? 'bg-amber-600' : 'bg-slate-300'}`} />
+                  <span className={`w-1.5 h-1.5 rounded-full ${s <= violationCount ? 'bg-warning' : 'bg-line'}`} />
                   <span>Strike {s}</span>
                 </div>
               ))}
@@ -475,7 +475,7 @@ export const ProctorShield = ({
               onClick={handleAcknowledgeReturn}
               variant="primary"
               size="md"
-              className="w-full font-semibold shadow-xs"
+              className="w-full font-semibold"
               icon={CheckCircle2}
             >
               Resume Assessment ({secondsRemaining}s)
@@ -486,29 +486,29 @@ export const ProctorShield = ({
 
       {/* 5. Permanent Disqualification & Lock Barrier */}
       {isPermanentlyBlocked && (
-        <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 text-left select-none">
-          <div className="bg-white rounded-xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 space-y-5 text-center">
-            <div className="w-12 h-12 rounded-xl bg-red-50 text-red-600 border border-red-200 mx-auto flex items-center justify-center shadow-xs">
+        <div className="fixed inset-0 z-50 bg-ink/85 backdrop-blur-sm flex items-center justify-center p-4 text-left select-none">
+          <div className="glass-overlay rounded-card max-w-md w-full p-6 space-y-5 text-center">
+            <div className="w-12 h-12 rounded-xl bg-danger/10 text-danger border border-danger/25 mx-auto flex items-center justify-center">
               <XOctagon className="w-6 h-6" />
             </div>
 
             <div className="space-y-1.5">
-              <h2 className="text-lg font-bold text-slate-900 tracking-tight">
+              <h2 className="text-lg font-semibold text-ink tracking-tight">
                 Assessment Locked & Submitted
               </h2>
-              <p className="text-xs text-slate-500 leading-relaxed">
+              <p className="text-xs text-muted leading-relaxed">
                 Your examination session was concluded due to multiple proctoring infractions.
               </p>
             </div>
 
-            <div className="p-3.5 bg-red-50 border border-red-200 rounded-lg text-left space-y-1 text-xs">
-              <span className="font-semibold text-red-900 block">Infraction Summary:</span>
-              <p className="text-red-700 text-[11px] leading-relaxed">
+            <div className="p-3.5 bg-danger/10 border border-danger/25 rounded-lg text-left space-y-1 text-xs">
+              <span className="font-semibold text-danger block">Infraction Summary:</span>
+              <p className="text-danger text-[11px] leading-relaxed">
                 {blockReason || 'Maximum allowable tab switch limit exceeded (3/3 strikes).'}
               </p>
             </div>
 
-            <p className="text-[11px] text-slate-400 text-left">
+            <p className="text-[11px] text-muted text-left">
               Session incident metadata and monitoring logs have been compiled for evaluator review.
             </p>
 

@@ -392,7 +392,7 @@ export const useLiveInterviewSession = ({
     // Append candidate message to transcript locally
     const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
     const displayMessage = code 
-      ? `${rawAnswer ? rawAnswer + '\n\n' : ''}💻 [Submitted ${language || 'Code'} Solution]:\n\`\`\`${language || 'javascript'}\n${code}\n\`\`\``
+      ? `${rawAnswer ? rawAnswer + '\n\n' : ''}[Submitted ${language || 'Code'} Solution]:\n\`\`\`${language || 'javascript'}\n${code}\n\`\`\``
       : rawAnswer;
 
     setTranscripts((prev) => [

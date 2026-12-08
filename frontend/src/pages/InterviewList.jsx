@@ -1,20 +1,17 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { 
-  Video, 
   Plus, 
   Search, 
   BookOpen, 
   Trash2, 
   Clock, 
   Users,
-  Briefcase,
   Pencil
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
-import { Spinner } from '../components/ui/Spinner';
 import { BrandLoader } from '../components/common/BrandLoader';
 import { EmptyState } from '../components/ui/EmptyState';
 import { EditInterviewModal } from '../components/interview/EditInterviewModal';
@@ -46,12 +43,12 @@ export const InterviewList = () => {
   });
 
   return (
-    <div className="space-y-6 flex-1 flex flex-col text-left font-sans text-slate-900">
+    <div className="space-y-6 flex-1 flex flex-col text-left font-sans text-ink">
       {/* Header Panel */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-line">
         <div>
-          <h1 className="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">Assessments & Positions</h1>
-          <p className="text-xs text-slate-500 mt-0.5">Configure live and recorded evaluation pipelines for technical hiring roles.</p>
+          <h1 className="text-xl md:text-2xl font-semibold text-ink tracking-tight">Assessments & Positions</h1>
+          <p className="text-xs text-muted mt-0.5">Configure live and recorded evaluation pipelines for technical hiring roles.</p>
         </div>
         <Button
           onClick={() => navigate('/recruiter/interviews/new')}
@@ -66,7 +63,7 @@ export const InterviewList = () => {
       {/* Filter & Search Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 select-none">
         {/* Category Tabs */}
-        <div className="flex items-center space-x-1 bg-slate-100 p-1 rounded-lg border border-slate-200/80 self-start">
+        <div className="flex items-center space-x-1 bg-tint p-1 rounded-lg border border-line/80 self-start">
           {[
             { id: 'ALL', label: 'All Positions' },
             { id: 'Active', label: 'Active' },
@@ -77,8 +74,8 @@ export const InterviewList = () => {
               onClick={() => setFilter(tab.id)}
               className={`px-3 py-1 rounded-md text-xs font-medium transition-colors ${
                 filter === tab.id
-                  ? 'bg-white text-slate-900 shadow-xs border border-slate-200/80 font-semibold'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white/75 text-ink  border border-line/80 font-semibold'
+                  : 'text-body hover:text-ink'
               }`}
             >
               {tab.label}
@@ -88,13 +85,13 @@ export const InterviewList = () => {
 
         {/* Search Box */}
         <div className="relative w-full sm:w-72">
-          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-3.5 h-3.5 text-muted absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search roles or departments..."
-            className="w-full bg-white border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600"
+            className="w-full glass-card rounded-control pl-8 pr-3 py-1.5 text-xs text-ink placeholder:text-muted focus:outline-none focus:border-brand"
           />
         </div>
       </div>
@@ -128,15 +125,15 @@ export const InterviewList = () => {
             return (
               <div 
                 key={int.id} 
-                className="bg-white rounded-xl border border-slate-200 hover:border-slate-300 shadow-xs transition-all duration-200 flex flex-col justify-between group overflow-hidden"
+                className="bg-white/75 rounded-xl border border-line hover:border-line transition-colors duration-200 flex flex-col justify-between group overflow-hidden"
               >
                 <div className="p-5 space-y-3">
                   <div className="flex items-start justify-between gap-2">
                     <div className="space-y-0.5 text-left min-w-0">
-                      <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider block truncate">
+                      <span className="text-[10px] font-semibold text-muted block truncate">
                         {int.department || 'Engineering'}
                       </span>
-                      <h3 className="text-sm font-bold text-slate-900 tracking-tight leading-snug truncate group-hover:text-blue-600 transition-colors">
+                      <h3 className="text-sm font-semibold text-ink tracking-tight leading-snug truncate group-hover:text-brand transition-colors">
                         {int.title || int.jobRole}
                       </h3>
                     </div>
@@ -145,44 +142,44 @@ export const InterviewList = () => {
                     </Badge>
                   </div>
 
-                  <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-muted line-clamp-2 leading-relaxed">
                     {int.description || `Technical evaluation pipeline for ${int.jobRole || int.title}.`}
                   </p>
 
-                  <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] text-slate-600">
+                  <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] text-body">
                     <Badge variant={isLive ? 'live' : 'secondary'} size="xs">
                       {isLive ? 'Live Interview' : 'Recorded Assessment'}
                     </Badge>
                     <span>•</span>
                     <span className="flex items-center space-x-1">
-                      <BookOpen className="w-3 h-3 text-slate-400" />
+                      <BookOpen className="w-3 h-3 text-muted" />
                       <span>{questionCount} Questions</span>
                     </span>
                     <span>•</span>
                     <span className="flex items-center space-x-1">
-                      <Clock className="w-3 h-3 text-slate-400" />
+                      <Clock className="w-3 h-3 text-muted" />
                       <span>{duration}m</span>
                     </span>
                   </div>
                 </div>
 
-                <div className="px-5 py-3.5 bg-slate-50/50 border-t border-slate-100 flex items-center justify-between">
-                  <div className="flex items-center space-x-1.5 text-xs text-slate-500 font-medium">
-                    <Users className="w-3.5 h-3.5 text-blue-500" />
+                <div className="px-5 py-3.5 bg-rail/60 border-t border-line flex items-center justify-between">
+                  <div className="flex items-center space-x-1.5 text-xs text-muted font-medium">
+                    <Users className="w-3.5 h-3.5 text-brand" />
                     <span>{assignedCount} {assignedCount === 1 ? 'candidate' : 'candidates'}</span>
                   </div>
 
                   <div className="flex items-center space-x-2">
                     <button
                       onClick={() => setEditingInterview(int)}
-                      className="p-1.5 text-slate-400 hover:text-blue-600 rounded-lg hover:bg-white transition-colors"
+                      className="p-1.5 text-muted hover:text-brand rounded-lg hover:bg-tint transition-colors"
                       title="Edit assessment"
                     >
                       <Pencil className="w-3.5 h-3.5" />
                     </button>
                     <button
                       onClick={() => deleteInterview(int.id)}
-                      className="p-1.5 text-slate-400 hover:text-red-600 rounded-lg hover:bg-white transition-colors"
+                      className="p-1.5 text-muted hover:text-danger rounded-lg hover:bg-tint transition-colors"
                       title="Delete assessment"
                     >
                       <Trash2 className="w-3.5 h-3.5" />

@@ -16,21 +16,54 @@ import {
   ChevronUp,
   Search,
   ExternalLink,
-  ShieldCheck,
-  CheckCircle2,
   LogOut,
-  User,
-  AlertTriangle,
-  Sparkles,
   Code2,
   FileCheck2,
-  Layers
+  Layers,
+  Briefcase,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useAuth } from '../../context/AuthContext';
 import { Button } from '../ui/Button';
 import { Modal } from '../ui/Modal';
 import { CommandPalette } from '../common/CommandPalette';
+import { ModelsDropdown } from '../navigation/ModelsDropdown';
+
+const NAV_GROUPS = [
+  {
+    label: 'Products',
+    items: [
+      { name: 'Command center', path: '/recruiter', icon: LayoutGrid },
+      { name: 'Job portal', path: '/job-portal', icon: Briefcase },
+      { name: 'Resume screener', path: '/recruiter/resume-screener', icon: FileCheck2 },
+      { name: 'Video interviews', path: '/recruiter/interviews', icon: Video },
+      { name: 'Coding assessments', path: '/recruiter/coding-assessments', icon: Code2 },
+      { name: 'Project analysis', path: '/recruiter/intern-logs', icon: FileText },
+    ],
+  },
+  {
+    label: 'Candidates',
+    items: [
+      { name: 'Candidate pool', path: '/recruiter/candidates', icon: Users },
+      { name: 'Question library', path: '/recruiter/questions', icon: Folder },
+      { name: 'Templates', path: '/recruiter/templates', icon: Layers },
+    ],
+  },
+  {
+    label: 'Insights',
+    items: [
+      { name: 'Analytics', path: '/recruiter/analytics', icon: TrendingUp },
+      { name: 'Settings', path: '/recruiter/settings', icon: Settings },
+    ],
+  },
+];
+
+const TOAST_TONE = {
+  success: 'border-l-success',
+  danger: 'border-l-danger',
+  warning: 'border-l-warning',
+  primary: 'border-l-brand',
+};
 
 export const DashboardLayout = ({ children }) => {
   const { toasts, dismissToast, showToast } = useApp();
@@ -47,7 +80,6 @@ export const DashboardLayout = ({ children }) => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Close account popover when clicking outside
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (accountMenuRef.current && !accountMenuRef.current.contains(e.target)) {
@@ -58,7 +90,6 @@ export const DashboardLayout = ({ children }) => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // Keyboard shortcut listener for Command Palette (⌘K / Ctrl+K)
   useEffect(() => {
     const handleKeyDown = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
@@ -73,17 +104,17 @@ export const DashboardLayout = ({ children }) => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Real user details from Auth Context
   const userName = user?.name || 'Recruiter Admin';
   const userEmail = user?.email || 'recruiter@thozhil.local';
   const userRole = user?.role || 'Recruiter Admin';
-  const userInitials = userName
-    .split(' ')
-    .filter(Boolean)
-    .map((n) => n[0])
-    .join('')
-    .substring(0, 2)
-    .toUpperCase() || 'RA';
+  const userInitials =
+    userName
+      .split(' ')
+      .filter(Boolean)
+      .map((n) => n[0])
+      .join('')
+      .substring(0, 2)
+      .toUpperCase() || 'RA';
 
   const handleConfirmLogout = async () => {
     try {
@@ -91,7 +122,7 @@ export const DashboardLayout = ({ children }) => {
       await logout();
       setLogoutModalOpen(false);
       setAccountMenuOpen(false);
-      showToast('Returned to Thozhil Home.', 'primary');
+      showToast('Returned to Thozhil home.', 'primary');
       navigate('/', { replace: true });
     } catch (err) {
       showToast(err.message || 'Unable to sign out. Please try again.', 'danger');
@@ -100,126 +131,91 @@ export const DashboardLayout = ({ children }) => {
     }
   };
 
-  const navGroups = [
-    {
-      label: 'PRODUCT MODULES',
-      items: [
-        { name: 'Command Center', path: '/recruiter', icon: LayoutGrid },
-        { name: 'Seek Thozhil - Job Seeking Platform', path: '/job-portal', icon: Briefcase },
-        { name: 'AI Resume Screener', path: '/recruiter/resume-screener', icon: FileCheck2 },
-        { name: 'AI Video Interviewer', path: '/recruiter/interviews', icon: Video },
-        { name: 'AI Coding Interviewer', path: '/recruiter/coding-assessments', icon: Code2 },
-        { name: 'AI Project Analyser', path: '/recruiter/intern-logs', icon: FileText },
-      ]
-    },
-    {
-      label: 'CANDIDATE MANAGEMENT',
-      items: [
-        { name: 'Candidates Pool', path: '/recruiter/candidates', icon: Users },
-        { name: 'Question Library', path: '/recruiter/questions', icon: Folder },
-        { name: 'Templates', path: '/recruiter/templates', icon: Layers },
-      ]
-    },
-    {
-      label: 'INSIGHTS & SYSTEM',
-      items: [
-        { name: 'Analytics', path: '/recruiter/analytics', icon: TrendingUp },
-        { name: 'Settings', path: '/recruiter/settings', icon: Settings },
-      ]
-    }
-  ];
+  const isItemActive = (path) =>
+    path === '/recruiter' ? location.pathname === '/recruiter' : location.pathname.startsWith(path);
 
   return (
-    <div className="flex h-screen bg-slate-50 font-sans text-slate-900 overflow-hidden selection:bg-blue-100 selection:text-blue-900">
-      {/* Toast Alert Pane Overlay */}
-      <div className="fixed top-5 right-5 z-50 flex flex-col space-y-2 pointer-events-none max-w-sm w-full">
+    <div className="flex h-screen overflow-hidden font-sans text-ink relative z-10">
+      <div className="pointer-events-none fixed right-5 top-5 z-50 flex w-full max-w-sm flex-col gap-2">
         {toasts.map((toast) => (
           <div
             key={toast.id}
             onClick={() => dismissToast(toast.id)}
-            className={`pointer-events-auto p-3.5 rounded-xl border shadow-lg cursor-pointer transform transition-all duration-200 flex items-start space-x-3 bg-white ${
-              toast.type === 'success'
-                ? 'border-emerald-200 text-emerald-950'
-                : toast.type === 'danger'
-                  ? 'border-red-200 text-red-950'
-                  : toast.type === 'warning'
-                    ? 'border-amber-200 text-amber-950'
-                    : 'border-blue-200 text-blue-950'
+            className={`pointer-events-auto flex items-start gap-3 rounded-card border border-line border-l-4 bg-white/75 p-3.5 shadow-float backdrop-blur-xl ${
+              TOAST_TONE[toast.type] || TOAST_TONE.primary
             }`}
           >
-            <div className="flex-1 text-xs font-semibold">{toast.message}</div>
-            <button className="text-slate-400 hover:text-slate-600 focus:outline-none text-xs leading-none">✕</button>
+            <div className="flex-1 text-xs font-medium text-ink">{toast.message}</div>
+            <button className="text-muted transition-colors hover:text-ink" aria-label="Dismiss">
+              <X className="h-3.5 w-3.5" />
+            </button>
           </div>
         ))}
       </div>
 
-      {/* Desktop Enterprise Sidebar */}
+      {/* Desktop sidebar */}
       <aside
-        className={`hidden md:flex flex-col border-r border-slate-800/80 bg-[#0B1120] text-slate-200 transition-all duration-200 select-none z-20 relative shrink-0 ${
-          sidebarCollapsed ? 'w-16' : 'w-60'
+        className={`relative z-20 hidden shrink-0 select-none flex-col border-r border-line bg-rail/70 backdrop-blur-xl transition-[width] duration-200 md:flex ${
+          sidebarCollapsed ? 'w-16' : 'w-64'
         }`}
       >
-        {/* Brand & Workspace Header */}
-        <div className="h-14 px-3.5 border-b border-slate-800/80 flex items-center justify-between shrink-0">
+        <div className="flex h-16 shrink-0 items-center justify-between border-b border-line px-3">
           {!sidebarCollapsed ? (
-            <Link to="/recruiter" className="flex items-center space-x-2.5 group">
-              <div className="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center font-black text-xs shadow-xs group-hover:bg-blue-500 transition-colors">
+            <Link to="/recruiter" className="flex items-center gap-2.5">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-xs font-semibold text-white">
                 TZ
               </div>
               <div className="flex flex-col text-left">
-                <span className="font-extrabold text-sm tracking-tight text-white leading-tight">
-                  THOZHIL
-                </span>
-                <span className="text-[10px] font-medium text-slate-400">
-                  Unified Platform
-                </span>
+                <span className="text-sm font-semibold leading-tight text-ink">THOZHIL</span>
+                <span className="text-[11px] text-muted">Recruiter workspace</span>
               </div>
             </Link>
           ) : (
-            <Link to="/recruiter" className="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center font-black text-xs mx-auto hover:bg-blue-500 transition-colors">
+            <Link
+              to="/recruiter"
+              className="mx-auto flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-xs font-semibold text-white"
+            >
               TZ
             </Link>
           )}
 
           <button
             onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-            className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800/60 transition-colors"
+            className="rounded-md p-1.5 text-muted transition-colors hover:bg-tint hover:text-ink"
             title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
-            {sidebarCollapsed ? <ChevronRight className="w-3.5 h-3.5" /> : <ChevronLeft className="w-3.5 h-3.5" />}
+            {sidebarCollapsed ? <ChevronRight className="h-3.5 w-3.5" /> : <ChevronLeft className="h-3.5 w-3.5" />}
           </button>
         </div>
 
-        {/* Sidebar Grouped Nav Links */}
-        <nav className="flex-1 py-3 px-2 space-y-4 overflow-y-auto scrollbar-none">
-          {navGroups.map((group) => (
+        <nav className="flex-1 space-y-5 overflow-y-auto px-2 py-4">
+          {NAV_GROUPS.map((group) => (
             <div key={group.label} className="space-y-0.5">
               {!sidebarCollapsed && (
-                <div className="px-2.5 text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-1">
-                  {group.label}
-                </div>
+                <div className="mb-1.5 px-2.5 text-[11px] font-medium text-muted">{group.label}</div>
               )}
               {group.items.map((item) => {
-                const isActive = item.path === '/recruiter'
-                  ? location.pathname === '/recruiter'
-                  : location.pathname.startsWith(item.path);
-
+                const active = isItemActive(item.path);
                 return (
                   <NavLink
                     key={item.name}
                     to={item.path}
-                    className={`flex items-center ${
+                    className={`group flex items-center rounded-lg py-2 text-[13px] transition-colors ${
                       sidebarCollapsed ? 'justify-center px-2' : 'px-2.5'
-                    } py-2 rounded-lg text-xs transition-colors group relative ${
-                      isActive
-                        ? 'bg-blue-600 text-white font-semibold shadow-xs'
-                        : 'text-slate-300 hover:text-white hover:bg-slate-800/60 font-medium'
+                    } ${
+                      active
+                        ? 'bg-tint-strong font-medium text-brand-deep'
+                        : 'font-normal text-body hover:bg-tint hover:text-ink'
                     }`}
                     title={sidebarCollapsed ? item.name : undefined}
                   >
-                    <item.icon className={`w-4 h-4 shrink-0 transition-colors ${isActive ? 'text-white' : 'text-slate-400 group-hover:text-slate-200'} ${!sidebarCollapsed ? 'mr-2.5' : ''}`} />
-                    {!sidebarCollapsed && <span>{item.name}</span>}
+                    <item.icon
+                      className={`h-4 w-4 shrink-0 ${active ? 'text-brand' : 'text-muted group-hover:text-body'} ${
+                        !sidebarCollapsed ? 'mr-2.5' : ''
+                      }`}
+                    />
+                    {!sidebarCollapsed && <span className="truncate">{item.name}</span>}
                   </NavLink>
                 );
               })}
@@ -227,131 +223,135 @@ export const DashboardLayout = ({ children }) => {
           ))}
         </nav>
 
-        {/* Sidebar Footer: System Status & User Account */}
-        <div className="p-2.5 border-t border-slate-800/80 space-y-2 relative" ref={accountMenuRef}>
-          {/* System Status Indicator */}
-          <div className="flex items-center space-x-2 px-2 py-1 text-[11px] text-slate-400">
-            <span className="flex h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0 shadow-[0_0_6px_#34d399]" />
-            {!sidebarCollapsed && (
-              <span className="truncate text-[11px] font-medium text-slate-300">
-                Operational
-              </span>
-            )}
+        <div className="relative space-y-2 border-t border-line p-2.5" ref={accountMenuRef}>
+          <div className="flex items-center gap-2 px-2 py-1 text-[11px] text-muted">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-success" />
+            {!sidebarCollapsed && <span className="truncate">All systems operational</span>}
           </div>
 
-          {/* Account Popover Menu */}
           {accountMenuOpen && (
-            <div className="absolute bottom-full left-2 right-2 mb-2 bg-[#0F172A] border border-slate-700/80 rounded-xl shadow-xl p-1 z-30 text-left divide-y divide-slate-800">
-              <div className="p-2.5 space-y-0.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-white truncate">{userName}</span>
-                  <span className="text-[10px] font-medium bg-slate-800 text-blue-300 border border-slate-700 px-1.5 py-0.5 rounded">
+            <div className="glass-overlay absolute bottom-full left-2 right-2 z-30 mb-2 rounded-panel p-1 text-left">
+              <div className="space-y-0.5 p-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="truncate text-xs font-semibold text-ink">{userName}</span>
+                  <span className="rounded-md border border-line bg-tint px-1.5 py-0.5 text-[10px] font-medium text-brand-deep">
                     {userRole}
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-400 truncate">{userEmail}</p>
+                <p className="truncate text-[11px] text-muted">{userEmail}</p>
               </div>
 
-              <div className="py-1">
+              <div className="border-t border-line py-1">
                 <Link
                   to="/recruiter/settings"
                   onClick={() => setAccountMenuOpen(false)}
-                  className="flex items-center space-x-2 px-2 py-1.5 text-xs text-slate-200 hover:bg-slate-800/70 hover:text-white rounded-lg transition-colors"
+                  className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-xs text-body transition-colors hover:bg-tint hover:text-ink"
                 >
-                  <Settings className="w-3.5 h-3.5 text-slate-400" />
-                  <span>Workspace Settings</span>
+                  <Settings className="h-3.5 w-3.5 text-muted" />
+                  <span>Workspace settings</span>
                 </Link>
               </div>
 
-              <div className="pt-1">
+              <div className="border-t border-line pt-1">
                 <button
                   type="button"
                   onClick={() => {
                     setAccountMenuOpen(false);
                     setLogoutModalOpen(true);
                   }}
-                  className="w-full flex items-center space-x-2 px-2 py-1.5 text-xs font-medium text-red-400 hover:bg-red-500/10 hover:text-red-300 rounded-lg transition-colors"
+                  className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-xs font-medium text-danger transition-colors hover:bg-danger/10"
                 >
-                  <LogOut className="w-3.5 h-3.5 text-red-400" />
+                  <LogOut className="h-3.5 w-3.5" />
                   <span>Sign out</span>
                 </button>
               </div>
             </div>
           )}
 
-          {/* User Account Trigger Button */}
           <button
             type="button"
             onClick={() => setAccountMenuOpen(!accountMenuOpen)}
-            className={`w-full flex items-center ${
-              sidebarCollapsed ? 'justify-center p-1.5' : 'p-2 justify-between'
-            } rounded-lg bg-slate-900/60 hover:bg-slate-800/80 border border-slate-800 text-white transition-colors text-left focus:outline-none`}
+            className={`flex w-full items-center rounded-lg border border-line bg-white/75 text-left text-ink transition-colors hover:bg-tint ${
+              sidebarCollapsed ? 'justify-center p-1.5' : 'justify-between p-2'
+            }`}
             aria-expanded={accountMenuOpen}
             aria-label="User account menu"
           >
-            <div className="flex items-center space-x-2 min-w-0">
-              <div className="w-7 h-7 rounded-md bg-blue-600 text-white flex items-center justify-center font-bold text-xs shrink-0">
+            <div className="flex min-w-0 items-center gap-2">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-brand text-xs font-semibold text-white">
                 {userInitials}
               </div>
               {!sidebarCollapsed && (
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold text-white truncate leading-tight">{userName}</p>
-                  <p className="text-[10px] text-slate-400 truncate mt-0.5">{userRole}</p>
+                  <p className="truncate text-xs font-semibold leading-tight text-ink">{userName}</p>
+                  <p className="mt-0.5 truncate text-[10px] text-muted">{userRole}</p>
                 </div>
               )}
             </div>
 
             {!sidebarCollapsed && (
-              <ChevronUp className={`w-3.5 h-3.5 text-slate-400 transition-transform ${accountMenuOpen ? 'rotate-180' : ''}`} />
+              <ChevronUp
+                className={`h-3.5 w-3.5 text-muted transition-transform ${accountMenuOpen ? 'rotate-180' : ''}`}
+              />
             )}
           </button>
         </div>
       </aside>
 
-      {/* Main Wrapper */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden relative">
-        {/* Top Navigation Bar */}
-        <header className="h-14 bg-white border-b border-slate-200 px-4 md:px-6 flex items-center justify-between shrink-0 select-none z-10">
-          {/* Mobile menu trigger + Brand */}
-          <div className="flex items-center space-x-3 md:hidden">
+      <div className="relative flex min-w-0 flex-1 flex-col overflow-hidden">
+        {/* Topbar */}
+        <header className="glass-topbar z-20 flex h-16 shrink-0 select-none items-center justify-between gap-2 px-3 sm:px-4 md:px-6">
+          <div className="flex items-center gap-2 min-w-0">
             <button
               onClick={() => setMobileOpen(true)}
-              className="p-1.5 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100"
+              className="rounded-lg p-1.5 text-body transition-colors hover:bg-tint hover:text-ink md:hidden"
               aria-label="Open mobile navigation"
             >
-              <Menu className="w-5 h-5" />
+              <Menu className="h-5 w-5" />
             </button>
-            <Link to="/recruiter" className="flex items-center space-x-2 text-primary font-bold text-sm">
-              <span className="w-6 h-6 rounded bg-blue-600 text-white flex items-center justify-center font-bold text-xs">IX</span>
-              <span className="text-slate-900 font-bold">Interview<span className="text-blue-600">X</span></span>
+            <Link to="/recruiter" className="flex items-center gap-2 text-sm font-semibold text-ink md:hidden shrink-0">
+              <span className="flex h-6 w-6 items-center justify-center rounded bg-brand text-xs font-semibold text-white">
+                TZ
+              </span>
+              <span className="hidden xs:inline">THOZHIL</span>
             </Link>
+            <ModelsDropdown compact />
           </div>
 
-          {/* Search / Command Palette Trigger */}
-          <div className="hidden md:flex items-center space-x-3 flex-1 max-w-sm">
+          <div className="hidden max-w-xs lg:max-w-sm flex-1 items-center md:flex">
             <button
               type="button"
               onClick={() => setCommandOpen(true)}
-              className="w-full bg-slate-50 border border-slate-200 hover:border-slate-300 hover:bg-white rounded-lg px-3 py-1.5 flex items-center justify-between text-xs text-slate-500 hover:text-slate-900 transition-colors group"
+              className="group flex w-full items-center justify-between rounded-control border border-line bg-white/75 px-3 py-1.5 text-xs text-muted transition-colors hover:border-brand/30 hover:bg-tint hover:text-ink"
             >
-              <div className="flex items-center space-x-2">
-                <Search className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-600 transition-colors shrink-0" />
-                <span className="text-xs">Search candidates, tracks, rubrics...</span>
+              <div className="flex items-center gap-2 min-w-0">
+                <Search className="h-3.5 w-3.5 shrink-0 text-muted group-hover:text-body" />
+                <span className="truncate">Search candidates, services</span>
               </div>
-              <kbd className="inline-flex items-center space-x-0.5 bg-white border border-slate-200 px-1.5 py-0.5 rounded text-[10px] font-semibold text-slate-500 shadow-2xs">
-                <span>⌘K</span>
+              <kbd className="inline-flex items-center rounded-md border border-line bg-white/75 px-1.5 py-0.5 text-[10px] font-medium text-muted shrink-0">
+                Ctrl K
               </kbd>
             </button>
           </div>
 
-          {/* Right Header CTAs & User Link */}
-          <div className="flex items-center space-x-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setCommandOpen(true)}
+              className="rounded-control border border-line bg-white/75 p-2 text-body transition-colors hover:bg-tint hover:text-ink md:hidden"
+              aria-label="Search"
+              title="Search (Ctrl+K)"
+            >
+              <Search className="h-3.5 w-3.5" />
+            </button>
+
             <Link
               to="/candidate"
-              className="hidden sm:inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition-colors"
+              className="hidden items-center gap-1.5 rounded-control border border-line bg-white/75 px-2.5 py-1.5 text-xs font-medium text-body transition-colors hover:border-brand/30 hover:text-ink sm:inline-flex"
+              title="Candidate portal"
             >
-              <ExternalLink className="w-3.5 h-3.5 text-slate-500" />
-              <span>Candidate Portal</span>
+              <ExternalLink className="h-3.5 w-3.5 text-muted" />
+              <span className="hidden lg:inline">Candidate portal</span>
             </Link>
 
             <Button
@@ -359,69 +359,73 @@ export const DashboardLayout = ({ children }) => {
               size="sm"
               variant="primary"
               icon={Plus}
-              className="text-xs font-semibold"
+              className="text-xs font-medium"
             >
-              New Assessment
+              <span className="hidden sm:inline">New assessment</span>
+              <span className="sm:hidden">New</span>
             </Button>
 
-            <div className="h-5 w-px bg-slate-200 mx-1 hidden sm:block" />
+            <div className="mx-0.5 hidden h-5 w-px bg-line sm:block" />
 
-            {/* Profile Avatar Trigger in Header */}
             <button
               type="button"
               onClick={() => setAccountMenuOpen(!accountMenuOpen)}
-              className="flex items-center space-x-2.5 p-1 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer focus:outline-none"
+              className="flex cursor-pointer items-center gap-2 rounded-lg p-1 transition-colors hover:bg-tint"
               aria-label="User profile details"
             >
-              <div className="w-7 h-7 rounded-md bg-slate-900 text-white flex items-center justify-center font-bold text-xs">
+              <div className="flex h-7 w-7 items-center justify-center rounded-md bg-brand text-xs font-semibold text-white">
                 {userInitials}
               </div>
-              <div className="hidden lg:flex flex-col text-left">
-                <span className="text-xs font-semibold text-slate-900 leading-none">{userName}</span>
-                <span className="text-[10px] text-slate-500 mt-0.5">{userRole}</span>
+              <div className="hidden flex-col text-left xl:flex">
+                <span className="text-xs font-semibold leading-none text-ink">{userName}</span>
+                <span className="mt-0.5 text-[10px] text-muted">{userRole}</span>
               </div>
             </button>
           </div>
         </header>
 
-        {/* Mobile Navigation Drawer Modal */}
+        {/* Mobile drawer */}
         {mobileOpen && (
-          <div className="fixed inset-0 z-50 md:hidden flex">
-            <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs" onClick={() => setMobileOpen(false)} />
-            <div className="relative w-64 max-w-xs bg-[#0B1120] text-white h-full shadow-2xl flex flex-col p-4 z-10 overflow-hidden">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-                <div className="flex items-center space-x-2">
-                  <div className="w-6 h-6 rounded bg-blue-600 text-white flex items-center justify-center font-bold text-xs">IX</div>
-                  <span className="font-bold text-sm text-white">Interview<span className="text-blue-400">X</span></span>
+          <div className="fixed inset-0 z-50 flex md:hidden">
+            <div
+              className="fixed inset-0 bg-ink/30 backdrop-blur-sm"
+              onClick={() => setMobileOpen(false)}
+            />
+            <div className="relative z-10 flex h-full w-72 max-w-xs flex-col overflow-hidden border-r border-line bg-rail/95 p-4 backdrop-blur-2xl">
+              <div className="flex items-center justify-between border-b border-line pb-3">
+                <div className="flex items-center gap-2">
+                  <div className="flex h-6 w-6 items-center justify-center rounded bg-brand text-xs font-semibold text-white">
+                    TZ
+                  </div>
+                  <span className="text-sm font-semibold text-ink">THOZHIL</span>
                 </div>
                 <button
                   onClick={() => setMobileOpen(false)}
-                  className="p-1 rounded-md text-slate-400 hover:text-white hover:bg-slate-800"
+                  className="rounded-md p-1 text-muted hover:bg-tint hover:text-ink"
+                  aria-label="Close menu"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="h-5 w-5" />
                 </button>
               </div>
 
-              <nav className="flex-1 py-4 space-y-4 overflow-y-auto">
-                {navGroups.map((group) => (
+              <nav className="flex-1 space-y-5 overflow-y-auto py-4">
+                {NAV_GROUPS.map((group) => (
                   <div key={group.label} className="space-y-0.5">
-                    <div className="px-2 text-[10px] font-bold text-slate-400 uppercase tracking-wider">{group.label}</div>
+                    <div className="px-2 text-[11px] font-medium text-muted">{group.label}</div>
                     {group.items.map((item) => {
-                      const isActive = item.path === '/recruiter'
-                        ? location.pathname === '/recruiter'
-                        : location.pathname.startsWith(item.path);
+                      const active = isItemActive(item.path);
                       return (
                         <Link
                           key={item.name}
                           to={item.path}
                           onClick={() => setMobileOpen(false)}
-                          className={`flex items-center space-x-2.5 px-2.5 py-2 rounded-lg text-xs font-medium transition-colors ${
-                            isActive 
-                              ? 'bg-blue-600 text-white font-semibold' 
-                              : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                          className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] transition-colors ${
+                            active
+                              ? 'bg-tint-strong font-medium text-brand-deep'
+                              : 'font-normal text-body hover:bg-tint hover:text-ink'
                           }`}
                         >
-                          <item.icon className="w-4 h-4 text-slate-400" />
+                          <item.icon className={`h-4 w-4 ${active ? 'text-brand' : 'text-muted'}`} />
                           <span>{item.name}</span>
                         </Link>
                       );
@@ -430,14 +434,14 @@ export const DashboardLayout = ({ children }) => {
                 ))}
               </nav>
 
-              <div className="pt-3 border-t border-slate-800 space-y-2">
+              <div className="space-y-2 border-t border-line pt-3">
                 <Link
                   to="/candidate"
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-center space-x-2 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 bg-slate-900 border border-slate-800 hover:text-white"
+                  className="flex items-center gap-2 rounded-lg bg-white/75 px-3 py-2 text-xs font-medium text-body hover:text-ink"
                 >
-                  <ExternalLink className="w-4 h-4" />
-                  <span>Candidate Portal</span>
+                  <ExternalLink className="h-4 w-4" />
+                  <span>Candidate portal</span>
                 </Link>
 
                 <button
@@ -446,9 +450,9 @@ export const DashboardLayout = ({ children }) => {
                     setMobileOpen(false);
                     setLogoutModalOpen(true);
                   }}
-                  className="w-full flex items-center space-x-2 px-3 py-2 rounded-lg text-xs font-medium text-red-400 bg-red-500/10 border border-red-500/20 hover:bg-red-500/20"
+                  className="flex w-full items-center gap-2 rounded-lg border border-danger/20 bg-danger/10 px-3 py-2 text-xs font-medium text-danger"
                 >
-                  <LogOut className="w-4 h-4" />
+                  <LogOut className="h-4 w-4" />
                   <span>Sign out</span>
                 </button>
               </div>
@@ -456,18 +460,13 @@ export const DashboardLayout = ({ children }) => {
           </div>
         )}
 
-        {/* Workspace Canvas Container */}
-        <main className="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8 bg-[#F8FAFC] focus:outline-none relative">
-          <div className="max-w-7xl mx-auto w-full relative z-0">
-            {children}
-          </div>
+        <main className="relative flex-1 overflow-y-auto bg-canvas p-4 focus:outline-none md:p-6 lg:p-8">
+          <div className="relative z-0 mx-auto w-full max-w-7xl">{children}</div>
         </main>
       </div>
 
-      {/* Global Command Palette */}
       <CommandPalette isOpen={commandOpen} onClose={() => setCommandOpen(false)} />
 
-      {/* Logout Confirmation Modal */}
       <Modal
         isOpen={logoutModalOpen}
         onClose={() => !isLoggingOut && setLogoutModalOpen(false)}
@@ -475,16 +474,17 @@ export const DashboardLayout = ({ children }) => {
         size="sm"
       >
         <div className="space-y-4 text-left">
-          <div className="flex items-start space-x-3">
-            <div className="p-2 bg-red-50 text-red-600 rounded-lg border border-red-100 shrink-0">
-              <LogOut className="w-4 h-4" />
+          <div className="flex items-start gap-3">
+            <div className="shrink-0 rounded-lg border border-danger/20 bg-danger/10 p-2 text-danger">
+              <LogOut className="h-4 w-4" />
             </div>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Are you sure you want to return to the Thozhil home portal? You can switch between candidate and employer workspaces at any time.
+            <p className="text-xs leading-relaxed text-body">
+              Are you sure you want to return to the Thozhil home portal? You can switch
+              between the candidate and employer workspaces at any time.
             </p>
           </div>
 
-          <div className="flex items-center justify-end space-x-2 pt-3 border-t border-slate-100">
+          <div className="flex items-center justify-end gap-2 border-t border-line pt-3">
             <Button
               type="button"
               variant="outline"

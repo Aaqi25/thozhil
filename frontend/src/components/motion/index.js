@@ -1,10 +1,10 @@
 export { Reveal } from './Reveal';
 export { SplitText } from './SplitText';
-export { Parallax } from './Parallax';
-export { PinnedPipeline } from './PinnedPipeline';
-export { HorizontalModuleTrack } from './HorizontalModuleTrack';
-export { VelocitySkew } from './VelocitySkew';
-export { ReactiveMarquee } from './ReactiveMarquee';
-export { ScrollProgressBar } from './ScrollProgressBar';
 export { StatCounter } from './StatCounter';
-export { CustomCursor } from './CustomCursor';
+export { AnimatedEmoji, AnimatedIcon } from './AnimatedEmoji';
+export {
+  Interactive3DSurface,
+  Icon3D,
+  Button3D,
+  CursorGlassField,
+} from './Interactive3D';

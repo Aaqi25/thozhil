@@ -38,12 +38,12 @@ export const BrandLoader = ({
   if (!fullScreen) {
     return (
       <div className="flex flex-col items-center justify-center p-8 text-center select-none">
-        <div className="flex items-center space-x-2.5 text-blue-600 mb-2">
-          <Loader2 className="w-4 h-4 animate-spin text-blue-600" />
-          <span className="text-xs font-semibold text-slate-900">{message}</span>
+        <div className="flex items-center space-x-2.5 text-brand mb-2">
+          <Loader2 className="w-4 h-4 animate-spin text-brand" />
+          <span className="text-xs font-semibold text-ink">{message}</span>
         </div>
         {displaySubtext && (
-          <p className="text-[11px] text-slate-500 max-w-xs">{displaySubtext}</p>
+          <p className="text-[11px] text-muted max-w-xs">{displaySubtext}</p>
         )}
       </div>
     );
@@ -52,40 +52,40 @@ export const BrandLoader = ({
   const progressPercentage = Math.min(100, Math.round(((stepIndex + 1) / steps.length) * 100));
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col items-center justify-center p-6 font-sans select-none text-left">
-      <div className="max-w-md w-full bg-white border border-slate-200 rounded-xl shadow-xs p-7 sm:p-8 space-y-6">
+    <div className="min-h-screen bg-rail/60 text-ink flex flex-col items-center justify-center p-6 font-sans select-none text-left">
+      <div className="max-w-md w-full glass-card rounded-card p-7 sm:p-8 space-y-6">
         
         {/* Brand Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div className="flex items-center justify-between pb-4 border-b border-line">
           <div className="flex items-center space-x-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-blue-600" />
-            <span className="text-xs font-bold tracking-tight text-slate-900">THOZHIL</span>
+            <span className="w-2.5 h-2.5 rounded-full bg-brand" />
+            <span className="text-xs font-semibold tracking-tight text-ink">THOZHIL</span>
           </div>
-          <div className="flex items-center space-x-1.5 text-[11px] font-medium text-slate-500 bg-slate-50 border border-slate-200 px-2.5 py-0.5 rounded-md">
-            <ShieldCheck className="w-3 h-3 text-blue-600" />
+          <div className="flex items-center space-x-1.5 text-[11px] font-medium text-muted bg-rail/60 border border-line px-2.5 py-0.5 rounded-md">
+            <ShieldCheck className="w-3 h-3 text-brand" />
             <span>Secure Initialization</span>
           </div>
         </div>
 
         {/* Title & Subtext */}
         <div className="space-y-1">
-          <h2 className="text-lg font-bold text-slate-900 tracking-tight">
+          <h2 className="text-lg font-semibold text-ink tracking-tight">
             {message}
           </h2>
-          <p className="text-xs text-slate-500 leading-relaxed">
+          <p className="text-xs text-muted leading-relaxed">
             {displaySubtext}
           </p>
         </div>
 
         {/* Thin Progress Bar */}
         <div className="space-y-1.5">
-          <div className="h-1 w-full bg-slate-100 rounded-full overflow-hidden">
+          <div className="h-1 w-full bg-tint rounded-full overflow-hidden">
             <div 
-              className="h-full bg-blue-600 rounded-full transition-all duration-500 ease-out"
+              className="h-full bg-brand rounded-full transition-colors duration-500 ease-out"
               style={{ width: `${progressPercentage}%` }}
             />
           </div>
-          <div className="flex justify-between text-[10px] text-slate-400 font-mono">
+          <div className="flex justify-between text-[10px] text-muted font-mono">
             <span>CALIBRATION</span>
             <span>{progressPercentage}%</span>
           </div>
@@ -101,32 +101,32 @@ export const BrandLoader = ({
             return (
               <div 
                 key={idx}
-                className={`flex items-start justify-between p-2.5 rounded-lg border transition-all duration-200 ${
+                className={`flex items-start justify-between p-2.5 rounded-lg border transition-colors duration-200 ${
                   isCurrent 
-                    ? 'bg-blue-50/50 border-blue-200/80 text-blue-950'
+                    ? 'bg-tint-strong/50 border-brand/20 text-brand-deep'
                     : isCompleted
-                    ? 'bg-slate-50/60 border-slate-200/60 text-slate-700'
-                    : 'bg-transparent border-transparent text-slate-400'
+                    ? 'bg-rail/60 border-line/60 text-body'
+                    : 'bg-transparent border-transparent text-muted'
                 }`}
               >
                 <div className="space-y-0.5">
-                  <span className={`text-xs font-semibold block ${isPending ? 'text-slate-400' : 'text-slate-900'}`}>
+                  <span className={`text-xs font-semibold block ${isPending ? 'text-muted' : 'text-ink'}`}>
                     {step.label}
                   </span>
-                  <span className="text-[10px] text-slate-400 block font-normal">
+                  <span className="text-[10px] text-muted block font-normal">
                     {step.desc}
                   </span>
                 </div>
 
                 <div className="mt-0.5 shrink-0">
                   {isCompleted && (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                    <CheckCircle2 className="w-4 h-4 text-success" />
                   )}
                   {isCurrent && (
-                    <Loader2 className="w-4 h-4 animate-spin text-blue-600" />
+                    <Loader2 className="w-4 h-4 animate-spin text-brand" />
                   )}
                   {isPending && (
-                    <Circle className="w-4 h-4 text-slate-300 stroke-[1.5]" />
+                    <Circle className="w-4 h-4 text-muted stroke-[1.5]" />
                   )}
                 </div>
               </div>
@@ -135,7 +135,7 @@ export const BrandLoader = ({
         </div>
 
         {/* Reassurance Footer */}
-        <p className="text-[11px] text-slate-400 text-center pt-2 border-t border-slate-100">
+        <p className="text-[11px] text-muted text-center pt-2 border-t border-line">
           Please remain on this screen while your assessment workspace connects.
         </p>
 

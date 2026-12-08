@@ -7,7 +7,6 @@ import {
   Plus,
   ChevronRight,
   ArrowRight,
-  Award,
   Briefcase,
   Search,
   ArrowUpRight,
@@ -25,32 +24,32 @@ import { Modal } from '../components/ui/Modal';
 
 const productModules = [
   {
-    name: 'AI Project Analyser',
-    description: 'Review project deliverables, code diffs, and sprint progress.',
+    name: 'Project Analysis',
+    description: 'Review project deliverables, code diffs, and sprint progress',
     icon: FileText,
     destination: '/recruiter/intern-logs',
   },
   {
-    name: 'AI Video Interviewer',
-    description: 'Create interviews and review candidate assessment results.',
+    name: 'Video Interviews',
+    description: 'Create interviews and review candidate assessment results',
     icon: Video,
     destination: '/recruiter/interviews',
   },
   {
-    name: 'AI Resume Screener',
-    description: 'Review resumes against role requirements and organize candidates.',
+    name: 'Resume Screener',
+    description: 'Review resumes against role requirements and rank candidates',
     icon: FileCheck2,
     destination: '/recruiter/resume-screener',
   },
   {
-    name: 'AI Coding Interviewer',
-    description: 'Set coding assessments and review candidate submissions.',
+    name: 'Coding Assessments',
+    description: 'Set coding assessments and review candidate submissions',
     icon: Code2,
     destination: '/recruiter/coding-assessments',
   },
   {
-    name: 'Seek Thozhil - Job Seeking Platform',
-    description: 'Publish vacancies and manage applications in the Seek Thozhil platform.',
+    name: 'Job Portal',
+    description: 'Publish vacancies and manage applications in one queue',
     icon: Briefcase,
     destination: '/job-portal',
   },
@@ -193,50 +192,50 @@ export const RecruiterDashboard = () => {
       label: 'Invited', 
       count: invitedCandidates.length,
       desc: 'Pending candidate start',
-      badgeColor: 'bg-blue-50 text-blue-700 border-blue-200',
-      trackColor: 'bg-blue-600'
+      badgeColor: 'bg-tint-strong text-brand-deep border-brand/20',
+      trackColor: 'bg-brand'
     },
     { 
       id: 'IN_PROGRESS', 
       label: 'In Assessment', 
       count: inProgressCandidates.length,
       desc: 'Active assessment session',
-      badgeColor: 'bg-amber-50 text-amber-700 border-amber-200',
-      trackColor: 'bg-amber-500'
+      badgeColor: 'bg-warning/10 text-warning border-warning/25',
+      trackColor: 'bg-warning'
     },
     { 
       id: 'EVALUATED', 
       label: 'Evaluated', 
       count: evaluatedCandidates.length,
       desc: 'Scored against technical rubric',
-      badgeColor: 'bg-slate-100 text-slate-700 border-slate-200',
-      trackColor: 'bg-slate-600'
+      badgeColor: 'bg-tint text-body border-line',
+      trackColor: 'bg-muted'
     },
     { 
       id: 'RECOMMENDED', 
       label: 'Recommended', 
       count: recommendedCandidates.length,
       desc: 'Qualified technical match',
-      badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-      trackColor: 'bg-emerald-600'
+      badgeColor: 'bg-success/10 text-success border-success/25',
+      trackColor: 'bg-success'
     },
   ];
 
   return (
-    <div className="space-y-6 flex-1 flex flex-col text-left font-sans text-slate-900">
+    <div className="space-y-6 flex-1 flex flex-col text-left font-sans text-ink">
       
       {/* 1. Clean Executive Operations Header */}
-      <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="glass-card rounded-card p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center space-x-2">
-            <h1 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900">
+            <h1 className="text-xl md:text-2xl font-semibold tracking-tight text-ink">
               Recruitment Overview
             </h1>
-            <span className="text-[11px] font-medium bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full border border-slate-200">
+            <span className="text-[11px] font-medium bg-tint text-body px-2 py-0.5 rounded-full border border-line">
               Workspace
             </span>
           </div>
-          <p className="text-xs text-slate-500 max-w-xl">
+          <p className="text-xs text-muted max-w-xl">
             Monitor active technical assessments, candidate progression pipelines, and evaluated dossiers.
           </p>
         </div>
@@ -247,7 +246,7 @@ export const RecruiterDashboard = () => {
             onClick={() => setIsVacancyModalOpen(true)}
             size="sm"
             variant="outline"
-            className="border-blue-600 text-blue-700 hover:bg-blue-50 font-semibold"
+            className="border-brand text-brand-deep hover:bg-tint-strong font-semibold"
             icon={Briefcase}
           >
             Post a Vacancy
@@ -276,11 +275,11 @@ export const RecruiterDashboard = () => {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center space-x-2">
             <Layers className="h-4 w-4 text-thozhil" />
-            <h2 className="text-sm font-bold uppercase tracking-wider text-slate-700">
+            <h2 className="text-sm font-semibold text-body">
               Thozhil Product Modules
             </h2>
           </div>
-          <span className="text-xs font-medium text-slate-500">5 platform modules</span>
+          <span className="text-xs font-medium text-muted">5 platform modules</span>
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-5">
@@ -291,19 +290,19 @@ export const RecruiterDashboard = () => {
                 type="button"
                 key={module.name}
                 onClick={() => navigate(module.destination)}
-                className="group thozhil-card flex min-h-56 flex-col justify-between p-5 text-left transition hover:border-thozhil hover:shadow-md"
+                className="group thozhil-card flex min-h-56 flex-col justify-between p-5 text-left hover:border-thozhil hover:shadow-md"
               >
                 <span>
                   <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-thozhil-soft text-thozhil transition-colors group-hover:bg-thozhil group-hover:text-white">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-thozhil">
+                  <span className="font-mono text-[10px] font-semibold text-thozhil">
                     THOZHIL module
                   </span>
-                  <span className="mt-1 block text-sm font-bold text-slate-900 group-hover:text-thozhil">
+                  <span className="mt-1 block text-sm font-semibold text-ink group-hover:text-thozhil">
                     {module.name}
                   </span>
-                  <span className="mt-1 block text-xs leading-relaxed text-slate-600">
+                  <span className="mt-1 block text-xs leading-relaxed text-body">
                     {module.description}
                   </span>
                 </span>
@@ -319,102 +318,52 @@ export const RecruiterDashboard = () => {
 
       {/* 2. Key Metrics Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Metric 1 */}
-        <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs flex flex-col justify-between">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-500">Active Assessments</span>
-            <div className="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center">
-              <Briefcase className="w-4 h-4" />
-            </div>
+        <div className="glass-card rounded-card p-5 space-y-2">
+          <span className="text-xs font-medium text-muted block">Active Assessments</span>
+          <div className="text-3xl font-medium text-ink leading-none tabular-nums">
+            {kpis.activeInterviews || intList.length || 0}
           </div>
-          <div className="mt-3">
-            <div className="flex items-baseline space-x-2">
-              <span className="text-2xl font-bold text-slate-900">
-                {kpis.activeInterviews || intList.length || 0}
-              </span>
-              <span className="text-[11px] font-medium text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
-                Active
-              </span>
-            </div>
-            <p className="text-[11px] text-slate-400 mt-1">Configured roles</p>
-          </div>
+          <p className="text-xs text-muted font-mono tabular-nums">Configured roles</p>
         </div>
 
-        {/* Metric 2 */}
-        <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs flex flex-col justify-between">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-500">Total Candidates</span>
-            <div className="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center">
-              <Users className="w-4 h-4" />
-            </div>
+        <div className="glass-card rounded-card p-5 space-y-2">
+          <span className="text-xs font-medium text-muted block">Total Candidates</span>
+          <div className="text-3xl font-medium text-ink leading-none tabular-nums">
+            {candList.length}
           </div>
-          <div className="mt-3">
-            <div className="flex items-baseline space-x-2">
-              <span className="text-2xl font-bold text-slate-900">
-                {candList.length}
-              </span>
-              <span className="text-[11px] font-medium text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded border border-blue-200">
-                Pipeline
-              </span>
-            </div>
-            <p className="text-[11px] text-slate-400 mt-1">Registered applicants</p>
-          </div>
+          <p className="text-xs text-muted font-mono tabular-nums">Registered applicants</p>
         </div>
 
-        {/* Metric 3 */}
-        <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs flex flex-col justify-between">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-500">Evaluated Dossiers</span>
-            <div className="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-            </div>
+        <div className="glass-card rounded-card p-5 space-y-2">
+          <span className="text-xs font-medium text-muted block">Evaluated Dossiers</span>
+          <div className="text-3xl font-medium text-ink leading-none tabular-nums">
+            {evaluatedCandidates.length}
           </div>
-          <div className="mt-3">
-            <div className="flex items-baseline space-x-2">
-              <span className="text-2xl font-bold text-slate-900">
-                {evaluatedCandidates.length}
-              </span>
-              <span className="text-[11px] font-medium text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
-                Ready
-              </span>
-            </div>
-            <p className="text-[11px] text-slate-400 mt-1">Completed reviews</p>
-          </div>
+          <p className="text-xs text-muted font-mono tabular-nums">
+            {candList.length > 0 ? `${kpis.conversionRate}% completion rate` : 'Completed reviews'}
+          </p>
         </div>
 
-        {/* Metric 4 */}
-        <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs flex flex-col justify-between">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-500">Average Score</span>
-            <div className="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center">
-              <Award className="w-4 h-4 text-blue-600" />
-            </div>
+        <div className="glass-card rounded-card p-5 space-y-2">
+          <span className="text-xs font-medium text-muted block">Average Score</span>
+          <div className="text-3xl font-medium text-ink leading-none tabular-nums">
+            {avgScore > 0 ? `${avgScore}%` : '—'}
           </div>
-          <div className="mt-3">
-            <div className="flex items-baseline space-x-2">
-              <span className="text-2xl font-bold text-slate-900">
-                {avgScore > 0 ? `${avgScore}%` : '—'}
-              </span>
-              <span className="text-[11px] font-medium text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">
-                Benchmark
-              </span>
-            </div>
-            <p className="text-[11px] text-slate-400 mt-1">Technical benchmark</p>
-          </div>
+          <p className="text-xs text-muted font-mono tabular-nums">60% pass threshold</p>
         </div>
       </div>
 
       {/* 3. Candidate Pipeline Progression */}
-      <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4 shadow-xs">
-        <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+      <div className="glass-card rounded-card p-5 space-y-4">
+        <div className="flex items-center justify-between pb-2 border-b border-line">
           <div>
-            <h2 className="text-sm font-semibold text-slate-900">Candidate Pipeline Stages</h2>
-            <p className="text-xs text-slate-500">Overview of candidate volume across assessment phases</p>
+            <h2 className="text-sm font-semibold text-ink">Candidate Pipeline Stages</h2>
+            <p className="text-xs text-muted">Overview of candidate volume across assessment phases</p>
           </div>
 
           <button
             onClick={() => navigate('/recruiter/candidates')}
-            className="text-xs font-medium text-blue-600 hover:text-blue-700 flex items-center space-x-1"
+            className="text-xs font-medium text-brand hover:text-brand-deep flex items-center space-x-1"
           >
             <span>Candidate Directory</span>
             <ChevronRight className="w-3.5 h-3.5" />
@@ -429,10 +378,10 @@ export const RecruiterDashboard = () => {
               <div
                 key={stage.id}
                 onClick={() => navigate('/recruiter/candidates')}
-                className="p-3.5 rounded-lg border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-slate-300 transition-colors cursor-pointer space-y-2.5"
+                className="p-3.5 rounded-lg border border-line bg-rail/60 hover:bg-tint hover:border-line transition-colors cursor-pointer space-y-2.5"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-slate-800">
+                  <span className="text-xs font-semibold text-ink">
                     {stage.label}
                   </span>
                   <span className={`text-[10px] font-medium px-2 py-0.5 rounded border ${stage.badgeColor}`}>
@@ -442,16 +391,16 @@ export const RecruiterDashboard = () => {
 
                 <div>
                   <div className="flex items-baseline space-x-1.5">
-                    <span className="text-xl font-bold text-slate-900">{stage.count}</span>
-                    <span className="text-xs text-slate-500">candidates</span>
+                    <span className="text-xl font-semibold text-ink">{stage.count}</span>
+                    <span className="text-xs text-muted">candidates</span>
                   </div>
-                  <span className="text-[11px] text-slate-400 block mt-0.5">{stage.desc}</span>
+                  <span className="text-[11px] text-muted block mt-0.5">{stage.desc}</span>
                 </div>
 
                 {/* Progress Track */}
-                <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                <div className="w-full bg-line h-1.5 rounded-full overflow-hidden">
                   <div
-                    className={`h-full rounded-full ${stage.trackColor} transition-all duration-300`}
+                    className={`h-full rounded-full ${stage.trackColor} transition-colors duration-300`}
                     style={{ width: `${Math.max(percentage, 4)}%` }}
                   />
                 </div>
@@ -465,27 +414,27 @@ export const RecruiterDashboard = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         
         {/* Left: Candidates Requiring Review */}
-        <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col shadow-xs">
-          <div className="p-4 border-b border-slate-100 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="lg:col-span-7 glass-card rounded-card overflow-hidden flex flex-col">
+          <div className="p-4 border-b border-line bg-rail/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 className="text-sm font-semibold text-slate-900">Recent Candidate Activity</h2>
-              <span className="text-xs text-slate-500">Recent submissions and assessments in progress</span>
+              <h2 className="text-sm font-semibold text-ink">Recent Candidate Activity</h2>
+              <span className="text-xs text-muted">Recent submissions and assessments in progress</span>
             </div>
 
             {/* Filter */}
             <div className="relative w-full sm:w-48">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-muted absolute left-2.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Filter by name or role..."
                 value={candidateFilter}
                 onChange={(e) => setCandidateFilter(e.target.value)}
-                className="w-full bg-white border border-slate-200 rounded-md pl-8 pr-3 py-1 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600"
+                className="w-full bg-white/75 border border-line rounded-md pl-8 pr-3 py-1 text-xs text-ink placeholder:text-muted focus:outline-none focus:border-brand"
               />
             </div>
           </div>
 
-          <div className="divide-y divide-slate-100 flex-grow">
+          <div className="divide-y divide-line flex-grow">
             {priorityCandidates.length === 0 ? (
               <div className="p-8 text-center">
                 <EmptyState
@@ -503,16 +452,16 @@ export const RecruiterDashboard = () => {
                 return (
                   <div 
                     key={cand.id} 
-                    className="p-3.5 hover:bg-slate-50/80 transition-colors flex items-center justify-between gap-3 group"
+                    className="p-3.5 hover:bg-rail/70 transition-colors flex items-center justify-between gap-3 group"
                   >
                     <div className="flex items-center space-x-3 min-w-0 pr-2">
                       <Avatar name={cand.name} size="sm" />
 
                       <div className="flex flex-col min-w-0 text-left">
-                        <span className="text-xs font-semibold text-slate-900 truncate group-hover:text-blue-600 transition-colors">
+                        <span className="text-xs font-semibold text-ink truncate group-hover:text-brand transition-colors">
                           {cand.name}
                         </span>
-                        <span className="text-[11px] text-slate-500 truncate mt-0.5">
+                        <span className="text-[11px] text-muted truncate mt-0.5">
                           {cand.role || 'Software Engineer'}
                         </span>
                       </div>
@@ -522,10 +471,10 @@ export const RecruiterDashboard = () => {
                       {isEvaluated ? (
                         <>
                           <div className="text-right">
-                            <span className="text-xs font-bold text-slate-900 block">
+                            <span className="text-xs font-semibold text-ink block">
                               {score}%
                             </span>
-                            <span className="text-[10px] text-slate-400 block capitalize">
+                            <span className="text-[10px] text-muted block capitalize">
                               {cand.recommendation ? cand.recommendation.replace('_', ' ').toLowerCase() : 'evaluated'}
                             </span>
                           </div>
@@ -542,7 +491,7 @@ export const RecruiterDashboard = () => {
                         </>
                       ) : (
                         <>
-                          <span className="bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-medium px-2 py-0.5 rounded">
+                          <span className="bg-warning/10 text-warning border border-warning/25 text-[10px] font-medium px-2 py-0.5 rounded">
                             In Progress
                           </span>
                           <Button
@@ -561,11 +510,11 @@ export const RecruiterDashboard = () => {
             )}
           </div>
 
-          <div className="p-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+          <div className="p-3 bg-rail/60 border-t border-line flex items-center justify-between text-xs text-muted">
             <span>Showing {priorityCandidates.length} of {candList.length} candidates</span>
             <button
               onClick={() => navigate('/recruiter/candidates')}
-              className="text-blue-600 hover:text-blue-800 font-medium flex items-center space-x-1"
+              className="text-brand hover:text-brand-deep font-medium flex items-center space-x-1"
             >
               <span>View all candidates</span>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -574,23 +523,23 @@ export const RecruiterDashboard = () => {
         </div>
 
         {/* Right: Active Assessment Tracks */}
-        <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col shadow-xs">
-          <div className="p-4 border-b border-slate-100 bg-slate-50/70 flex items-center justify-between">
+        <div className="lg:col-span-5 glass-card rounded-card overflow-hidden flex flex-col">
+          <div className="p-4 border-b border-line bg-rail/70 flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-semibold text-slate-900">Active Assessments</h2>
-              <span className="text-xs text-slate-500">{intList.length} assessment tracks</span>
+              <h2 className="text-sm font-semibold text-ink">Active Assessments</h2>
+              <span className="text-xs text-muted">{intList.length} assessment tracks</span>
             </div>
 
             <button
               onClick={() => navigate('/recruiter/interviews')}
-              className="text-xs font-medium text-blue-600 hover:text-blue-800 flex items-center space-x-0.5"
+              className="text-xs font-medium text-brand hover:text-brand-deep flex items-center space-x-0.5"
             >
               <span>View all</span>
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </div>
 
-          <div className="divide-y divide-slate-100 flex-grow">
+          <div className="divide-y divide-line flex-grow">
             {intList.length === 0 ? (
               <div className="p-8 text-center">
                 <EmptyState
@@ -608,13 +557,13 @@ export const RecruiterDashboard = () => {
                   <div
                     key={item.id}
                     onClick={() => navigate(`/recruiter/interviews/${item.id}`)}
-                    className="p-3.5 hover:bg-slate-50/80 transition-colors cursor-pointer flex items-center justify-between gap-3 group"
+                    className="p-3.5 hover:bg-rail/70 transition-colors cursor-pointer flex items-center justify-between gap-3 group"
                   >
                     <div className="min-w-0">
-                      <span className="text-xs font-semibold text-slate-900 truncate block group-hover:text-blue-600 transition-colors">
+                      <span className="text-xs font-semibold text-ink truncate block group-hover:text-brand transition-colors">
                         {item.title || item.jobRole}
                       </span>
-                      <div className="flex items-center space-x-2 text-[11px] text-slate-500 mt-0.5">
+                      <div className="flex items-center space-x-2 text-[11px] text-muted mt-0.5">
                         <span>{item.department || 'Engineering'}</span>
                         <span>•</span>
                         <span>{item.duration || 30} mins</span>
@@ -622,10 +571,10 @@ export const RecruiterDashboard = () => {
                     </div>
 
                     <div className="flex items-center space-x-2 shrink-0">
-                      <span className="text-xs font-medium text-slate-600 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
+                      <span className="text-xs font-medium text-body bg-tint px-2 py-0.5 rounded border border-line">
                         {assignedCount} candidates
                       </span>
-                      <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-600" />
+                      <ChevronRight className="w-3.5 h-3.5 text-muted group-hover:text-body" />
                     </div>
                   </div>
                 );
@@ -633,7 +582,7 @@ export const RecruiterDashboard = () => {
             )}
           </div>
 
-          <div className="p-3 bg-slate-50 border-t border-slate-100">
+          <div className="p-3 bg-rail/60 border-t border-line">
             <Button
               onClick={() => navigate('/recruiter/interviews/new')}
               size="xs"
@@ -649,19 +598,19 @@ export const RecruiterDashboard = () => {
       </div>
 
       {/* Corporate Vacancy Postings Hub */}
-      <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+      <div className="glass-card rounded-card p-6 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-line">
           <div>
             <div className="flex items-center space-x-2">
-              <Briefcase className="w-4 h-4 text-blue-600" />
-              <h2 className="text-base font-bold text-slate-900">
+              <Briefcase className="w-4 h-4 text-brand" />
+              <h2 className="text-base font-semibold text-ink">
                 Active Corporate Vacancies
               </h2>
-              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">
+              <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-tint-strong text-brand-deep border border-brand/20">
                 {recentVacancies.length} Published Openings
               </span>
             </div>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-xs text-muted mt-1">
               Live corporate listings published to Seek Thozhil marketplace with autonomous AI assessment routing.
             </p>
           </div>
@@ -689,34 +638,34 @@ export const RecruiterDashboard = () => {
           {recentVacancies.map((vac) => (
             <div
               key={vac.id}
-              className="p-4 border border-slate-200 rounded-xl hover:border-blue-500 hover:shadow-xs transition-all bg-slate-50/50 flex flex-col justify-between"
+              className="p-4 border border-line rounded-xl hover:border-brand hover: transition-colors bg-rail/60 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[11px] font-mono font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-100">
+                  <span className="text-[11px] font-mono font-semibold text-brand-deep bg-tint-strong px-2 py-0.5 rounded border border-line">
                     {vac.department}
                   </span>
-                  <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                  <span className="text-[10px] font-semibold text-success bg-success/10 px-2 py-0.5 rounded border border-success/25">
                     {vac.status}
                   </span>
                 </div>
-                <h3 className="text-sm font-bold text-slate-900 mb-1">
+                <h3 className="text-sm font-semibold text-ink mb-1">
                   {vac.title}
                 </h3>
-                <div className="text-xs text-slate-500 space-y-0.5">
+                <div className="text-xs text-muted space-y-0.5">
                   <p>{vac.location} • {vac.type}</p>
-                  <p className="font-semibold text-slate-700">{vac.salary}</p>
+                  <p className="font-semibold text-body">{vac.salary}</p>
                 </div>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-slate-200/60 flex items-center justify-between text-xs">
-                <span className="text-slate-500 font-medium">
+              <div className="mt-4 pt-3 border-t border-line/60 flex items-center justify-between text-xs">
+                <span className="text-muted font-medium">
                   <strong>{vac.applicants}</strong> Applicants
                 </span>
                 <button
                   type="button"
                   onClick={() => navigate('/job-portal')}
-                  className="font-semibold text-blue-600 hover:text-blue-800 flex items-center space-x-1"
+                  className="font-semibold text-brand hover:text-brand-deep flex items-center space-x-1"
                 >
                   <span>Manage</span>
                   <ChevronRight className="w-3.5 h-3.5" />
@@ -735,14 +684,14 @@ export const RecruiterDashboard = () => {
         size="lg"
       >
         <form onSubmit={handleCreateVacancy} className="space-y-4 text-left">
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-muted">
             Publish an active job opening directly to the Seek Thozhil marketplace and configure automated autonomous evaluation workflows.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Job Title <span className="text-red-500">*</span>
+              <label className="block text-xs font-semibold text-body mb-1">
+                Job Title <span className="text-danger">*</span>
               </label>
               <input
                 type="text"
@@ -750,18 +699,18 @@ export const RecruiterDashboard = () => {
                 placeholder="e.g. Senior Full Stack Engineer"
                 value={vacancyForm.title}
                 onChange={(e) => setVacancyForm({ ...vacancyForm, title: e.target.value })}
-                className="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                className="w-full text-xs px-3 py-2 border border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-brand bg-white/75"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-body mb-1">
                 Department
               </label>
               <select
                 value={vacancyForm.department}
                 onChange={(e) => setVacancyForm({ ...vacancyForm, department: e.target.value })}
-                className="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                className="w-full text-xs px-3 py-2 border border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-brand bg-white/75"
               >
                 <option value="Engineering">Core Engineering</option>
                 <option value="AI & Machine Learning">AI & Machine Learning</option>
@@ -772,7 +721,7 @@ export const RecruiterDashboard = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-body mb-1">
                 Location
               </label>
               <input
@@ -780,18 +729,18 @@ export const RecruiterDashboard = () => {
                 placeholder="e.g. Bengaluru, India (Hybrid)"
                 value={vacancyForm.location}
                 onChange={(e) => setVacancyForm({ ...vacancyForm, location: e.target.value })}
-                className="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                className="w-full text-xs px-3 py-2 border border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-brand bg-white/75"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-body mb-1">
                 Employment Type
               </label>
               <select
                 value={vacancyForm.type}
                 onChange={(e) => setVacancyForm({ ...vacancyForm, type: e.target.value })}
-                className="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                className="w-full text-xs px-3 py-2 border border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-brand bg-white/75"
               >
                 <option value="Full-Time">Full-Time</option>
                 <option value="Contract">Contract (C2H)</option>
@@ -800,7 +749,7 @@ export const RecruiterDashboard = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-body mb-1">
                 Experience Range
               </label>
               <input
@@ -808,12 +757,12 @@ export const RecruiterDashboard = () => {
                 placeholder="e.g. 3 - 6 Years"
                 value={vacancyForm.experience}
                 onChange={(e) => setVacancyForm({ ...vacancyForm, experience: e.target.value })}
-                className="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                className="w-full text-xs px-3 py-2 border border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-brand bg-white/75"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-body mb-1">
                 Offered Compensation
               </label>
               <input
@@ -821,34 +770,34 @@ export const RecruiterDashboard = () => {
                 placeholder="e.g. ₹20 - 32 LPA"
                 value={vacancyForm.salary}
                 onChange={(e) => setVacancyForm({ ...vacancyForm, salary: e.target.value })}
-                className="w-full text-xs px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                className="w-full text-xs px-3 py-2 border border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-brand bg-white/75"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-semibold text-body mb-1">
               Autonomous Evaluation Pipeline
             </label>
-            <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-700 space-y-1.5">
+            <div className="p-3 bg-rail/60 border border-line rounded-lg text-xs text-body space-y-1.5">
               <div className="flex items-center space-x-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-brand" />
                 <span>AI Resume Screener (Sub-second qualification match)</span>
               </div>
               <div className="flex items-center space-x-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-brand" />
                 <span>AI Coding Interviewer (Isolated Docker runtime)</span>
               </div>
               <div className="flex items-center space-x-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-brand" />
                 <span>AI Video Interviewer (Conversational speech & proctoring)</span>
               </div>
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
-              Role Description & Key Responsibilities <span className="text-red-500">*</span>
+            <label className="block text-xs font-semibold text-body mb-1">
+              Role Description & Key Responsibilities <span className="text-danger">*</span>
             </label>
             <textarea
               required
@@ -856,11 +805,11 @@ export const RecruiterDashboard = () => {
               placeholder="Outline primary technical responsibilities, stack requirements, and expected impact..."
               value={vacancyForm.description}
               onChange={(e) => setVacancyForm({ ...vacancyForm, description: e.target.value })}
-              className="w-full text-xs p-3 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white font-sans"
+              className="w-full text-xs p-3 border border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-brand bg-white/75 font-sans"
             />
           </div>
 
-          <div className="flex items-center justify-end space-x-3 pt-3 border-t border-slate-100">
+          <div className="flex items-center justify-end space-x-3 pt-3 border-t border-line">
             <Button
               type="button"
               variant="outline"

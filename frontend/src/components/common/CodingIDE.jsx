@@ -9,17 +9,12 @@ import {
   Minimize2,
   CheckCircle2,
   XCircle,
-  AlertCircle,
-  FileCode,
   Send,
-  Sparkles,
   Code2,
-  Layers,
   Clock,
   Trash2
 } from 'lucide-react';
 import { Button } from '../ui/Button';
-import { Badge } from '../ui/Badge';
 
 export const SUPPORTED_LANGUAGES = [
   { id: 'javascript', label: 'JavaScript (Node.js)', extension: 'js', defaultCode: '// Write your JavaScript solution here\nfunction solution(input) {\n  // Your code logic\n  return input;\n}\n' },
@@ -292,36 +287,36 @@ export const CodingIDE = ({
     <div
       ref={containerRef}
       data-lenis-prevent
-      className={`bg-[#0d1117] border border-slate-800 rounded-xl overflow-hidden flex flex-col shadow-2xl font-mono text-left transition-all ${
-        isFullscreen ? 'fixed inset-4 z-50 rounded-2xl border-blue-500/50 shadow-2xl' : 'h-full min-h-[460px]'
+      className={`glass-card rounded-card overflow-hidden flex flex-col shadow-card font-mono text-left transition-colors ${
+        isFullscreen ? 'fixed inset-4 z-50 rounded-2xl border-brand/50 shadow-card' : 'h-full min-h-[460px]'
       } ${className}`}
     >
       {/* Top IDE Toolbar */}
-      <div className="h-12 bg-[#161b22] border-b border-white/10 px-4 flex items-center justify-between shrink-0 select-none">
+      <div className="h-12 bg-tint/70 border-b border-line px-4 flex items-center justify-between shrink-0 select-none">
         {/* Left: Window Dots & Language Switcher */}
         <div className="flex items-center space-x-3">
           <div className="flex items-center space-x-1.5 mr-1">
-            <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+            <span className="w-2.5 h-2.5 rounded-full bg-danger/80" />
+            <span className="w-2.5 h-2.5 rounded-full bg-warning/80" />
+            <span className="w-2.5 h-2.5 rounded-full bg-success/80" />
           </div>
 
           <div className="flex items-center space-x-2">
-            <Code2 className="w-3.5 h-3.5 text-blue-400" />
+            <Code2 className="w-3.5 h-3.5 text-brand" />
             <select
               value={currentLang}
               onChange={(e) => handleLanguageChange(e.target.value)}
-              className="bg-[#0d1117] border border-white/15 rounded px-2.5 py-1 text-xs text-slate-200 font-semibold focus:outline-none focus:border-blue-500 transition-colors"
+              className="bg-white/70 border border-line rounded px-2.5 py-1 text-xs text-ink font-semibold focus:outline-none focus:border-brand transition-colors"
             >
               {SUPPORTED_LANGUAGES.map((lang) => (
-                <option key={lang.id} value={lang.id} className="bg-[#161b22] text-white">
+                <option key={lang.id} value={lang.id} className="bg-tint/70 text-ink">
                   {lang.label}
                 </option>
               ))}
             </select>
           </div>
 
-          <span className="text-[11px] text-slate-400 hidden sm:inline">
+          <span className="text-[11px] text-muted hidden sm:inline">
             solution.{SUPPORTED_LANGUAGES.find((l) => l.id === currentLang)?.extension || 'js'}
           </span>
         </div>
@@ -331,16 +326,16 @@ export const CodingIDE = ({
           <button
             type="button"
             onClick={handleCopy}
-            className="p-1.5 rounded hover:bg-white/10 text-slate-400 hover:text-white transition-colors"
+            className="p-1.5 rounded hover:bg-tint text-muted hover:text-ink transition-colors"
             title="Copy code to clipboard"
           >
-            {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+            {copied ? <Check className="w-3.5 h-3.5 text-success" /> : <Copy className="w-3.5 h-3.5" />}
           </button>
 
           <button
             type="button"
             onClick={handleReset}
-            className="p-1.5 rounded hover:bg-white/10 text-slate-400 hover:text-white transition-colors"
+            className="p-1.5 rounded hover:bg-tint text-muted hover:text-ink transition-colors"
             title="Reset to boilerplate code"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -349,7 +344,7 @@ export const CodingIDE = ({
           <button
             type="button"
             onClick={() => setIsFullscreen(!isFullscreen)}
-            className="p-1.5 rounded hover:bg-white/10 text-slate-400 hover:text-white transition-colors hidden sm:inline"
+            className="p-1.5 rounded hover:bg-tint text-muted hover:text-ink transition-colors hidden sm:inline"
             title={isFullscreen ? 'Exit Fullscreen' : 'Expand Fullscreen'}
           >
             {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
@@ -362,7 +357,7 @@ export const CodingIDE = ({
             variant="primary"
             icon={Play}
             loading={isRunning}
-            className="bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs px-3 shadow-glow-blue"
+            className="bg-brand hover:bg-brand text-white font-semibold text-xs px-3 shadow-card"
           >
             {isRunning ? 'Running...' : 'Run Code'}
           </Button>
@@ -373,7 +368,7 @@ export const CodingIDE = ({
               size="xs"
               variant="secondary"
               icon={Send}
-              className="bg-emerald-600 hover:bg-emerald-500 text-white border-none font-semibold text-xs px-3"
+              className="bg-success hover:bg-success text-white border-none font-semibold text-xs px-3"
             >
               Submit Code
             </Button>
@@ -382,9 +377,9 @@ export const CodingIDE = ({
       </div>
 
       {/* Center: Split Editor & Line Numbers */}
-      <div className="flex-1 flex overflow-hidden relative bg-[#0d1117] min-h-[220px]">
+      <div className="flex-1 flex overflow-hidden relative bg-white/70 min-h-[220px]">
         {/* Line Numbers Gutter */}
-        <div className="w-11 bg-[#090d14] text-slate-600 text-right py-3 pr-2.5 select-none text-[11px] leading-[22px] border-r border-white/5 shrink-0 overflow-hidden">
+        <div className="w-11 bg-rail/70 text-body text-right py-3 pr-2.5 select-none text-[11px] leading-[22px] border-r border-line/70 shrink-0 overflow-hidden">
           {Array.from({ length: Math.max(lineCount, 15) }, (_, i) => (
             <div key={i}>{i + 1}</div>
           ))}
@@ -400,18 +395,18 @@ export const CodingIDE = ({
           spellCheck={false}
           autoCapitalize="off"
           autoComplete="off"
-          className="flex-1 p-3 bg-transparent text-emerald-300 font-mono text-xs leading-[22px] resize-none focus:outline-none selection:bg-blue-600/30 whitespace-pre overflow-auto"
+          className="flex-1 p-3 bg-transparent text-ink font-mono text-xs leading-[22px] resize-none focus:outline-none selection:bg-brand/30 whitespace-pre overflow-auto"
           placeholder="// Type your implementation here..."
         />
       </div>
 
       {/* Editor Status Bar */}
-      <div className="h-6 bg-[#161b22] border-t border-white/5 px-3 flex items-center justify-between text-[10px] text-slate-500 shrink-0 select-none">
+      <div className="h-6 bg-tint/70 border-t border-line/70 px-3 flex items-center justify-between text-[10px] text-muted shrink-0 select-none">
         <div className="flex items-center space-x-3">
           <span>Lines: {lineCount}</span>
           <span>Chars: {charCount}</span>
-          <span className="text-emerald-500 flex items-center space-x-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+          <span className="text-success flex items-center space-x-1">
+            <span className="w-1.5 h-1.5 rounded-full bg-success" />
             <span>Sandbox Ready</span>
           </span>
         </div>
@@ -423,15 +418,15 @@ export const CodingIDE = ({
       </div>
 
       {/* Bottom Output / Test Cases Panel */}
-      <div className="h-36 bg-[#090d14] border-t border-white/10 flex flex-col shrink-0 overflow-hidden">
+      <div className="h-36 bg-rail/70 border-t border-line flex flex-col shrink-0 overflow-hidden">
         {/* Output Tabs Header */}
-        <div className="h-8 bg-[#111620] border-b border-white/10 px-3 flex items-center justify-between shrink-0 text-xs select-none">
+        <div className="h-8 bg-tint/60 border-b border-line px-3 flex items-center justify-between shrink-0 text-xs select-none">
           <div className="flex items-center space-x-2">
             <button
               type="button"
               onClick={() => setActiveBottomTab('terminal')}
               className={`flex items-center space-x-1.5 px-2.5 py-1 text-[11px] font-semibold rounded-md transition-colors ${
-                activeBottomTab === 'terminal' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'
+                activeBottomTab === 'terminal' ? 'bg-brand text-white' : 'text-muted hover:text-ink'
               }`}
             >
               <Terminal className="w-3 h-3" />
@@ -443,14 +438,14 @@ export const CodingIDE = ({
                 type="button"
                 onClick={() => setActiveBottomTab('tests')}
                 className={`flex items-center space-x-1.5 px-2.5 py-1 text-[11px] font-semibold rounded-md transition-colors ${
-                  activeBottomTab === 'tests' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'
+                  activeBottomTab === 'tests' ? 'bg-brand text-white' : 'text-muted hover:text-ink'
                 }`}
               >
                 <CheckCircle2 className="w-3 h-3" />
                 <span>Test Cases ({testCases.length})</span>
                 {executionMetrics && (
-                  <span className={`text-[9px] px-1.5 py-0.2 rounded font-bold ${
-                    executionMetrics.passedCases === testCases.length ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'
+                  <span className={`text-[9px] px-1.5 py-0.2 rounded font-semibold ${
+                    executionMetrics.passedCases === testCases.length ? 'bg-success/20 text-success' : 'bg-danger/15 text-danger'
                   }`}>
                     {executionMetrics.passedCases}/{testCases.length}
                   </span>
@@ -459,17 +454,17 @@ export const CodingIDE = ({
             )}
           </div>
 
-          <div className="flex items-center space-x-2 text-[10px] text-slate-500">
+          <div className="flex items-center space-x-2 text-[10px] text-muted">
             {executionMetrics && (
-              <span className="flex items-center space-x-1 text-slate-400">
-                <Clock className="w-3 h-3 text-blue-400" />
+              <span className="flex items-center space-x-1 text-muted">
+                <Clock className="w-3 h-3 text-brand" />
                 <span>{executionMetrics.durationMs}ms</span>
               </span>
             )}
             <button
               type="button"
               onClick={() => setTerminalLogs([])}
-              className="hover:text-slate-300 p-1"
+              className="hover:text-muted p-1"
               title="Clear terminal logs"
             >
               <Trash2 className="w-3 h-3" />
@@ -479,9 +474,9 @@ export const CodingIDE = ({
 
         {/* Tab Content: Console Logs */}
         {activeBottomTab === 'terminal' && (
-          <div className="flex-1 p-3 overflow-y-auto font-mono text-[11px] space-y-1 text-slate-300 leading-relaxed select-text">
+          <div className="flex-1 p-3 overflow-y-auto font-mono text-[11px] space-y-1 text-muted leading-relaxed select-text">
             {terminalLogs.length === 0 ? (
-              <div className="text-slate-500 italic text-[11px] flex items-center space-x-1.5 py-2">
+              <div className="text-muted text-[11px] flex items-center space-x-1.5 py-2">
                 <span>Execution sandbox ready. Write your solution and click "Run Code" (Cmd+Enter).</span>
               </div>
             ) : (
@@ -490,12 +485,12 @@ export const CodingIDE = ({
                   key={i}
                   className={`leading-snug ${
                     log.type === 'error'
-                      ? 'text-rose-400 font-semibold'
+                      ? 'text-danger font-semibold'
                       : log.type === 'success'
-                        ? 'text-emerald-400 font-semibold'
+                        ? 'text-success font-semibold'
                         : log.type === 'warn'
-                          ? 'text-amber-400'
-                          : 'text-slate-300'
+                          ? 'text-warning'
+                          : 'text-muted'
                   }`}
                 >
                   {log.text}
@@ -509,7 +504,7 @@ export const CodingIDE = ({
         {activeBottomTab === 'tests' && (
           <div className="flex-1 p-3 overflow-y-auto space-y-2 text-xs select-text">
             {testResults.length === 0 ? (
-              <div className="text-slate-500 italic text-[11px] py-2">
+              <div className="text-muted text-[11px] py-2">
                 Click "Run Code" to execute tests against defined fixtures.
               </div>
             ) : (
@@ -518,26 +513,26 @@ export const CodingIDE = ({
                   key={tr.caseIndex}
                   className={`p-2 rounded-lg border text-[11px] flex items-center justify-between ${
                     tr.passed
-                      ? 'bg-emerald-500/5 border-emerald-500/20 text-emerald-200'
-                      : 'bg-rose-500/5 border-rose-500/20 text-rose-200'
+                      ? 'bg-success/5 border-success/50 text-success'
+                      : 'bg-danger/5 border-danger/25 text-danger'
                   }`}
                 >
                   <div className="flex items-center space-x-2">
                     {tr.passed ? (
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 text-success shrink-0" />
                     ) : (
-                      <XCircle className="w-4 h-4 text-rose-400 shrink-0" />
+                      <XCircle className="w-4 h-4 text-danger shrink-0" />
                     )}
                     <div>
-                      <span className="font-bold">Test Case {tr.caseIndex}:</span>{' '}
-                      <span className="text-slate-400">Input: {tr.input}</span>
+                      <span className="font-semibold">Test Case {tr.caseIndex}:</span>{' '}
+                      <span className="text-muted">Input: {tr.input}</span>
                     </div>
                   </div>
                   <div className="text-right">
-                    <span className="text-slate-400">Expected: </span>
-                    <span className="font-semibold text-slate-200">{tr.expected}</span>
+                    <span className="text-muted">Expected: </span>
+                    <span className="font-semibold text-ink">{tr.expected}</span>
                     {!tr.passed && (
-                      <span className="text-rose-400 ml-2">Got: {tr.actual}</span>
+                      <span className="text-danger ml-2">Got: {tr.actual}</span>
                     )}
                   </div>
                 </div>

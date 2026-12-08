@@ -3,6 +3,8 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 
+const EASE = [0.22, 1, 0.36, 1];
+
 export const Modal = ({
   isOpen = false,
   onClose,
@@ -11,7 +13,6 @@ export const Modal = ({
   size = 'md',
   closeOnOverlayClick = true,
 }) => {
-  // ESC key listener for modal close
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
@@ -37,42 +38,36 @@ export const Modal = ({
     <AnimatePresence>
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.18, ease: EASE }}
             onClick={closeOnOverlayClick ? onClose : undefined}
-            className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"
+            className="fixed inset-0 bg-ink/30 backdrop-blur-sm"
           />
 
-          {/* Modal Container */}
           <motion.div
-            initial={{ scale: 0.95, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.95, opacity: 0 }}
-            transition={{ type: 'spring', duration: 0.35, bounce: 0.2 }}
-            className={`relative bg-brandSurface w-full ${sizes[size]} rounded-xl shadow-xl border border-brandBorder overflow-hidden flex flex-col z-10`}
+            initial={{ scale: 0.98, opacity: 0, y: 6 }}
+            animate={{ scale: 1, opacity: 1, y: 0 }}
+            exit={{ scale: 0.98, opacity: 0, y: 6 }}
+            transition={{ duration: 0.2, ease: EASE }}
+            className={`glass-overlay relative z-10 flex w-full flex-col overflow-hidden rounded-panel ${sizes[size] || sizes.md}`}
+            role="dialog"
+            aria-modal="true"
           >
-            {/* Header */}
-            <div className="px-5 py-4 border-b border-brandBorder flex items-center justify-between">
-              {title && (
-                <h3 className="text-base font-semibold text-brandHeading">
-                  {title}
-                </h3>
-              )}
+            <div className="flex items-center justify-between border-b border-line px-5 py-4">
+              {title && <h3 className="text-base font-semibold text-ink">{title}</h3>}
               <button
                 onClick={onClose}
-                className="text-brandBody hover:text-brandHeading hover:bg-gray-100 p-1 rounded-lg transition-all duration-150 focus:outline-none"
+                className="rounded-lg p-1 text-muted transition-colors hover:bg-tint hover:text-ink focus:outline-none"
+                aria-label="Close dialog"
               >
-                <X className="w-4.5 h-4.5" />
+                <X className="h-4 w-4" />
               </button>
             </div>
 
-            {/* Body */}
-            <div className="px-6 py-5 overflow-y-auto max-h-[80vh]">
-              {children}
-            </div>
+            <div className="max-h-[80vh] overflow-y-auto px-6 py-5">{children}</div>
           </motion.div>
         </div>
       )}
@@ -81,3 +76,5 @@ export const Modal = ({
 
   return createPortal(modalContent, document.body);
 };
+
+export default Modal;

@@ -151,28 +151,28 @@ export const AIReportModal: React.FC<AIReportModalProps> = ({
   let scoreColorClass = 'text-danger';
   let strokeColorClass = 'stroke-danger';
   let ringBg = 'bg-danger/8';
-  let statusBadge = { text: 'Critical', bg: 'bg-red-50 text-red-600 border border-red-200 dark:bg-red-950/30 dark:text-red-400 dark:border-red-800/40' };
-  let headerGradient = 'from-red-500/10 via-transparent to-transparent';
+  let statusBadge = { text: 'Critical', bg: 'bg-danger/10 text-danger border border-danger/25   ' };
+  let headerGradient = 'from-danger/10 via-transparent to-transparent';
 
   if (score >= 80) {
-    scoreColorClass = 'text-emerald-600 dark:text-emerald-400';
-    strokeColorClass = 'stroke-emerald-500';
-    ringBg = 'bg-emerald-500/8';
-    statusBadge = { text: 'Excellent', bg: 'bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/30 dark:text-emerald-400 dark:border-emerald-800/40' };
-    headerGradient = 'from-emerald-500/10 via-transparent to-transparent';
+    scoreColorClass = 'text-success ';
+    strokeColorClass = 'stroke-success';
+    ringBg = 'bg-success/8';
+    statusBadge = { text: 'Excellent', bg: 'bg-success/10 text-success border border-success/25   ' };
+    headerGradient = 'from-success/10 via-transparent to-transparent';
   } else if (score >= 50) {
-    scoreColorClass = 'text-amber-600 dark:text-amber-400';
-    strokeColorClass = 'stroke-amber-500';
-    ringBg = 'bg-amber-500/8';
-    statusBadge = { text: 'Moderate', bg: 'bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950/30 dark:text-amber-400 dark:border-amber-800/40' };
-    headerGradient = 'from-amber-500/10 via-transparent to-transparent';
+    scoreColorClass = 'text-warning';
+    strokeColorClass = 'stroke-warning';
+    ringBg = 'bg-warning/8';
+    statusBadge = { text: 'Moderate', bg: 'bg-warning/10 text-warning border border-warning/25' };
+    headerGradient = 'from-warning/10 via-transparent to-transparent';
   }
 
   const criteria = [
-    { name: 'Relevance to Objective', score: Math.min(100, Math.round(score * 1.02)), color: 'bg-blue-500' },
-    { name: 'Technical Depth', score: Math.round(score * 0.96), color: 'bg-violet-500' },
-    { name: 'Verification & Testing', score: Math.round(score * 0.92), color: 'bg-teal-500' },
-    { name: 'Code Quality & Structure', score: Math.min(100, Math.round(score * 0.98)), color: 'bg-indigo-500' },
+    { name: 'Relevance to Objective', score: Math.min(100, Math.round(score * 1.02)), color: 'bg-brand' },
+    { name: 'Technical Depth', score: Math.round(score * 0.96), color: 'bg-brand-deep' },
+    { name: 'Verification & Testing', score: Math.round(score * 0.92), color: 'bg-brand/70' },
+    { name: 'Code Quality & Structure', score: Math.min(100, Math.round(score * 0.98)), color: 'bg-brand' },
   ];
 
   const toggleSection = (key: string) => {
@@ -206,12 +206,12 @@ export const AIReportModal: React.FC<AIReportModalProps> = ({
             style={{ position: 'fixed', inset: 0 }}
           >
             <div
-              className="pointer-events-auto w-full max-w-4xl max-h-[92vh] bg-white dark:bg-cardDark rounded border border-borderLight dark:border-borderDark shadow-modal dark:shadow-modal-dark flex flex-col overflow-hidden"
+              className="pointer-events-auto w-full max-w-4xl max-h-[92vh] bg-white/75 rounded border border-borderLight shadow-modal flex flex-col overflow-hidden"
               onClick={e => e.stopPropagation()}
             >
 
               {/* ── Modal Header ── */}
-              <div className="flex items-center justify-between px-6 py-4 border-b border-borderLight dark:border-borderDark">
+              <div className="flex items-center justify-between px-6 py-4 border-b border-borderLight">
                 {/* Decorative blur removed */}
 
                 <div className="flex items-center gap-3">
@@ -219,10 +219,10 @@ export const AIReportModal: React.FC<AIReportModalProps> = ({
                     <FileText size={14} className="text-white" />
                   </div>
                   <div>
-                    <h2 className="text-sm font-semibold text-textPrimary-light dark:text-textPrimary-dark" style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}>
+                    <h2 className="text-sm font-semibold text-textPrimary-light">
                       AI Evaluation Report
                     </h2>
-                    <p className="text-[11px] text-textSecondary-light dark:text-textSecondary-dark">
+                    <p className="text-[11px] text-textSecondary-light">
                       Automated log review
                     </p>
                   </div>
@@ -231,16 +231,16 @@ export const AIReportModal: React.FC<AIReportModalProps> = ({
                 <div className="flex items-center gap-3">
                   {/* Meta info */}
                   {(submittedAt || projectName) && (
-                    <div className="hidden sm:flex flex-col items-end gap-0.5">
-                      {internName && <span className="label-caps text-textSecondary-light dark:text-textSecondary-dark normal-case" style={{ fontFamily: 'Inter, sans-serif', textTransform: 'none', letterSpacing: 'normal', fontSize: '0.6875rem' }}>{internName}</span>}
-                      {projectName && <span className="label-caps text-textSecondary-light dark:text-textSecondary-dark normal-case" style={{ fontFamily: 'Inter, sans-serif', textTransform: 'none', letterSpacing: 'normal', fontSize: '0.6875rem' }}>{projectName}</span>}
-                      {submittedAt && <span className="label-caps text-textSecondary-light dark:text-textSecondary-dark normal-case" style={{ fontFamily: 'Inter, sans-serif', textTransform: 'none', letterSpacing: 'normal', fontSize: '0.6875rem' }}>{new Date(submittedAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}</span>}
+                    <div className="hidden sm:flex flex-col items-end gap-0.5 text-xs text-textSecondary-light">
+                      {internName && <span>{internName}</span>}
+                      {projectName && <span>{projectName}</span>}
+                      {submittedAt && <span>{new Date(submittedAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}</span>}
                     </div>
                   )}
                   <button
                     id="ai-report-close-btn"
                     onClick={onClose}
-                    className="w-8 h-8 rounded border border-borderLight dark:border-borderDark hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-textSecondary-light dark:text-textSecondary-dark transition-colors"
+                    className="w-8 h-8 rounded border border-borderLight hover:bg-tint flex items-center justify-center text-textSecondary-light transition-colors"
                   >
                     <X size={15} />
                   </button>
@@ -251,7 +251,7 @@ export const AIReportModal: React.FC<AIReportModalProps> = ({
               <div ref={scrollRef} className="flex-1 overflow-y-auto modal-scroll">
 
                 {/* ── Hero Score Section ── */}
-                <div className="px-6 py-6 border-b border-borderLight dark:border-borderDark">
+                <div className="px-6 py-6 border-b border-borderLight">
                   <div className="flex flex-col sm:flex-row items-center sm:items-start gap-8">
 
                     {/* Score Ring */}
@@ -262,13 +262,13 @@ export const AIReportModal: React.FC<AIReportModalProps> = ({
                           stroke={7}
                           progress={animatedScore}
                           colorClass={strokeColorClass}
-                          ringColorClass="stroke-slate-200 dark:stroke-slate-700"
+                          ringColorClass="stroke-line "
                         />
                         <div className="absolute inset-0 flex flex-col items-center justify-center">
-                          <span className={`text-4xl font-bold tracking-tight ${scoreColorClass}`} style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}>
+                          <span className={`text-4xl font-semibold tracking-tight tabular-nums ${scoreColorClass}`}>
                             {animatedScore}
                           </span>
-                          <span className="label-caps text-textSecondary-light dark:text-textSecondary-dark">
+                          <span className="text-xs font-medium text-textSecondary-light tabular-nums">
                             / 100
                           </span>
                         </div>
@@ -278,8 +278,8 @@ export const AIReportModal: React.FC<AIReportModalProps> = ({
                         score >= 50 ? 'status-chip-warning' :
                         'status-chip-error'
                       }`}>{statusBadge.text}</span>
-                      <div className="label-caps text-textSecondary-light dark:text-textSecondary-dark normal-case" style={{ fontFamily: 'Inter, sans-serif', textTransform: 'none', letterSpacing: 'normal', fontSize: '0.6875rem' }}>
-                        Confidence: <span className="font-semibold text-textPrimary-light dark:text-textPrimary-dark">{Math.round((review.confidence ?? 0.9) * 100)}%</span>
+                      <div className="text-xs text-textSecondary-light tabular-nums">
+                        Confidence: <span className="font-semibold text-textPrimary-light">{Math.round((review.confidence ?? 0.9) * 100)}%</span>
                       </div>
                     </div>
 
@@ -288,43 +288,43 @@ export const AIReportModal: React.FC<AIReportModalProps> = ({
                       <div>
                         <div className="flex items-center gap-2 mb-2">
                           <Award size={14} className="text-primary" />
-                          <h3 className="text-[11px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                          <h3 className="text-[11px] font-semibold text-muted">
                             Overall Assessment
                           </h3>
                         </div>
-                        <p className="text-base font-medium text-textPrimary-light dark:text-textPrimary-dark leading-relaxed border-l-4 border-borderLight dark:border-borderDark pl-4">
+                        <p className="text-base font-medium text-textPrimary-light leading-relaxed border-l-4 border-borderLight pl-4">
                           "{review.feedback}"
                         </p>
                       </div>
 
                       {/* TTS Player */}
-                      <div className="p-3 rounded border border-borderLight dark:border-borderDark bg-bgLight dark:bg-bgDark">
+                      <div className="p-3 rounded border border-borderLight bg-bgLight">
                         <div className="flex items-center gap-2 mb-2">
-                          <Volume2 size={13} className="text-textSecondary-light dark:text-textSecondary-dark" />
-                          <span className="label-caps text-textSecondary-light dark:text-textSecondary-dark">Listen</span>
-                          <span className={`ml-auto flex items-center gap-1.5 label-caps text-textSecondary-light dark:text-textSecondary-dark normal-case`} style={{ fontFamily: 'Inter, sans-serif', textTransform: 'none', letterSpacing: 'normal', fontSize: '0.6875rem' }}>
-                            <span className={`w-1.5 h-1.5 rounded-full ${ttsState === 'speaking' ? 'bg-secondary animate-pulse' : ttsState === 'paused' ? 'bg-warning' : 'bg-slate-300 dark:bg-slate-600'}`} />
+                          <Volume2 size={13} className="text-textSecondary-light" />
+                          <span className="text-xs font-medium text-textSecondary-light">Listen</span>
+                          <span className="ml-auto flex items-center gap-1.5 text-xs text-textSecondary-light">
+                            <span className={`w-1.5 h-1.5 rounded-full ${ttsState === 'speaking' ? 'bg-secondary' : ttsState === 'paused' ? 'bg-warning' : 'bg-line'}`} />
                             {ttsStatus}
                           </span>
                         </div>
                         <div className="flex items-center gap-2 flex-wrap">
                           {ttsState === 'idle' && (
-                            <button onClick={playTTS} className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-borderLight dark:border-borderDark rounded hover:border-secondary hover:text-secondary transition-colors text-textSecondary-light dark:text-textSecondary-dark">
+                            <button onClick={playTTS} className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-borderLight rounded hover:border-secondary hover:text-secondary transition-colors text-textSecondary-light">
                               <Play size={11} fill="currentColor" /> Play
                             </button>
                           )}
                           {ttsState === 'speaking' && (
-                            <button onClick={pauseTTS} className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-borderLight dark:border-borderDark rounded hover:border-warning hover:text-warning transition-colors text-textSecondary-light dark:text-textSecondary-dark">
+                            <button onClick={pauseTTS} className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-borderLight rounded hover:border-warning hover:text-warning transition-colors text-textSecondary-light">
                               <Pause size={11} fill="currentColor" /> Pause
                             </button>
                           )}
                           {ttsState === 'paused' && (
-                            <button onClick={resumeTTS} className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-borderLight dark:border-borderDark rounded hover:border-secondary hover:text-secondary transition-colors text-textSecondary-light dark:text-textSecondary-dark">
+                            <button onClick={resumeTTS} className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-borderLight rounded hover:border-secondary hover:text-secondary transition-colors text-textSecondary-light">
                               <Play size={11} fill="currentColor" /> Resume
                             </button>
                           )}
                           {ttsState !== 'idle' && (
-                            <button onClick={stopTTS} className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-borderLight dark:border-borderDark rounded hover:border-danger hover:text-danger transition-colors text-textSecondary-light dark:text-textSecondary-dark">
+                            <button onClick={stopTTS} className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-borderLight rounded hover:border-danger hover:text-danger transition-colors text-textSecondary-light">
                               <Square size={11} fill="currentColor" /> Stop
                             </button>
                           )}
@@ -336,10 +336,10 @@ export const AIReportModal: React.FC<AIReportModalProps> = ({
                         {criteria.map((crit, idx) => (
                           <div key={idx} className="space-y-1">
                             <div className="flex justify-between text-[11px] font-semibold">
-                              <span className="text-slate-600 dark:text-slate-300">{crit.name}</span>
-                              <span className="text-slate-400 dark:text-slate-500">{crit.score}%</span>
+                              <span className="text-body">{crit.name}</span>
+                              <span className="text-muted">{crit.score}%</span>
                             </div>
-                            <div className="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                            <div className="h-1.5 w-full bg-tint rounded-full overflow-hidden">
                               <motion.div
                                 initial={{ width: 0 }}
                                 animate={{ width: `${crit.score}%` }}
@@ -355,14 +355,14 @@ export const AIReportModal: React.FC<AIReportModalProps> = ({
                 </div>
 
                 {/* ── Expandable Sections ── */}
-                <div className="divide-y divide-borderLight dark:divide-borderDark">
+                <div className="divide-y divide-borderLight">
 
                   {/* Strengths */}
                   <SectionAccordion
                     id="strengths"
                     title="Strengths"
-                    icon={<CheckCircle2 size={15} className="text-emerald-500" />}
-                    badgeColor="bg-emerald-50 text-emerald-600 border-emerald-200 dark:bg-emerald-950/30 dark:text-emerald-400 dark:border-emerald-800/40"
+                    icon={<CheckCircle2 size={15} className="text-success" />}
+                    badgeColor="bg-success/10 text-success border-success/25   "
                     count={review.strengths?.length ?? 0}
                     isExpanded={expandedSection === 'strengths'}
                     onToggle={() => toggleSection('strengths')}
@@ -374,9 +374,9 @@ export const AIReportModal: React.FC<AIReportModalProps> = ({
                           initial={{ opacity: 0, x: -12 }}
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ delay: i * 0.07 }}
-                          className="flex items-start gap-3 text-sm text-slate-600 dark:text-slate-300"
+                          className="flex items-start gap-3 text-sm text-body"
                         >
-                          <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                          <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-success shrink-0" />
                           {str}
                         </motion.li>
                       ))}
@@ -387,8 +387,8 @@ export const AIReportModal: React.FC<AIReportModalProps> = ({
                   <SectionAccordion
                     id="weaknesses"
                     title="Bugs & Issues"
-                    icon={<AlertOctagon size={15} className="text-red-500" />}
-                    badgeColor="bg-red-50 text-red-600 border-red-200 dark:bg-red-950/30 dark:text-red-400 dark:border-red-800/40"
+                    icon={<AlertOctagon size={15} className="text-danger" />}
+                    badgeColor="bg-danger/10 text-danger border-danger/25   "
                     count={review.weaknesses?.length ?? 0}
                     isExpanded={expandedSection === 'weaknesses'}
                     onToggle={() => toggleSection('weaknesses')}
@@ -401,16 +401,16 @@ export const AIReportModal: React.FC<AIReportModalProps> = ({
                             initial={{ opacity: 0, x: -12 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: i * 0.07 }}
-                            className="flex items-start gap-3 text-sm text-slate-600 dark:text-slate-300"
+                            className="flex items-start gap-3 text-sm text-body"
                           >
-                            <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-red-500 shrink-0" />
+                            <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-danger shrink-0" />
                             {weak}
                           </motion.li>
                         ))}
                       </ul>
                     ) : (
-                      <p className="text-sm font-medium italic text-slate-400 dark:text-slate-500">
-                        No bugs found.
+                      <p className="text-sm font-medium text-muted">
+                        No bugs found
                       </p>
                     )}
                   </SectionAccordion>
@@ -419,8 +419,8 @@ export const AIReportModal: React.FC<AIReportModalProps> = ({
                   <SectionAccordion
                     id="suggestions"
                     title="Actionable Suggestions"
-                    icon={<Lightbulb size={15} className="text-amber-500" />}
-                    badgeColor="bg-amber-50 text-amber-600 border-amber-200 dark:bg-amber-950/30 dark:text-amber-400 dark:border-amber-800/40"
+                    icon={<Lightbulb size={15} className="text-warning" />}
+                    badgeColor="bg-warning/10 text-warning border-warning/25   "
                     count={review.suggestions?.length ?? 0}
                     isExpanded={expandedSection === 'suggestions'}
                     onToggle={() => toggleSection('suggestions')}
@@ -433,18 +433,18 @@ export const AIReportModal: React.FC<AIReportModalProps> = ({
                             initial={{ opacity: 0, x: -12 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: i * 0.07 }}
-                            className="flex items-start gap-3 text-sm text-slate-600 dark:text-slate-300"
+                            className="flex items-start gap-3 text-sm text-body"
                           >
-                            <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
-                            <div className="whitespace-pre-wrap font-mono text-xs p-1 bg-amber-50/50 dark:bg-amber-900/10 rounded-md overflow-x-auto w-full">
+                            <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-warning shrink-0" />
+                            <div className="whitespace-pre-wrap font-mono text-xs p-1 bg-warning/10 rounded-md overflow-x-auto w-full">
                               {sug}
                             </div>
                           </motion.li>
                         ))}
                       </ul>
                     ) : (
-                      <p className="text-sm font-medium italic text-slate-400 dark:text-slate-500">
-                        No suggestions.
+                      <p className="text-sm font-medium text-muted">
+                        No suggestions
                       </p>
                     )}
                   </SectionAccordion>
@@ -453,8 +453,8 @@ export const AIReportModal: React.FC<AIReportModalProps> = ({
                   <SectionAccordion
                     id="missing"
                     title="Missing Requirements"
-                    icon={<AlertTriangle size={15} className="text-orange-500" />}
-                    badgeColor="bg-orange-50 text-orange-600 border-orange-200 dark:bg-orange-950/30 dark:text-orange-400 dark:border-orange-800/40"
+                    icon={<AlertTriangle size={15} className="text-warning" />}
+                    badgeColor="bg-warning/10 text-warning border-warning/25"
                     count={review.missing?.length ?? 0}
                     isExpanded={expandedSection === 'missing'}
                     onToggle={() => toggleSection('missing')}
@@ -467,16 +467,16 @@ export const AIReportModal: React.FC<AIReportModalProps> = ({
                             initial={{ opacity: 0, x: -12 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: i * 0.07 }}
-                            className="flex items-start gap-3 text-sm text-slate-600 dark:text-slate-300"
+                            className="flex items-start gap-3 text-sm text-body"
                           >
-                            <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-orange-500 shrink-0" />
+                            <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-warning shrink-0" />
                             {m}
                           </motion.li>
                         ))}
                       </ul>
                     ) : (
-                      <p className="text-sm font-medium italic text-slate-400 dark:text-slate-500">
-                        Nothing missing.
+                      <p className="text-sm font-medium text-muted">
+                        Nothing missing
                       </p>
                     )}
                   </SectionAccordion>
@@ -484,19 +484,19 @@ export const AIReportModal: React.FC<AIReportModalProps> = ({
 
                 {/* ── Manager Summary ── */}
                 {review.managerSummary && (
-                  <div className="px-6 py-6 border-t border-borderLight dark:border-borderDark space-y-4">
+                  <div className="px-6 py-6 border-t border-borderLight space-y-4">
                     <div className="flex items-center gap-2 mb-3">
-                      <ClipboardList size={14} className="text-textSecondary-light dark:text-textSecondary-dark" />
-                      <span className="label-caps text-textSecondary-light dark:text-textSecondary-dark">Manager Summary</span>
+                      <ClipboardList size={14} className="text-textSecondary-light" />
+                      <span className="text-xs font-medium text-textSecondary-light">Manager Summary</span>
                     </div>
 
-                    <div className="p-4 rounded border border-borderLight dark:border-borderDark bg-bgLight dark:bg-bgDark space-y-4">
+                    <div className="p-4 rounded border border-borderLight bg-bgLight space-y-4">
                       {/* Score + Risk */}
                       <div className="flex flex-wrap items-center gap-3">
                         <div className="flex items-center gap-2 text-sm">
                           <TrendingUp size={14} className="text-primary" />
-                          <span className="text-slate-500 dark:text-slate-400 font-medium">Score:</span>
-                          <span className={`font-extrabold text-base ${scoreColorClass}`}>{review.score} / 100</span>
+                          <span className="text-muted font-medium">Score:</span>
+                          <span className={`font-semibold text-base ${scoreColorClass}`}>{review.score} / 100</span>
                         </div>
                         {review.riskLevel && (
                           <span className={`status-chip ${
@@ -509,15 +509,15 @@ export const AIReportModal: React.FC<AIReportModalProps> = ({
                         )}
                       </div>
 
-                      <p className="text-sm font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
+                      <p className="text-sm font-medium text-body leading-relaxed">
                         {review.managerSummary}
                       </p>
 
                       {review.recommendation && (
-                        <div className="flex items-start gap-3 bg-bgLight dark:bg-bgDark border border-borderLight dark:border-borderDark rounded p-3">
+                        <div className="flex items-start gap-3 bg-bgLight border border-borderLight rounded p-3">
                           <div>
-                            <div className="label-caps text-textSecondary-light dark:text-textSecondary-dark mb-1">Recommendation</div>
-                            <p className="text-sm font-medium text-textPrimary-light dark:text-textPrimary-dark leading-relaxed">
+                            <div className="text-xs font-medium text-textSecondary-light mb-1">Recommendation</div>
+                            <p className="text-sm font-medium text-textPrimary-light leading-relaxed">
                               {review.recommendation}
                             </p>
                           </div>
@@ -529,8 +529,8 @@ export const AIReportModal: React.FC<AIReportModalProps> = ({
               </div>
 
               {/* ── Footer ── */}
-              <div className="px-6 py-3 border-t border-borderLight dark:border-borderDark bg-bgLight dark:bg-bgDark flex items-center justify-between">
-                <div className="label-caps text-textSecondary-light dark:text-textSecondary-dark">
+              <div className="px-6 py-3 border-t border-borderLight bg-bgLight flex items-center justify-between">
+                <div className="text-xs font-medium text-textSecondary-light">
                   Automated review
                 </div>
                 <button
@@ -573,16 +573,16 @@ const SectionAccordion: React.FC<SectionAccordionProps> = ({
   <div>
     <button
       onClick={onToggle}
-      className="w-full flex items-center justify-between px-6 py-4 hover:bg-bgLight dark:hover:bg-bgDark transition-colors text-left"
+      className="w-full flex items-center justify-between px-6 py-4 hover:bg-bgLight transition-colors text-left"
     >
       <div className="flex items-center gap-3">
         {icon}
-        <span className="text-sm font-medium text-textPrimary-light dark:text-textPrimary-dark">{title}</span>
+        <span className="text-sm font-medium text-textPrimary-light">{title}</span>
         <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full border ${badgeColor}`}>
           {count}
         </span>
       </div>
-      <div className="text-textSecondary-light dark:text-textSecondary-dark">
+      <div className="text-textSecondary-light">
         {isExpanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
       </div>
     </button>

@@ -1,9 +1,8 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FileSpreadsheet, Plus, Clock, FileText, ArrowRight, CheckCircle2, BookOpen } from 'lucide-react';
+import { Clock, ArrowRight, BookOpen } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { Button } from '../components/ui/Button';
-import { Badge } from '../components/ui/Badge';
 import { EmptyState } from '../components/ui/EmptyState';
 import { BrandLoader } from '../components/common/BrandLoader';
 
@@ -42,12 +41,12 @@ export const InterviewTemplates = () => {
   const tplList = templates || [];
 
   return (
-    <div className="space-y-6 flex-1 flex flex-col text-left font-sans text-slate-900">
+    <div className="space-y-6 flex-1 flex flex-col text-left font-sans text-ink">
       {/* Header Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200 select-none">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-line select-none">
         <div>
-          <h1 className="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">Assessment Templates</h1>
-          <p className="text-xs text-slate-500 mt-0.5">Ready-to-use evaluation blueprints mapped to standard technical hiring roles.</p>
+          <h1 className="text-xl md:text-2xl font-semibold text-ink tracking-tight">Assessment Templates</h1>
+          <p className="text-xs text-muted mt-0.5">Ready-to-use evaluation blueprints mapped to standard technical hiring roles.</p>
         </div>
       </div>
 
@@ -62,19 +61,19 @@ export const InterviewTemplates = () => {
           {tplList.map((tpl) => (
             <div
               key={tpl.id}
-              className="bg-white rounded-xl border border-slate-200 p-5 hover:border-slate-300 shadow-xs transition-colors flex flex-col justify-between space-y-4 group"
+              className="bg-white/75 rounded-xl border border-line p-5 hover:border-line transition-colors flex flex-col justify-between space-y-4 group"
             >
               <div className="space-y-3">
                 <div className="space-y-1">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200 inline-block">
+                  <span className="text-[10px] font-semibold text-body bg-tint px-2 py-0.5 rounded-md border border-line inline-block">
                     {tpl.department || 'Engineering'}
                   </span>
-                  <h3 className="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors tracking-tight">
+                  <h3 className="text-sm font-semibold text-ink group-hover:text-brand transition-colors tracking-tight">
                     {tpl.name}
                   </h3>
                 </div>
 
-                <p className="text-xs text-slate-500 leading-relaxed line-clamp-3">
+                <p className="text-xs text-muted leading-relaxed line-clamp-3">
                   {tpl.description || 'Standard technical evaluation blueprint.'}
                 </p>
 
@@ -84,7 +83,7 @@ export const InterviewTemplates = () => {
                     {tpl.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="text-[10px] font-semibold bg-slate-50 border border-slate-200 px-2 py-0.5 rounded-md text-slate-600"
+                        className="text-[10px] font-semibold bg-rail/60 border border-line px-2 py-0.5 rounded-md text-body"
                       >
                         {skill}
                       </span>
@@ -93,14 +92,14 @@ export const InterviewTemplates = () => {
                 )}
               </div>
 
-              <div className="pt-3 border-t border-slate-100 space-y-3">
-                <div className="flex items-center justify-between text-xs text-slate-500 font-medium">
+              <div className="pt-3 border-t border-line space-y-3">
+                <div className="flex items-center justify-between text-xs text-muted font-medium">
                   <span className="flex items-center space-x-1">
-                    <BookOpen className="w-3.5 h-3.5 text-slate-400" />
+                    <BookOpen className="w-3.5 h-3.5 text-muted" />
                     <span>{tpl.questionCount || tpl.questions?.length || 0} Questions</span>
                   </span>
                   <span className="flex items-center space-x-1">
-                    <Clock className="w-3.5 h-3.5 text-slate-400" />
+                    <Clock className="w-3.5 h-3.5 text-muted" />
                     <span>{tpl.duration || 30} mins</span>
                   </span>
                 </div>

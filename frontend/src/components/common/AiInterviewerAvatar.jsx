@@ -65,28 +65,28 @@ export const AiInterviewerAvatar = ({
   }, [isSpeaking, isListening, isThinking]);
 
   return (
-    <div className={`relative flex flex-col items-center justify-between select-none overflow-hidden rounded-xl bg-slate-900 p-6 border border-slate-800 shadow-xs ${className}`}>
+    <div className={`relative flex flex-col items-center justify-between select-none overflow-hidden rounded-xl bg-ink p-6 border border-line  ${className}`}>
       
       {/* Top Presence Bar */}
-      <div className="w-full flex items-center justify-between z-10 text-xs pb-3 border-b border-slate-800/80">
+      <div className="w-full flex items-center justify-between z-10 text-xs pb-3 border-b border-line/80">
         <div className="flex items-center space-x-2.5">
-          <div className="w-6 h-6 rounded-md bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 font-bold text-[11px]">
+          <div className="w-6 h-6 rounded-md bg-brand/20 border border-brand/30 flex items-center justify-center text-brand font-semibold text-[11px]">
             IX
           </div>
-          <span className="font-semibold text-slate-200">Ava</span>
-          <span className="text-slate-500">•</span>
-          <span className="text-slate-400 text-[11px]">Lead AI Evaluator</span>
+          <span className="font-semibold text-white">Ava</span>
+          <span className="text-muted">•</span>
+          <span className="text-muted text-[11px]">Lead AI Evaluator</span>
         </div>
 
         {/* Human Turn-Taking Badge */}
         <div className="flex items-center space-x-1.5">
           <span className={`w-2 h-2 rounded-full ${
-            isSpeaking ? 'bg-blue-400 animate-pulse' :
-            isListening ? 'bg-emerald-400 animate-pulse' :
-            isThinking ? 'bg-amber-400' :
-            'bg-slate-500'
+            isSpeaking ? 'bg-brand' :
+            isListening ? 'bg-success' :
+            isThinking ? 'bg-warning' :
+            'bg-muted'
           }`} />
-          <span className="font-medium text-slate-300 text-xs">
+          <span className="font-medium text-muted text-xs">
             {isSpeaking ? 'Speaking' : isListening ? 'Listening' : isThinking ? 'Preparing next question…' : 'Ready'}
           </span>
         </div>
@@ -99,25 +99,25 @@ export const AiInterviewerAvatar = ({
         <div className="relative flex items-center justify-center">
           {/* Subtle Ring Indicator */}
           <div 
-            className={`w-24 h-24 rounded-full border-2 transition-all duration-300 flex items-center justify-center ${
+            className={`w-24 h-24 rounded-full border-2 transition-colors duration-300 flex items-center justify-center ${
               isSpeaking
-                ? 'border-blue-500/60 shadow-lg shadow-blue-500/10'
+                ? 'border-brand/60 shadow-float shadow-blue-500/10'
                 : isListening
-                ? 'border-emerald-500/60 shadow-lg shadow-emerald-500/10'
+                ? 'border-success/50 shadow-float shadow-emerald-500/10'
                 : isThinking
-                ? 'border-amber-500/60'
-                : 'border-slate-700'
-            } bg-slate-800`}
+                ? 'border-warning/50'
+                : 'border-line'
+            } bg-ink`}
           >
-            <div className="w-20 h-20 rounded-full bg-slate-900 border border-slate-700/60 flex items-center justify-center text-slate-200">
+            <div className="w-20 h-20 rounded-full bg-ink border border-line/60 flex items-center justify-center text-white">
               {isThinking ? (
-                <Loader2 className="w-8 h-8 animate-spin text-amber-400" />
+                <Loader2 className="w-8 h-8 animate-spin text-warning" />
               ) : isSpeaking ? (
-                <Volume2 className="w-8 h-8 text-blue-400" />
+                <Volume2 className="w-8 h-8 text-brand" />
               ) : isListening ? (
-                <Mic className="w-8 h-8 text-emerald-400" />
+                <Mic className="w-8 h-8 text-success" />
               ) : (
-                <span className="font-bold text-lg text-slate-300 tracking-tight">AVA</span>
+                <span className="font-semibold text-lg text-muted tracking-tight">AVA</span>
               )}
             </div>
           </div>
@@ -128,14 +128,14 @@ export const AiInterviewerAvatar = ({
           {frequencies.map((h, idx) => (
             <div
               key={idx}
-              className={`w-1 rounded-full transition-all duration-75 ${
+              className={`w-1 rounded-full transition-colors duration-75 ${
                 isSpeaking
-                  ? 'bg-blue-500/90'
+                  ? 'bg-brand/90'
                   : isListening
-                  ? 'bg-emerald-500/80'
+                  ? 'bg-success/80'
                   : isThinking
-                  ? 'bg-amber-400/80'
-                  : 'bg-slate-700/60'
+                  ? 'bg-warning/80'
+                  : 'bg-body/60'
               }`}
               style={{ height: `${h}px` }}
             />
@@ -145,8 +145,8 @@ export const AiInterviewerAvatar = ({
       </div>
 
       {/* Bottom Status Prompt Caption */}
-      <div className="w-full z-10 pt-3 border-t border-slate-800/80 text-center">
-        <span className="text-[11px] text-slate-400">
+      <div className="w-full z-10 pt-3 border-t border-line/80 text-center">
+        <span className="text-[11px] text-muted">
           {isSpeaking 
             ? 'Listen carefully to the technical scenario…' 
             : isListening 

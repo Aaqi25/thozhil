@@ -7,14 +7,14 @@ export const NotFound = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="flex-1 flex flex-col items-center justify-center text-center p-8 select-none font-sans text-slate-900 min-h-[70vh]">
-      <div className="bg-white rounded-xl p-10 sm:p-12 shadow-xs border border-slate-200 max-w-md w-full flex flex-col items-center">
-        <div className="w-14 h-14 bg-slate-100 text-slate-700 rounded-xl flex items-center justify-center mb-5 border border-slate-200 shadow-xs">
+    <div className="flex-1 flex flex-col items-center justify-center text-center p-8 select-none font-sans text-ink min-h-[70vh]">
+      <div className="bg-white/75 rounded-xl p-10 sm:p-12 border border-line max-w-md w-full flex flex-col items-center">
+        <div className="w-14 h-14 bg-tint text-body rounded-xl flex items-center justify-center mb-5 border border-line">
           <HelpCircle className="w-7 h-7 stroke-[1.75]" />
         </div>
-        <h1 className="text-4xl font-extrabold text-slate-900 tracking-tight mb-2">404</h1>
-        <h3 className="text-base font-bold text-slate-800 mb-2">Page Not Found</h3>
-        <p className="text-xs sm:text-sm text-slate-500 max-w-xs mb-8 leading-relaxed">
+        <h1 className="text-4xl font-semibold text-ink tracking-tight mb-2">404</h1>
+        <h3 className="text-base font-semibold text-ink mb-2">Page Not Found</h3>
+        <p className="text-xs sm:text-sm text-muted max-w-xs mb-8 leading-relaxed">
           The requested path does not exist or has been relocated to another workspace view.
         </p>
         

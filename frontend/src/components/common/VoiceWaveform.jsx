@@ -80,7 +80,7 @@ export const VoiceWaveform = ({
   }, [isActive]);
 
   return (
-    <div className={`w-full flex items-center justify-center bg-gray-50 border border-brandBorder rounded-lg p-3 ${className}`}>
+    <div className={`w-full flex items-center justify-center bg-rail/60 border border-brandBorder rounded-lg p-3 ${className}`}>
       <canvas ref={canvasRef} className="w-full h-10 block" />
     </div>
   );

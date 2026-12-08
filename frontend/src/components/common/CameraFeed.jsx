@@ -172,7 +172,7 @@ export const CameraFeed = ({
       ctx.stroke();
 
       ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
-      ctx.font = '11px Inter, sans-serif';
+      ctx.font = '11px Manrope, sans-serif';
       ctx.fillText('WebCam Feed (Simulated Preview)', 20, height - 20);
 
       animationRef.current = requestAnimationFrame(drawFallback);
@@ -186,7 +186,7 @@ export const CameraFeed = ({
   }, [hasRealCamera, deviceStatus, cameraActive]);
 
   return (
-    <div className={`relative bg-slate-900 rounded-xl overflow-hidden shadow-inner flex items-center justify-center border border-slate-800 aspect-video ${className}`}>
+    <div className={`relative bg-ink rounded-xl overflow-hidden shadow-inner flex items-center justify-center border border-line aspect-video ${className}`}>
       
       {/* Real Live Webcam Video Feed */}
       {hasRealCamera && cameraActive && deviceStatus === 'active' && (
@@ -206,20 +206,20 @@ export const CameraFeed = ({
 
       {/* Checking / Loading State */}
       {deviceStatus === 'checking' && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6 text-slate-400 bg-slate-950/80 backdrop-blur-xs">
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6 text-muted bg-ink/80 backdrop-blur-xs">
           <RefreshCw className="w-8 h-8 animate-spin text-primary" />
-          <span className="text-sm font-semibold mt-3 text-slate-200">Initializing camera feed...</span>
+          <span className="text-sm font-semibold mt-3 text-white">Initializing camera feed...</span>
         </div>
       )}
 
       {/* Paused / Disabled State */}
       {!cameraActive && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6 text-slate-400 bg-slate-950">
-          <div className="p-3 bg-red-500/10 rounded-full text-red-500 mb-2">
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6 text-muted bg-ink">
+          <div className="p-3 bg-danger/10 rounded-full text-danger mb-2">
             <CameraOff className="w-7 h-7" />
           </div>
-          <span className="text-sm font-bold text-slate-200">Camera Feed Paused</span>
-          <span className="text-xs text-slate-500 max-w-xs leading-normal mt-1">
+          <span className="text-sm font-semibold text-white">Camera Feed Paused</span>
+          <span className="text-xs text-muted max-w-xs leading-normal mt-1">
             Click the Camera button below to re-enable your live video feed.
           </span>
         </div>
@@ -229,15 +229,15 @@ export const CameraFeed = ({
       {showBadges && cameraActive && deviceStatus === 'active' && (
         <>
           {/* Top recording indicator */}
-          <div className="absolute top-3 left-3 flex items-center space-x-2 bg-slate-950/80 backdrop-blur-xs px-2.5 py-1.5 rounded-lg border border-slate-800 shadow-md">
-            <span className={`w-2.5 h-2.5 rounded-full ${isRecording ? 'bg-brandDanger animate-pulse' : 'bg-brandSuccess'}`} />
-            <span className="text-[10px] font-bold tracking-wider text-slate-200 uppercase">
+          <div className="absolute top-3 left-3 flex items-center space-x-2 bg-ink/80 backdrop-blur-xs px-2.5 py-1.5 rounded-lg border border-line shadow-md">
+            <span className={`w-2.5 h-2.5 rounded-full ${isRecording ? 'bg-brandDanger' : 'bg-brandSuccess'}`} />
+            <span className="text-[10px] font-semibold text-white">
               {isRecording ? 'LIVE RECORDING' : hasRealCamera ? 'HD CAMERA LIVE' : 'CAMERA ACTIVE'}
             </span>
           </div>
 
           {/* Device configuration badge */}
-          <div className="absolute bottom-3 right-3 flex items-center space-x-2 bg-slate-950/80 backdrop-blur-xs px-2.5 py-1.5 rounded-lg border border-slate-800 text-[10px] font-semibold text-slate-300 shadow-md">
+          <div className="absolute bottom-3 right-3 flex items-center space-x-2 bg-ink/80 backdrop-blur-xs px-2.5 py-1.5 rounded-lg border border-line text-[10px] font-semibold text-muted shadow-md">
             <Mic className={`w-3.5 h-3.5 ${muted ? 'text-brandDanger' : 'text-brandSuccess'}`} />
             <span>{muted ? 'MUTED' : 'MIC ACTIVE'}</span>
           </div>

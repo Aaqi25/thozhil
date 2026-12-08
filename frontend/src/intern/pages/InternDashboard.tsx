@@ -30,10 +30,10 @@ import { AIReportModal } from '../components/AIReportModal';
 import { useAuth } from '../../context/AuthContext';
 
 const TIPS = [
-  '💡 The AI reviews your actual uploaded code files against the task requirements — be sure to upload them.',
-  '💡 Upload all files you worked on: .js, .ts, .py, .html, etc. The AI evaluates them as a complete system.',
-  '💡 Mention specific endpoints, DB schema changes, and test results in your summary for a higher score.',
-  '💡 The AI checks for correctness, security, missing features, and code quality — not just word count.',
+  'The AI reviews your uploaded code files against the task requirements — attach all relevant files.',
+  'Include .js, .ts, .py, or .html files so the review evaluates your changes as a complete module.',
+  'Mention specific endpoints, schema changes, and test results in your summary.',
+  'The review checks correctness, security, missing requirements, and code quality.',
 ];
 
 const ALLOWED_EXTENSIONS = [
@@ -44,15 +44,15 @@ const ALLOWED_EXTENSIONS = [
 const getFileIcon = (filename: string) => {
   const ext = filename.split('.').pop()?.toLowerCase() || '';
   const colorMap: Record<string, string> = {
-    js: 'text-yellow-500', jsx: 'text-yellow-400',
-    ts: 'text-blue-500', tsx: 'text-blue-400',
-    py: 'text-green-500',
-    java: 'text-orange-500',
-    html: 'text-orange-400', css: 'text-sky-400',
-    json: 'text-amber-400',
-    sql: 'text-purple-500',
-    md: 'text-slate-500',
-    default: 'text-slate-400',
+    js: 'text-warning', jsx: 'text-warning',
+    ts: 'text-brand', tsx: 'text-brand',
+    py: 'text-success',
+    java: 'text-warning',
+    html: 'text-brand', css: 'text-brand',
+    json: 'text-warning',
+    sql: 'text-brand',
+    md: 'text-muted',
+    default: 'text-muted',
   };
   return colorMap[ext] || colorMap.default;
 };
@@ -184,9 +184,9 @@ export const InternDashboard: React.FC = () => {
   const analyzeQuality = () => {
     const words = logContent.trim().split(/\s+/).filter(Boolean).length;
     const hasFiles = uploadedFiles.length > 0;
-    if (!hasFiles && words === 0) return { label: 'No files or text', color: 'text-slate-400', pct: 0, desc: 'Upload your code files and write a brief summary of what you built.' };
-    if (!hasFiles) return { label: 'Files missing!', color: 'text-red-500', pct: 15, desc: 'The AI needs your code files to conduct a real review. Upload them above.' };
-    if (words === 0) return { label: 'Summary missing', color: 'text-amber-500', pct: 40, desc: 'Add a brief summary of what you built and what endpoints/features you completed.' };
+    if (!hasFiles && words === 0) return { label: 'No files or text', color: 'text-muted', pct: 0, desc: 'Upload your code files and write a brief summary of what you built.' };
+    if (!hasFiles) return { label: 'Files missing!', color: 'text-danger', pct: 15, desc: 'The AI needs your code files to conduct a real review. Upload them above.' };
+    if (words === 0) return { label: 'Summary missing', color: 'text-warning', pct: 40, desc: 'Add a brief summary of what you built and what endpoints/features you completed.' };
 
     let score = 60;
     if (uploadedFiles.length >= 2) score += 10;
@@ -196,9 +196,9 @@ export const InternDashboard: React.FC = () => {
     if (words > 30) score += 5;
     score = Math.min(100, score);
 
-    if (score >= 85) return { label: 'Strong Submission', color: 'text-emerald-500', pct: score, desc: 'Excellent! Files uploaded + detailed summary. AI will give a thorough review.' };
-    if (score >= 65) return { label: 'Good Submission', color: 'text-blue-500', pct: score, desc: 'Good. Consider adding test results or endpoint names to the summary.' };
-    return { label: 'Moderate', color: 'text-amber-500', pct: score, desc: 'Add more detail to your summary for a better AI evaluation.' };
+    if (score >= 85) return { label: 'Strong Submission', color: 'text-success', pct: score, desc: 'Excellent! Files uploaded + detailed summary. AI will give a thorough review.' };
+    if (score >= 65) return { label: 'Good Submission', color: 'text-brand', pct: score, desc: 'Good. Consider adding test results or endpoint names to the summary.' };
+    return { label: 'Moderate', color: 'text-warning', pct: score, desc: 'Add more detail to your summary for a better AI evaluation.' };
   };
 
   const quality = analyzeQuality();
@@ -237,23 +237,23 @@ export const InternDashboard: React.FC = () => {
         />
       )}
 
-      {/* ── Greeting ── */}
+      {/* ── Workspace Header ── */}
       <div>
-        <h1 className="text-3xl font-extrabold tracking-tight text-textPrimary-light dark:text-textPrimary-dark">
-          Welcome back, {candidateName}
+        <h1 className="text-3xl font-semibold tracking-tight text-textPrimary-light">
+          {activeProject.name}
         </h1>
-        <p className="text-sm text-textSecondary-light dark:text-textSecondary-dark mt-1">
-          Submitting code for{' '}
-          <span className="font-bold text-textPrimary-light dark:text-textPrimary-dark">
-            {activeProject.name}
+        <p className="text-sm text-textSecondary-light mt-1">
+          Daily sprint submission ·{' '}
+          <span className="font-semibold text-textPrimary-light">
+            {candidateName}
           </span>
         </p>
       </div>
 
       {/* ── AI Tips Ticker ── */}
-      <Card hoverGlow={false} className="py-3 px-5 border-l-4 border-l-accent bg-accent/5 dark:bg-accent/10 flex items-center gap-3">
+      <Card hoverGlow={false} className="py-3 px-5 border-l-4 border-l-accent bg-accent/5 flex items-center gap-3">
         <Lightbulb className="text-accent shrink-0" size={18} />
-        <div className="text-xs font-semibold text-textPrimary-light dark:text-textPrimary-dark flex-1 min-w-0">
+        <div className="text-xs font-semibold text-textPrimary-light flex-1 min-w-0">
           <AnimatePresence mode="wait">
             <motion.span key={activeTipIdx} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className="inline-block">
               {TIPS[activeTipIdx]}
@@ -272,26 +272,26 @@ export const InternDashboard: React.FC = () => {
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <FileText className="text-primary" size={20} />
-                <h2 className="text-base font-extrabold text-textPrimary-light dark:text-textPrimary-dark">
+                <h2 className="text-base font-semibold text-textPrimary-light">
                   Assigned Task Requirements
                 </h2>
               </div>
               {latestDescription && (
-                <span className="text-[10px] font-bold text-textSecondary-light">
+                <span className="text-[10px] font-semibold text-textSecondary-light">
                   Issued: {new Date(latestDescription.createdAt).toLocaleDateString()}
                 </span>
               )}
             </div>
             {latestDescription ? (
-              <div className="p-4 bg-slate-50 dark:bg-slate-900 border border-borderLight dark:border-borderDark rounded-xl text-sm leading-relaxed space-y-2">
+              <div className="p-4 bg-rail/60 border border-borderLight rounded-xl text-sm leading-relaxed space-y-2">
                 {latestDescription.description.split('\n').map((line, idx) => {
-                  if (line.startsWith('###')) return <h4 key={idx} className="text-sm font-extrabold mt-2 text-textPrimary-light dark:text-textPrimary-dark">{line.replace('###', '').trim()}</h4>;
+                  if (line.startsWith('###')) return <h4 key={idx} className="text-sm font-semibold mt-2 text-textPrimary-light">{line.replace('###', '').trim()}</h4>;
                   if (line.startsWith('-') || line.startsWith('*')) return <li key={idx} className="ml-4 list-disc font-medium">{line.replace(/^[-*]\s*/, '')}</li>;
                   return <p key={idx} className="font-medium">{line}</p>;
                 })}
               </div>
             ) : (
-              <div className="text-center py-6 text-sm text-textSecondary-light dark:text-textSecondary-dark italic">
+              <div className="text-center py-6 text-sm text-textSecondary-light">
                 Awaiting work descriptions from your project authority.
               </div>
             )}
@@ -302,13 +302,13 @@ export const InternDashboard: React.FC = () => {
 
             {/* Autosave */}
             <div className="absolute top-6 right-6 flex items-center gap-1.5 text-xs text-textSecondary-light font-medium">
-              <span className={`w-1.5 h-1.5 rounded-full ${isSavingDraft ? 'bg-primary animate-pulse' : 'bg-slate-300 dark:bg-slate-700'}`} />
-              <span>{isSavingDraft ? 'Saving draft…' : 'Draft saved'}</span>
+              <span className={`w-1.5 h-1.5 rounded-full ${isSavingDraft ? 'bg-primary' : 'bg-line'}`} />
+              <span>{isSavingDraft ? 'Saving draft' : 'Draft saved'}</span>
             </div>
 
             <div className="flex items-center gap-2 mb-6">
               <Cpu className="text-accent" size={20} />
-              <h2 className="text-base font-extrabold text-textPrimary-light dark:text-textPrimary-dark">
+              <h2 className="text-base font-semibold text-textPrimary-light">
                 Submit Code for AI Review
               </h2>
             </div>
@@ -318,12 +318,12 @@ export const InternDashboard: React.FC = () => {
               {/* ── STEP 1: File Upload ── */}
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
-                  <div className="w-5 h-5 rounded-full bg-primary text-white flex items-center justify-center text-[10px] font-black shrink-0">1</div>
-                  <span className="text-sm font-bold text-textPrimary-light dark:text-textPrimary-dark">Upload Your Code Files</span>
-                  <span className="text-[10px] font-bold text-red-500 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800/40 px-2 py-0.5 rounded-full">Required for AI Review</span>
+                  <div className="w-5 h-5 rounded-full bg-primary text-white flex items-center justify-center text-[10px] font-semibold shrink-0">1</div>
+                  <span className="text-sm font-semibold text-textPrimary-light">Upload Your Code Files</span>
+                  <span className="text-[10px] font-semibold text-danger bg-danger/10 border border-danger/25 px-2 py-0.5 rounded-full">Required for AI Review</span>
                 </div>
 
-                <p className="text-xs text-textSecondary-light dark:text-textSecondary-dark ml-7">
+                <p className="text-xs text-textSecondary-light ml-7">
                   Upload the code files you built for this task. The AI will read and evaluate them against the task requirements.
                 </p>
 
@@ -333,10 +333,10 @@ export const InternDashboard: React.FC = () => {
                   onDragOver={onDragOver}
                   onDragLeave={onDragLeave}
                   onDrop={onDrop}
-                  className={`relative border-2 border-dashed rounded p-6 text-center cursor-pointer transition-all ${
+                  className={`relative border-2 border-dashed rounded p-6 text-center cursor-pointer transition-colors ${
                     isDragOver
-                      ? 'border-secondary bg-secondary/5 dark:bg-secondary/10'
-                      : 'border-borderLight dark:border-borderDark hover:border-secondary/50 hover:bg-slate-50/50 dark:hover:bg-slate-800/30'
+                      ? 'border-secondary bg-secondary/5 '
+                      : 'border-borderLight  hover:border-secondary/50 hover:bg-rail/60 '
                   }`}
                 >
                   <input
@@ -350,13 +350,13 @@ export const InternDashboard: React.FC = () => {
                     aria-label="Upload code files"
                   />
                   <div className="flex flex-col items-center gap-2">
-                    <div className={`w-10 h-10 rounded flex items-center justify-center transition-colors ${isDragOver ? 'bg-secondary/10' : 'bg-slate-100 dark:bg-slate-800'}`}>
+                    <div className={`w-10 h-10 rounded flex items-center justify-center transition-colors ${isDragOver ? 'bg-secondary/10' : 'bg-tint '}`}>
                       <Upload size={18} className={isDragOver ? 'text-secondary' : 'text-textSecondary-light'} />
                     </div>
-                    <div className="text-sm font-bold text-textPrimary-light dark:text-textPrimary-dark">
+                    <div className="text-sm font-semibold text-textPrimary-light">
                       {isDragOver ? 'Drop files here' : 'Drag & drop your code files, or click to browse'}
                     </div>
-                    <div className="text-[11px] text-textSecondary-light dark:text-textSecondary-dark">
+                    <div className="text-[11px] text-textSecondary-light">
                       .js .ts .py .java .html .css .json .sql and more · Up to 10 files
                     </div>
                   </div>
@@ -376,7 +376,7 @@ export const InternDashboard: React.FC = () => {
                       exit={{ opacity: 0, height: 0 }}
                       className="space-y-2"
                     >
-                      <div className="label-caps text-textSecondary-light dark:text-textSecondary-dark px-1">
+                      <div className="text-xs font-medium text-textSecondary-light px-1">
                         {uploadedFiles.length} file{uploadedFiles.length !== 1 ? 's' : ''} staged
                       </div>
                       {uploadedFiles.map((file, idx) => (
@@ -386,12 +386,12 @@ export const InternDashboard: React.FC = () => {
                           animate={{ opacity: 1, x: 0 }}
                           exit={{ opacity: 0, x: 10 }}
                           transition={{ delay: idx * 0.05 }}
-                          className="flex items-center justify-between gap-3 px-3 py-2 bg-bgLight dark:bg-bgDark border border-borderLight dark:border-borderDark rounded"
+                          className="flex items-center justify-between gap-3 px-3 py-2 bg-bgLight border border-borderLight rounded"
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
                             <Code2 size={15} className={getFileIcon(file.name)} />
                             <div className="min-w-0">
-                              <div className="text-xs font-bold text-textPrimary-light dark:text-textPrimary-dark truncate">
+                              <div className="text-xs font-semibold text-textPrimary-light truncate">
                                 {file.name}
                               </div>
                               <div className="text-[10px] text-textSecondary-light">
@@ -402,7 +402,7 @@ export const InternDashboard: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => removeFile(idx)}
-                            className="shrink-0 w-6 h-6 flex items-center justify-center rounded border border-borderLight dark:border-borderDark hover:bg-red-50 dark:hover:bg-red-950/20 hover:border-danger hover:text-danger transition-colors text-textSecondary-light"
+                            className="shrink-0 w-6 h-6 flex items-center justify-center rounded border border-borderLight hover:bg-danger/10 hover:border-danger hover:text-danger transition-colors text-textSecondary-light"
                             aria-label={`Remove file ${file.name}`}
                           >
                             <X size={12} />
@@ -417,8 +417,8 @@ export const InternDashboard: React.FC = () => {
               {/* ── STEP 2: Summary Text ── */}
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
-                  <div className="w-5 h-5 rounded-full bg-primary text-white flex items-center justify-center text-[10px] font-bold shrink-0">2</div>
-                  <span className="text-sm font-bold text-textPrimary-light dark:text-textPrimary-dark">Write a Summary <span className="font-normal text-textSecondary-light">(optional but recommended)</span></span>
+                  <div className="w-5 h-5 rounded-full bg-primary text-white flex items-center justify-center text-[10px] font-semibold shrink-0">2</div>
+                  <span className="text-sm font-semibold text-textPrimary-light">Write a Summary <span className="font-normal text-textSecondary-light">(optional but recommended)</span></span>
                 </div>
 
                 <div className="relative ml-0">
@@ -434,10 +434,10 @@ export const InternDashboard: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleVoiceTyping}
-                    className={`absolute right-4 bottom-7 p-2 rounded-full border transition-all ${
+                    className={`absolute right-4 bottom-7 p-2 rounded-control border transition-colors ${
                       isVoiceActive
                         ? 'bg-danger border-danger text-white'
-                        : 'bg-white dark:bg-cardDark text-textSecondary-light border-borderLight dark:border-borderDark hover:border-secondary hover:text-secondary'
+                        : 'bg-white/75 text-textSecondary-light border-borderLight hover:border-secondary hover:text-secondary'
                     }`}
                     title="Voice dictation"
                     aria-label={isVoiceActive ? "Stop voice dictation" : "Start voice dictation"}
@@ -451,18 +451,18 @@ export const InternDashboard: React.FC = () => {
               {/* Quality + Submit */}
               <div className="space-y-4 pt-1">
                 {/* Quality bar */}
-                <div className="space-y-2 bg-bgLight dark:bg-bgDark p-4 border border-borderLight dark:border-borderDark rounded">
+                <div className="space-y-2 bg-bgLight p-4 border border-borderLight rounded">
                   <div className="flex justify-between items-center text-xs font-semibold">
                     <span className="text-textSecondary-light flex items-center gap-1.5">
                       <Info size={12} /> Submission Readiness
                     </span>
-                    <span className={`font-extrabold ${quality.color}`}>{quality.label}</span>
+                    <span className={`font-semibold ${quality.color}`}>{quality.label}</span>
                   </div>
-                  <div className="h-1.5 w-full bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                  <div className="h-1.5 w-full bg-line rounded-full overflow-hidden">
                     <motion.div
                       animate={{ width: `${quality.pct}%` }}
                       transition={{ duration: 0.5 }}
-                      className={`h-full rounded-full ${quality.pct >= 80 ? 'bg-emerald-500' : quality.pct >= 55 ? 'bg-blue-500' : quality.pct >= 30 ? 'bg-amber-400' : 'bg-red-400'}`}
+                      className={`h-full rounded-full ${quality.pct >= 80 ? 'bg-success' : quality.pct >= 55 ? 'bg-brand' : quality.pct >= 30 ? 'bg-warning' : 'bg-danger'}`}
                     />
                   </div>
                   <p className="text-[10px] text-textSecondary-light">{quality.desc}</p>
@@ -499,30 +499,29 @@ export const InternDashboard: React.FC = () => {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -10, scale: 0.97 }}
                 transition={{ type: 'spring', stiffness: 350, damping: 22 }}
-                className="relative overflow-hidden rounded-2xl border border-emerald-200 dark:border-emerald-800/50 bg-gradient-to-br from-emerald-50 to-white dark:from-emerald-950/30 dark:to-slate-900/40 p-5 shadow-sm"
+                className="relative overflow-hidden rounded-2xl border border-success/25 bg-success/10 p-5 shadow-sm"
               >
-                <div className="absolute top-0 right-0 w-40 h-40 bg-emerald-400/10 blur-3xl pointer-events-none" />
                 <div className="flex items-start gap-4 relative z-10">
-                  <div className="w-10 h-10 rounded-2xl bg-emerald-500/15 border border-emerald-200 dark:border-emerald-800/60 flex items-center justify-center shrink-0">
-                    <CheckCircle size={20} className="text-emerald-600 dark:text-emerald-400" />
+                  <div className="w-10 h-10 rounded-2xl bg-success/15 border border-success/25 flex items-center justify-center shrink-0">
+                    <CheckCircle size={20} className="text-success" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="text-sm font-extrabold text-emerald-700 dark:text-emerald-300">
-                        Submitted! AI Review Complete.
+                      <h3 className="text-sm font-semibold text-success">
+                        Submitted — AI review complete
                       </h3>
-                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/40">
+                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-success/15 text-success border border-success/25">
                         Score: {submittedLog.review.score}/100
                       </span>
                     </div>
-                    <p className="text-xs text-emerald-600/80 dark:text-emerald-400/70 mt-1 leading-relaxed line-clamp-2">
+                    <p className="text-xs text-success/80 mt-1 leading-relaxed line-clamp-2">
                       {submittedLog.review.feedback}
                     </p>
                   </div>
                   <button
                     id="view-ai-report-btn"
                     onClick={() => setIsReportOpen(true)}
-                    className="shrink-0 flex items-center gap-2 px-4 py-2.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl transition-colors shadow-sm shadow-emerald-500/20"
+                    className="shrink-0 flex items-center gap-2 px-4 py-2.5 text-xs font-semibold bg-success hover:bg-success text-white rounded-xl transition-colors shadow-sm shadow-emerald-500/20"
                   >
                     <Sparkles size={13} />
                     View Report
@@ -539,22 +538,22 @@ export const InternDashboard: React.FC = () => {
 
           {/* Team Members */}
           <Card hoverGlow={false} className="p-5">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-textSecondary-light mb-4">
+            <h3 className="text-xs font-semibold text-textSecondary-light mb-4">
               My Team ({activeProject.members.length})
             </h3>
             <div className="space-y-4">
               {activeProject.members.map((member) => (
-                <div key={member.id} className="flex items-center justify-between border-b border-borderLight dark:border-borderDark/40 pb-3 last:border-0 last:pb-0">
+                <div key={member.id} className="flex items-center justify-between border-b border-borderLight pb-3 last:border-0 last:pb-0">
                   <div className="flex items-center gap-3">
-                    <img src={member.avatar} alt={member.name} className="w-9 h-9 rounded-full object-cover border border-borderLight dark:border-borderDark" />
+                    <img src={member.avatar} alt={member.name} className="w-9 h-9 rounded-full object-cover border border-borderLight" />
                     <div>
-                      <div className="text-xs font-bold text-textPrimary-light dark:text-textPrimary-dark">
+                      <div className="text-xs font-semibold text-textPrimary-light">
                         {member.name} {member.id === 'intern-sanjay' ? '(You)' : ''}
                       </div>
-                      <div className="text-[10px] text-textSecondary-light dark:text-textSecondary-dark">{member.role}</div>
+                      <div className="text-[10px] text-textSecondary-light">{member.role}</div>
                     </div>
                   </div>
-                  <div className="text-[10px] font-semibold text-textSecondary-light bg-slate-50 dark:bg-slate-900 px-2.5 py-1 rounded-lg">
+                  <div className="text-[10px] font-semibold text-textSecondary-light bg-rail/60 px-2.5 py-1 rounded-lg">
                     {member.email}
                   </div>
                 </div>
@@ -564,7 +563,7 @@ export const InternDashboard: React.FC = () => {
 
           {/* Recent AI Reviews */}
           <Card hoverGlow={false} className="p-6">
-            <h2 className="text-base font-extrabold text-textPrimary-light dark:text-textPrimary-dark mb-5 flex items-center gap-2">
+            <h2 className="text-base font-semibold text-textPrimary-light mb-5 flex items-center gap-2">
               <Trophy className="text-warning" size={20} />
               Recent AI Reviews
             </h2>
@@ -572,10 +571,10 @@ export const InternDashboard: React.FC = () => {
             <div className="space-y-4 max-h-[560px] overflow-y-auto pr-1 custom-scroll">
               {projectLogs.filter(l => l.review).map((log) => {
                 const review = log.review!;
-                let ratingBadge = 'bg-red-50 text-red-600 border-red-200 dark:bg-red-950/30 dark:text-red-400 dark:border-red-800/40';
-                let dotColor = 'bg-red-400';
-                if (review.score >= 80) { ratingBadge = 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/30 dark:text-emerald-400 dark:border-emerald-800/40'; dotColor = 'bg-emerald-500'; }
-                else if (review.score >= 50) { ratingBadge = 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/30 dark:text-amber-400 dark:border-amber-800/40'; dotColor = 'bg-amber-400'; }
+                let ratingBadge = 'bg-danger/10 text-danger border-danger/25';
+                let dotColor = 'bg-danger';
+                if (review.score >= 80) { ratingBadge = 'bg-success/10 text-success border-success/25'; dotColor = 'bg-success'; }
+                else if (review.score >= 50) { ratingBadge = 'bg-warning/10 text-warning border-warning/25'; dotColor = 'bg-warning'; }
 
                 const isLatest = submittedLog?.id === log.id;
 
@@ -585,28 +584,28 @@ export const InternDashboard: React.FC = () => {
                     initial={isLatest ? { opacity: 0, y: 12 } : false}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ type: 'spring', stiffness: 300, damping: 24 }}
-                    className={`p-4 border rounded-2xl space-y-3 transition-all ${
+                    className={`p-4 border rounded-2xl space-y-3 transition-colors ${
                       isLatest
-                        ? 'border-primary/30 bg-primary/3 dark:bg-primary/5 ring-1 ring-primary/20'
-                        : 'border-borderLight dark:border-borderDark bg-white dark:bg-[#1E293B]'
+                        ? 'border-primary/30 bg-primary/3  ring-1 ring-primary/20'
+                        : 'border-borderLight  bg-white/75 '
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <div className="flex items-center gap-2">
                         <span className={`w-2 h-2 rounded-full ${dotColor}`} />
-                        <span className="text-[11px] font-bold text-textSecondary-light flex items-center gap-1">
+                        <span className="text-[11px] font-semibold text-textSecondary-light flex items-center gap-1">
                           <Clock size={10} />
                           {new Date(log.uploadedAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
                         </span>
-                        {isLatest && <span className="text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full">Latest</span>}
+                        {isLatest && <span className="text-[10px] font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded-full">Latest</span>}
                       </div>
-                      <span className={`text-xs font-extrabold border rounded-full py-0.5 px-3 ${ratingBadge}`}>
+                      <span className={`text-xs font-semibold border rounded-full py-0.5 px-3 ${ratingBadge}`}>
                         <Star size={10} className="inline mr-1 -mt-0.5" />{review.score}/100
                       </span>
                     </div>
 
                     {/* Feedback excerpt */}
-                    <p className="text-xs font-medium italic text-textSecondary-light dark:text-textSecondary-dark leading-relaxed line-clamp-2">
+                    <p className="text-xs font-medium text-textSecondary-light leading-relaxed line-clamp-2">
                       "{review.feedback}"
                     </p>
 
@@ -620,7 +619,7 @@ export const InternDashboard: React.FC = () => {
 
                     {/* First strength */}
                     {review.strengths?.[0] && (
-                      <div className="flex items-start gap-1.5 text-[11px] text-emerald-600 dark:text-emerald-400">
+                      <div className="flex items-start gap-1.5 text-[11px] text-success">
                         <CheckCircle size={11} className="shrink-0 mt-0.5" />
                         <span className="line-clamp-1">{review.strengths[0]}</span>
                       </div>
@@ -629,7 +628,7 @@ export const InternDashboard: React.FC = () => {
                     {/* View report CTA */}
                     <button
                       onClick={() => { setSubmittedLog(log); setIsReportOpen(true); }}
-                      className="w-full flex items-center justify-center gap-2 py-2 text-[11px] font-bold text-primary hover:text-primary-hover border border-primary/20 hover:border-primary/40 hover:bg-primary/5 rounded-xl transition-all"
+                      className="w-full flex items-center justify-center gap-2 py-2 text-[11px] font-semibold text-primary hover:text-primary-hover border border-primary/20 hover:border-primary/40 hover:bg-primary/5 rounded-xl transition-colors"
                     >
                       <Sparkles size={11} />
                       View Full AI Report
@@ -640,7 +639,7 @@ export const InternDashboard: React.FC = () => {
               })}
 
               {projectLogs.filter(l => l.review).length === 0 && (
-                <div className="text-center py-10 text-sm text-textSecondary-light dark:text-textSecondary-dark italic">
+                <div className="text-center py-10 text-sm text-textSecondary-light">
                   No evaluations yet. Upload your code files and submit above.
                 </div>
               )}

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Cpu, Send, CheckCircle, FileText, BarChart3, Users, Plus, AlertCircle, History, Sparkles, BookOpen, Eye, Calendar, LayoutGrid, Trash2, UserPlus } from 'lucide-react';
-import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts';
+import { Cpu, Send, CheckCircle, FileText, BarChart3, Users, Plus, AlertCircle, History, BookOpen, Eye, Calendar, LayoutGrid, Trash2, UserPlus, X } from 'lucide-react';
+import { ResponsiveContainer, BarChart, Bar, XAxis, Tooltip, CartesianGrid } from 'recharts';
 import { useApp } from '../context/InternContext';
 import type { WorkLog, TeamMember } from '../context/InternContext';
 import { Card, Button, Input, Textarea } from '../components/PremiumComponents';
@@ -316,11 +316,11 @@ export const AuthorityDashboard: React.FC = () => {
       {/* Greetings Banner */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-textPrimary-light dark:text-textPrimary-dark">
+          <h1 className="text-3xl font-semibold tracking-tight text-textPrimary-light">
             AI Project Analyser
           </h1>
-          <p className="text-sm text-textSecondary-light dark:text-textSecondary-dark mt-1">
-            Jira Board overview for <span className="font-bold text-textPrimary-light dark:text-textPrimary-dark">{activeProject.name}</span> ({activeProject.code})
+          <p className="text-sm text-textSecondary-light mt-1">
+            Jira Board overview for <span className="font-semibold text-textPrimary-light">{activeProject.name}</span> ({activeProject.code})
           </p>
         </div>
       </div>
@@ -329,49 +329,49 @@ export const AuthorityDashboard: React.FC = () => {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
         <Card hoverGlow={false} className="p-4 flex items-center justify-between">
           <div className="space-y-1">
-            <span className="text-[10px] uppercase font-bold tracking-wider text-textSecondary-light">Submitted Logs</span>
-            <div className="text-2xl font-extrabold text-textPrimary-light dark:text-textPrimary-dark">{totalLogs}</div>
+            <span className="text-[10px] font-semibold text-textSecondary-light">Submitted Logs</span>
+            <div className="text-2xl font-semibold text-textPrimary-light">{totalLogs}</div>
           </div>
-          <div className="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950/20 text-secondary dark:text-blue-400 flex items-center justify-center">
+          <div className="w-10 h-10 rounded-lg bg-tint-strong text-secondary flex items-center justify-center">
             <FileText size={20} />
           </div>
         </Card>
 
         <Card hoverGlow={false} className="p-4 flex items-center justify-between">
           <div className="space-y-1">
-            <span className="text-[10px] uppercase font-bold tracking-wider text-textSecondary-light">Average Score</span>
-            <div className={`text-2xl font-extrabold ${averageScore >= 80 ? 'text-success' : averageScore >= 50 ? 'text-warning' : 'text-danger'}`}>
+            <span className="text-[10px] font-semibold text-textSecondary-light">Average Score</span>
+            <div className={`text-2xl font-semibold ${averageScore >= 80 ? 'text-success' : averageScore >= 50 ? 'text-warning' : 'text-danger'}`}>
               {averageScore}%
             </div>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/20 text-success dark:text-emerald-400 flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-success/10 text-success flex items-center justify-center">
             <BarChart3 size={20} />
           </div>
         </Card>
 
         <Card hoverGlow={false} className="p-4 flex items-center justify-between">
           <div className="space-y-1">
-            <span className="text-[10px] uppercase font-bold tracking-wider text-textSecondary-light">Pending Review</span>
-            <div className="text-2xl font-extrabold text-textPrimary-light dark:text-textPrimary-dark">{pendingReviews}</div>
+            <span className="text-[10px] font-semibold text-textSecondary-light">Pending Review</span>
+            <div className="text-2xl font-semibold text-textPrimary-light">{pendingReviews}</div>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/20 text-warning dark:text-warning flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-warning/10 text-warning flex items-center justify-center">
             <Cpu size={20} />
           </div>
         </Card>
 
         <Card hoverGlow={false} className="p-4 flex items-center justify-between">
           <div className="space-y-1">
-            <span className="text-[10px] uppercase font-bold tracking-wider text-textSecondary-light">Completion Rate</span>
-            <div className="text-2xl font-extrabold text-textPrimary-light dark:text-textPrimary-dark">{completionRate}%</div>
+            <span className="text-[10px] font-semibold text-textSecondary-light">Completion Rate</span>
+            <div className="text-2xl font-semibold text-textPrimary-light">{completionRate}%</div>
           </div>
-          <div className="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950/20 text-secondary dark:text-blue-400 flex items-center justify-center">
+          <div className="w-10 h-10 rounded-lg bg-tint-strong text-secondary flex items-center justify-center">
             <Users size={20} />
           </div>
         </Card>
       </div>
 
       {/* Tabs Navigation Header */}
-      <div className="border-b border-borderLight dark:border-borderDark/40 flex overflow-x-auto gap-6 scrollbar-none pb-0.5">
+      <div className="border-b border-borderLight flex overflow-x-auto gap-6 scrollbar-none pb-0.5">
         {[
           { id: 'timeline', label: 'Timeline Board', icon: <Calendar size={16} /> },
           { id: 'backlog', label: 'Backlog & Sprints', icon: <BookOpen size={16} /> },
@@ -385,10 +385,10 @@ export const AuthorityDashboard: React.FC = () => {
               key={tab.id}
               onClick={() => setActiveTab(tab.id as any)}
               className={`
-                flex items-center gap-2 pb-3 px-1 text-sm font-medium border-b-2 transition-all shrink-0 select-none
+                flex items-center gap-2 pb-3 px-1 text-sm font-medium border-b-2 transition-colors shrink-0 select-none
                 ${isActive
                   ? 'border-secondary text-secondary'
-                  : 'border-transparent text-textSecondary-light hover:text-textPrimary-light dark:text-textSecondary-dark dark:hover:text-textPrimary-dark'
+                  : 'border-transparent text-textSecondary-light hover:text-textPrimary-light  '
                 }
               `}
             >
@@ -415,41 +415,41 @@ export const AuthorityDashboard: React.FC = () => {
               <Card hoverGlow={false} className="p-6">
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
                   <div>
-                    <h2 className="text-base font-extrabold text-textPrimary-light dark:text-textPrimary-dark">Sprint Roadmap Timeline</h2>
+                    <h2 className="text-base font-semibold text-textPrimary-light">Sprint Roadmap Timeline</h2>
                     <p className="text-xs text-textSecondary-light mt-0.5">Interactive project phases and gantt progression</p>
                   </div>
                   <div className="flex gap-4 text-xs font-semibold text-textSecondary-light">
-                    <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-emerald-500" /> Completed</span>
-                    <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-blue-600" /> In Progress</span>
-                    <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-slate-300 dark:bg-slate-700" /> Planned</span>
+                    <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-success" /> Completed</span>
+                    <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-brand" /> In Progress</span>
+                    <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-line" /> Planned</span>
                   </div>
                 </div>
 
-                <div className="overflow-x-auto border border-borderLight dark:border-borderDark/40 rounded-2xl">
-                  <div className="min-w-[800px] divide-y divide-borderLight dark:divide-borderDark/40 font-semibold">
+                <div className="overflow-x-auto border border-borderLight rounded-2xl">
+                  <div className="min-w-[800px] divide-y divide-borderLight font-semibold">
                     
                     {/* Gantt Header Calendar */}
-                    <div className="grid grid-cols-12 bg-slate-50 dark:bg-slate-900/50 py-3 text-xs uppercase tracking-wider text-textSecondary-light text-center font-bold items-center">
+                    <div className="grid grid-cols-12 bg-rail/60 py-3 text-xs text-textSecondary-light text-center font-semibold items-center">
                       <div className="col-span-4 text-left pl-6">Sprint Tasks / Phase</div>
                       <div className="col-span-6 grid grid-cols-6 border-x border-transparent">
-                        <div className="border-r border-slate-200/60 dark:border-slate-800/40">Wk 1</div>
-                        <div className="border-r border-slate-200/60 dark:border-slate-800/40">Wk 2</div>
-                        <div className="border-r border-slate-200/60 dark:border-slate-800/40">Wk 3</div>
-                        <div className="border-r border-slate-200/60 dark:border-slate-800/40">Wk 4</div>
-                        <div className="border-r border-slate-200/60 dark:border-slate-800/40">Wk 5</div>
+                        <div className="border-r border-line/60">Wk 1</div>
+                        <div className="border-r border-line/60">Wk 2</div>
+                        <div className="border-r border-line/60">Wk 3</div>
+                        <div className="border-r border-line/60">Wk 4</div>
+                        <div className="border-r border-line/60">Wk 5</div>
                         <div>Wk 6</div>
                       </div>
                       <div className="col-span-2">Assignee</div>
                     </div>
 
                     {/* Gantt Rows */}
-                    <div className="divide-y divide-borderLight dark:divide-borderDark/40">
+                    <div className="divide-y divide-borderLight">
                       {getGanttTasks(selectedProjectId).map((task) => {
-                        let barColor = 'bg-slate-300 dark:bg-slate-700 text-slate-700 dark:text-slate-200';
+                        let barColor = 'bg-line  text-body ';
                         if (task.status === 'Completed') {
-                          barColor = 'bg-emerald-500 text-white shadow-[0_2px_8px_rgba(16,185,129,0.3)]';
+                          barColor = 'bg-success text-white shadow-[0_2px_8px_rgba(16,185,129,0.3)]';
                         } else if (task.status === 'In Progress') {
-                          barColor = 'bg-blue-600 text-white shadow-[0_2px_8px_rgba(37,99,235,0.25)]';
+                          barColor = 'bg-brand text-white shadow-[0_2px_8px_rgba(37,99,235,0.25)]';
                         }
 
                         const startCol = task.startWeek;
@@ -458,25 +458,25 @@ export const AuthorityDashboard: React.FC = () => {
                         return (
                           <div
                             key={task.id}
-                            className="grid grid-cols-12 items-center text-center text-xs hover:bg-slate-50/50 dark:hover:bg-[#1E293B]/20 transition-colors py-3"
+                            className="grid grid-cols-12 items-center text-center text-xs hover:bg-rail/60 transition-colors py-3"
                           >
                             
                             {/* Task name */}
-                            <div className="col-span-4 text-left pl-6 font-bold text-textPrimary-light dark:text-textPrimary-dark">
+                            <div className="col-span-4 text-left pl-6 font-semibold text-textPrimary-light">
                               {task.name}
                               <div className="text-[10px] text-textSecondary-light font-normal mt-0.5">Status: {task.status} ({task.progress}%)</div>
                             </div>
 
                             {/* Gantt Sub-grid with vertical lines and floating bar */}
-                            <div className="col-span-6 grid grid-cols-6 relative h-10 border-x border-slate-100 dark:border-slate-800/40">
+                            <div className="col-span-6 grid grid-cols-6 relative h-10 border-x border-line">
                               {/* Background grid column separators */}
                               {[1, 2, 3, 4, 5, 6].map((wk) => (
-                                <div key={wk} className="border-r border-slate-100 dark:border-slate-800/20 last:border-r-0 h-full" />
+                                <div key={wk} className="border-r border-line last:border-r-0 h-full" />
                               ))}
                               
                               {/* Progress bar segment */}
                               <div
-                                className={`absolute top-2 h-6 ${barColor} rounded-full flex items-center justify-end pr-2 text-[9px] text-white font-extrabold`}
+                                className={`absolute top-2 h-6 ${barColor} rounded-md flex items-center justify-end pr-2 text-[9px] text-white font-semibold`}
                                 style={{
                                   left: `${((startCol - 1) / 6) * 100}%`,
                                   width: `calc(${(duration / 6) * 100}% - 8px)`,
@@ -489,7 +489,7 @@ export const AuthorityDashboard: React.FC = () => {
 
                             {/* Task Assignee chip */}
                             <div className="col-span-2 flex justify-center">
-                              <span className="px-2.5 py-1 rounded-lg border border-borderLight dark:border-borderDark/60 bg-slate-50 dark:bg-slate-900 text-[10px] font-bold text-textSecondary-light">
+                              <span className="px-2.5 py-1 rounded-lg border border-borderLight bg-rail/60 text-[10px] font-semibold text-textSecondary-light">
                                 {task.assignee}
                               </span>
                             </div>
@@ -517,30 +517,30 @@ export const AuthorityDashboard: React.FC = () => {
               {/* Backlog Form */}
               <div className="lg:col-span-7 space-y-6">
                 <Card hoverGlow={false} className="p-6 relative">
-                  <div className="absolute top-6 right-6 flex items-center gap-1.5 text-xs text-textSecondary-light dark:text-textSecondary-dark font-medium">
-                    <span className={`w-1.5 h-1.5 rounded-full ${isAutoSaving ? 'bg-primary animate-pulse' : 'bg-slate-300 dark:bg-slate-700'}`} />
-                    <span>{isAutoSaving ? 'Saving draft...' : 'Saved to draft'}</span>
+                  <div className="absolute top-6 right-6 flex items-center gap-1.5 text-xs text-textSecondary-light font-medium">
+                    <span className={`w-1.5 h-1.5 rounded-full ${isAutoSaving ? 'bg-primary' : 'bg-line'}`} />
+                    <span>{isAutoSaving ? 'Saving draft' : 'Saved to draft'}</span>
                   </div>
 
                   <div className="flex items-center gap-2 mb-6">
                     <Plus className="text-primary" size={20} />
-                    <h2 className="text-base font-extrabold text-textPrimary-light dark:text-textPrimary-dark">Publish New Sprint Deliverables</h2>
+                    <h2 className="text-base font-semibold text-textPrimary-light">Publish New Sprint Deliverables</h2>
                   </div>
 
                   <form onSubmit={handlePublish} className="space-y-6">
                     {/* Templates */}
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-xs font-bold uppercase tracking-wider text-textSecondary-light">Apply Template Preset</label>
+                      <label className="text-xs font-semibold text-textSecondary-light">Apply Template Preset</label>
                       <div className="flex flex-wrap gap-2">
                         {TEMPLATES.map((t, idx) => (
                           <button
                             key={idx}
                             type="button"
                             onClick={() => handleApplyTemplate(idx)}
-                            className={`text-xs font-medium px-3 py-1.5 rounded border transition-all ${
+                            className={`text-xs font-medium px-3 py-1.5 rounded border transition-colors ${
                               selectedTemplateIdx === idx
                                 ? 'bg-primary text-white border-primary'
-                                : 'bg-white dark:bg-cardDark text-textSecondary-light dark:text-textSecondary-dark border-borderLight dark:border-borderDark hover:border-secondary hover:text-secondary'
+                                : 'bg-white/75  text-textSecondary-light  border-borderLight  hover:border-secondary hover:text-secondary'
                             }`}
                           >
                             {t.name}
@@ -550,23 +550,23 @@ export const AuthorityDashboard: React.FC = () => {
                     </div>
 
                     {/* Team Scope (No target single assignee dropdown) */}
-                    <div className="p-3 bg-bgLight dark:bg-bgDark border border-borderLight dark:border-borderDark rounded flex items-center justify-between">
+                    <div className="p-3 bg-bgLight border border-borderLight rounded flex items-center justify-between">
                       <div>
-                        <div className="text-xs font-bold text-primary">Target: Entire Project Team</div>
+                        <div className="text-xs font-semibold text-primary">Target: Entire Project Team</div>
                         <div className="text-[10px] text-textSecondary-light mt-0.5">Tasks will be assigned project-wide and accessible by all members.</div>
                       </div>
                       <Users className="text-primary opacity-60" size={20} />
                     </div>
 
                     {/* Editor Tabs */}
-                    <div className="flex bg-slate-100 dark:bg-[#1E293B] p-1 rounded-xl w-fit">
+                    <div className="flex bg-tint p-1 rounded-xl w-fit">
                       <button
                         type="button"
                         onClick={() => setEditorTab('edit')}
-                        className={`text-xs font-semibold px-3 py-1.5 rounded-lg transition-all flex items-center gap-1 ${
+                        className={`text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1 ${
                           editorTab === 'edit'
-                            ? 'bg-white dark:bg-cardDark text-primary shadow-sm'
-                            : 'text-textSecondary-light hover:text-textPrimary-light dark:text-textSecondary-dark'
+                            ? 'bg-white/75  text-primary shadow-sm'
+                            : 'text-textSecondary-light hover:text-textPrimary-light '
                         }`}
                       >
                         <BookOpen size={13} /> Edit Requirements
@@ -574,10 +574,10 @@ export const AuthorityDashboard: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setEditorTab('preview')}
-                        className={`text-xs font-semibold px-3 py-1.5 rounded-lg transition-all flex items-center gap-1 ${
+                        className={`text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1 ${
                           editorTab === 'preview'
-                            ? 'bg-white dark:bg-cardDark text-primary shadow-sm'
-                            : 'text-textSecondary-light hover:text-textPrimary-light dark:text-textSecondary-dark'
+                            ? 'bg-white/75  text-primary shadow-sm'
+                            : 'text-textSecondary-light hover:text-textPrimary-light '
                         }`}
                       >
                         <Eye size={13} /> Markdown Preview
@@ -596,20 +596,20 @@ export const AuthorityDashboard: React.FC = () => {
                             className="min-h-[220px]"
                             required
                           />
-                          <div className="text-right text-[10px] text-textSecondary-light dark:text-textSecondary-dark font-medium">
+                          <div className="text-right text-[10px] text-textSecondary-light font-medium">
                             Characters: <span className="font-semibold">{descriptionContent.length}</span>
                           </div>
                         </div>
                       ) : (
-                        <div className="p-4 bg-slate-50 dark:bg-slate-900 border border-borderLight dark:border-borderDark rounded-xl min-h-[245px] overflow-y-auto text-sm leading-relaxed text-textPrimary-light dark:text-textPrimary-dark">
+                        <div className="p-4 bg-rail/60 border border-borderLight rounded-xl min-h-[245px] overflow-y-auto text-sm leading-relaxed text-textPrimary-light">
                           {descriptionContent.trim() ? (
                             descriptionContent.split('\n').map((line, idx) => {
-                              if (line.startsWith('###')) return <h4 key={idx} className="text-sm font-extrabold mt-3 text-textPrimary-light dark:text-textPrimary-dark">{line.replace('###', '').trim()}</h4>;
+                              if (line.startsWith('###')) return <h4 key={idx} className="text-sm font-semibold mt-3 text-textPrimary-light">{line.replace('###', '').trim()}</h4>;
                               if (line.startsWith('-') || line.startsWith('*')) return <li key={idx} className="ml-4 list-disc font-medium">{line.replace(/^[-*]\s*/, '')}</li>;
                               return <p key={idx} className="mb-2 font-medium">{line}</p>;
                             })
                           ) : (
-                            <span className="text-textSecondary-light dark:text-textSecondary-dark italic">No requirements written yet. Use Edit Requirements to begin.</span>
+                            <span className="text-textSecondary-light">No requirements written yet. Use Edit Requirements to begin.</span>
                           )}
                         </div>
                       )}
@@ -635,18 +635,18 @@ export const AuthorityDashboard: React.FC = () => {
                 <Card hoverGlow={false} className="p-6">
                   <div className="flex items-center gap-2 mb-4">
                     <FileText className="text-accent" size={20} />
-                    <h2 className="text-base font-extrabold text-textPrimary-light dark:text-textPrimary-dark">Current Work Description</h2>
+                    <h2 className="text-base font-semibold text-textPrimary-light">Current Work Description</h2>
                   </div>
 
                   {latestDescription ? (
                     <div className="space-y-4">
-                      <div className="px-3 py-1.5 bg-slate-50 dark:bg-slate-900 border border-borderLight dark:border-borderDark rounded-xl w-fit text-[10px] font-bold text-textSecondary-light">
+                      <div className="px-3 py-1.5 bg-rail/60 border border-borderLight rounded-xl w-fit text-[10px] font-semibold text-textSecondary-light">
                         Assigned to Team Members: {activeProject.members.map(m => m.name).join(', ')}
                       </div>
                       
-                      <div className="p-4 bg-slate-50 dark:bg-slate-900 border border-borderLight dark:border-borderDark rounded-xl text-sm leading-relaxed space-y-3">
+                      <div className="p-4 bg-rail/60 border border-borderLight rounded-xl text-sm leading-relaxed space-y-3">
                         {latestDescription.description.split('\n').map((line, idx) => {
-                          if (line.startsWith('###')) return <h4 key={idx} className="text-sm font-extrabold mt-2 text-textPrimary-light dark:text-textPrimary-dark">{line.replace('###', '').trim()}</h4>;
+                          if (line.startsWith('###')) return <h4 key={idx} className="text-sm font-semibold mt-2 text-textPrimary-light">{line.replace('###', '').trim()}</h4>;
                           if (line.startsWith('-') || line.startsWith('*')) return <li key={idx} className="ml-4 list-disc font-medium">{line.replace(/^[-*]\s*/, '')}</li>;
                           return <p key={idx} className="font-medium">{line}</p>;
                         })}
@@ -657,7 +657,7 @@ export const AuthorityDashboard: React.FC = () => {
                       </div>
                     </div>
                   ) : (
-                    <div className="text-center py-10 text-sm text-textSecondary-light italic">
+                    <div className="text-center py-10 text-sm text-textSecondary-light">
                       No active requirements published yet for this project team.
                     </div>
                   )}
@@ -680,50 +680,50 @@ export const AuthorityDashboard: React.FC = () => {
                 <Card hoverGlow={false} className="p-6">
                   <div className="flex items-center justify-between mb-6">
                     <div>
-                      <h2 className="text-base font-extrabold text-textPrimary-light dark:text-textPrimary-dark">Timeline Submissions</h2>
+                      <h2 className="text-base font-semibold text-textPrimary-light">Timeline Submissions</h2>
                       <p className="text-xs text-textSecondary-light mt-0.5">Developer logs and automatic AI scores</p>
                     </div>
-                    <span className="text-[10px] font-bold text-textSecondary-light bg-slate-50 dark:bg-slate-900 border border-borderLight dark:border-borderDark py-0.5 px-3 rounded-full">{projectLogs.length} logs total</span>
+                    <span className="text-[10px] font-semibold text-textSecondary-light bg-rail/60 border border-borderLight py-0.5 px-3 rounded-full">{projectLogs.length} logs total</span>
                   </div>
 
                   <div className="space-y-4 max-h-[500px] overflow-y-auto pr-1">
                     {projectLogs.map((log) => {
                       const score = log.review?.score;
-                      let scoreBadgeClass = 'bg-red-50 text-red-600 dark:bg-red-950/20 dark:text-red-400';
+                      let scoreBadgeClass = 'bg-danger/10 text-danger  ';
                       if (score !== undefined) {
-                        if (score >= 80) scoreBadgeClass = 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/20 dark:text-emerald-400';
-                        else if (score >= 50) scoreBadgeClass = 'bg-amber-50 text-amber-600 dark:bg-amber-950/20 dark:text-amber-400';
+                        if (score >= 80) scoreBadgeClass = 'bg-success/10 text-success  ';
+                        else if (score >= 50) scoreBadgeClass = 'bg-warning/10 text-warning  ';
                       }
 
                       return (
                         <div
                           key={log.id}
                           onClick={() => setSelectedLogForReview(log)}
-                          className={`p-4 bg-white dark:bg-[#1E293B] border rounded-2xl hover:border-primary/50 dark:hover:border-primary/50 cursor-pointer shadow-sm hover:shadow transition-all duration-200 ${
-                            selectedLogForReview?.id === log.id ? 'border-primary/80 dark:border-primary/80 ring-2 ring-primary/10' : 'border-borderLight dark:border-borderDark'
+                          className={`p-4 bg-white/75  border rounded-2xl hover:border-primary/50  cursor-pointer shadow-sm hover:shadow transition-colors duration-200 ${
+                            selectedLogForReview?.id === log.id ? 'border-primary/80  ring-2 ring-primary/10' : 'border-borderLight '
                           }`}
                         >
                           <div className="flex justify-between items-start gap-3">
                             <div className="truncate">
-                              <h4 className="text-xs font-bold text-textPrimary-light dark:text-textPrimary-dark">
+                              <h4 className="text-xs font-semibold text-textPrimary-light">
                                 {activeProject.members.find(m => m.id === log.internId)?.name || 'Unknown Intern'}
                               </h4>
-                              <p className="text-[11px] text-textSecondary-light dark:text-textSecondary-dark truncate mt-0.5">
+                              <p className="text-[11px] text-textSecondary-light truncate mt-0.5">
                                 {log.content}
                               </p>
                             </div>
                             {score !== undefined ? (
-                              <div className={`px-2 py-0.5 rounded-full text-xs font-extrabold ${scoreBadgeClass}`}>
+                              <div className={`px-2 py-0.5 rounded-full text-xs font-semibold ${scoreBadgeClass}`}>
                                 {score}%
                               </div>
                             ) : (
-                              <div className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400 animate-pulse">
+                              <div className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-tint text-muted">
                                 Pending AI
                               </div>
                             )}
                           </div>
                           
-                          <div className="flex justify-between items-center text-[9px] text-textSecondary-light dark:text-textSecondary-dark font-medium mt-3 border-t border-slate-50 dark:border-slate-800/40 pt-2">
+                          <div className="flex justify-between items-center text-[9px] text-textSecondary-light font-medium mt-3 border-t border-line pt-2">
                             <span>Submitted: {new Date(log.uploadedAt).toLocaleDateString()} at {new Date(log.uploadedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                             {log.fileName && <span className="underline truncate max-w-[120px]">{log.fileName}</span>}
                           </div>
@@ -732,7 +732,7 @@ export const AuthorityDashboard: React.FC = () => {
                     })}
 
                     {projectLogs.length === 0 && (
-                      <div className="text-center py-10 text-sm text-textSecondary-light dark:text-textSecondary-dark italic">
+                      <div className="text-center py-10 text-sm text-textSecondary-light">
                         No team submissions uploaded yet for this project.
                       </div>
                     )}
@@ -743,13 +743,24 @@ export const AuthorityDashboard: React.FC = () => {
               {/* Submissions Stats charts */}
               <div className="lg:col-span-5 space-y-6">
                 <Card hoverGlow={false} className="p-5">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-textSecondary-light mb-4">Submissions Frequency</h3>
+                  <h3 className="text-xs font-semibold text-textSecondary-light mb-4">Submissions Frequency</h3>
                   <div className="h-48 w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={activityData}>
-                        <XAxis dataKey="name" stroke="#94A3B8" fontSize={11} tickLine={false} axisLine={false} />
-                        <Tooltip cursor={{ fill: 'rgba(37,99,235,0.05)' }} contentStyle={{ borderRadius: '12px', fontSize: '12px' }} />
-                        <Bar dataKey="submissions" fill="#2563EB" radius={[4, 4, 0, 0]} />
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(15, 23, 42, 0.06)" />
+                        <XAxis dataKey="name" stroke="#6b7a8c" fontSize={11} fontFamily="JetBrains Mono, monospace" tickLine={false} axisLine={false} />
+                        <Tooltip
+                          cursor={{ fill: 'rgba(47, 128, 237, 0.06)' }}
+                          contentStyle={{
+                            backgroundColor: 'rgba(255, 255, 255, 0.94)',
+                            border: '1px solid rgba(47, 128, 237, 0.16)',
+                            borderRadius: '10px',
+                            color: '#0f172a',
+                            fontSize: '12px',
+                            boxShadow: '0 8px 24px rgba(16, 24, 40, 0.06)',
+                          }}
+                        />
+                        <Bar dataKey="submissions" fill="#2f80ed" radius={[4, 4, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -767,12 +778,12 @@ export const AuthorityDashboard: React.FC = () => {
               exit={{ opacity: 0, y: -15 }}
               className="space-y-6"
             >
-              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-borderLight dark:border-borderDark/20 pb-4">
+              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-borderLight pb-4">
                 <div>
-                  <h2 className="text-base font-extrabold text-textPrimary-light dark:text-textPrimary-dark">Projects Directory</h2>
+                  <h2 className="text-base font-semibold text-textPrimary-light">Projects Directory</h2>
                   <p className="text-xs text-textSecondary-light mt-0.5">Switch project focus or define new team workspaces</p>
                 </div>
-                <Button onClick={() => setIsCreateProjectOpen(true)} className="h-9 px-4 text-xs font-bold gap-1">
+                <Button onClick={() => setIsCreateProjectOpen(true)} className="h-9 px-4 text-xs font-semibold gap-1">
                   <Plus size={14} /> Create New Project
                 </Button>
               </div>
@@ -792,28 +803,28 @@ export const AuthorityDashboard: React.FC = () => {
                       hoverGlow={!isActive}
                       className={`p-6 border-t-4 flex flex-col justify-between min-h-[260px] relative overflow-hidden ${
                         isActive
-                          ? 'border-t-primary border-primary/50 dark:border-primary/50 bg-primary/5'
-                          : 'border-t-slate-300 dark:border-t-slate-700'
+                          ? 'border-t-primary border-primary/50  bg-primary/5'
+                          : 'border-t-slate-300 '
                       }`}
                     >
                       <div className="space-y-4">
                         <div className="flex justify-between items-start">
                           <div>
-                            <span className="text-[10px] font-extrabold uppercase tracking-wider text-accent">{proj.code}</span>
-                            <h3 className="text-sm font-bold text-textPrimary-light dark:text-textPrimary-dark mt-0.5 truncate max-w-[200px]">{proj.name}</h3>
+                            <span className="text-[10px] font-semibold text-accent">{proj.code}</span>
+                            <h3 className="text-sm font-semibold text-textPrimary-light mt-0.5 truncate max-w-[200px]">{proj.name}</h3>
                           </div>
                           {isActive && (
-                            <span className="text-[9px] font-extrabold text-white bg-primary px-2.5 py-0.5 rounded-full select-none">Active</span>
+                            <span className="text-[9px] font-semibold text-white bg-primary px-2.5 py-0.5 rounded-full select-none">Active</span>
                           )}
                         </div>
 
-                        <p className="text-xs text-textSecondary-light dark:text-textSecondary-dark leading-relaxed line-clamp-2">
+                        <p className="text-xs text-textSecondary-light leading-relaxed line-clamp-2">
                           {proj.description}
                         </p>
 
                         {/* Team Mini avatars list */}
                         <div className="flex items-center gap-1.5">
-                          <span className="text-[10px] text-textSecondary-light font-bold">Team:</span>
+                          <span className="text-[10px] text-textSecondary-light font-semibold">Team:</span>
                           <div className="flex -space-x-2">
                             {proj.members.slice(0, 3).map((m, i) => (
                               <img
@@ -821,11 +832,11 @@ export const AuthorityDashboard: React.FC = () => {
                                 src={m.avatar}
                                 alt={m.name}
                                 title={`${m.name} (${m.role})`}
-                                className="w-5 h-5 rounded-full object-cover border border-white dark:border-[#0F172A]"
+                                className="w-5 h-5 rounded-full object-cover border border-white"
                               />
                             ))}
                             {proj.members.length > 3 && (
-                              <div className="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-[8px] font-bold flex items-center justify-center border border-white dark:border-[#0F172A]">
+                              <div className="w-5 h-5 rounded-full bg-line text-[8px] font-semibold flex items-center justify-center border border-white">
                                 +{proj.members.length - 3}
                               </div>
                             )}
@@ -833,14 +844,14 @@ export const AuthorityDashboard: React.FC = () => {
                         </div>
 
                         {/* Stats KPIs inside project card */}
-                        <div className="grid grid-cols-2 gap-4 border-t border-slate-100 dark:border-slate-800/40 pt-3">
+                        <div className="grid grid-cols-2 gap-4 border-t border-line pt-3">
                           <div className="text-xs font-semibold">
                             <div className="text-textSecondary-light">Logs Submitted</div>
-                            <div className="text-sm font-bold mt-0.5">{logs.length}</div>
+                            <div className="text-sm font-semibold mt-0.5">{logs.length}</div>
                           </div>
                           <div className="text-xs font-semibold">
                             <div className="text-textSecondary-light">Avg AI Rating</div>
-                            <div className={`text-sm font-bold mt-0.5 ${avg >= 80 ? 'text-success' : avg >= 50 ? 'text-warning' : 'text-danger'}`}>{avg}%</div>
+                            <div className={`text-sm font-semibold mt-0.5 ${avg >= 80 ? 'text-success' : avg >= 50 ? 'text-warning' : 'text-danger'}`}>{avg}%</div>
                           </div>
                         </div>
                       </div>
@@ -876,30 +887,30 @@ export const AuthorityDashboard: React.FC = () => {
                 <Card hoverGlow={false} className="p-6">
                   <div className="flex justify-between items-center mb-6">
                     <div>
-                      <h2 className="text-base font-extrabold text-textPrimary-light dark:text-textPrimary-dark">Team Members Directory</h2>
+                      <h2 className="text-base font-semibold text-textPrimary-light">Team Members Directory</h2>
                       <p className="text-xs text-textSecondary-light mt-0.5">Manage permissions and membership inside the group</p>
                     </div>
-                    <span className="text-[10px] font-bold text-textSecondary-light bg-slate-50 dark:bg-slate-900 border border-borderLight dark:border-borderDark py-0.5 px-3 rounded-full">{activeProject.members.length} members</span>
+                    <span className="text-[10px] font-semibold text-textSecondary-light bg-rail/60 border border-borderLight py-0.5 px-3 rounded-full">{activeProject.members.length} members</span>
                   </div>
 
-                  <div className="divide-y divide-borderLight dark:divide-borderDark/40">
+                  <div className="divide-y divide-borderLight">
                     {activeProject.members.map((member) => (
                       <div key={member.id} className="flex items-center justify-between py-3.5 first:pt-0 last:pb-0">
                         <div className="flex items-center gap-3">
-                          <img src={member.avatar} alt={member.name} className="w-10 h-10 rounded-full object-cover border border-borderLight dark:border-borderDark" />
+                          <img src={member.avatar} alt={member.name} className="w-10 h-10 rounded-full object-cover border border-borderLight" />
                           <div>
-                            <div className="text-xs font-bold text-textPrimary-light dark:text-textPrimary-dark">{member.name}</div>
-                            <div className="text-[10px] text-textSecondary-light dark:text-textSecondary-dark mt-0.5">{member.role}</div>
+                            <div className="text-xs font-semibold text-textPrimary-light">{member.name}</div>
+                            <div className="text-[10px] text-textSecondary-light mt-0.5">{member.role}</div>
                           </div>
                         </div>
                         <div className="flex items-center gap-4">
-                          <div className="text-[10px] font-semibold text-textSecondary-light dark:text-textSecondary-dark hidden sm:block bg-slate-50 dark:bg-slate-900 px-2.5 py-1 rounded-lg">
+                          <div className="text-[10px] font-semibold text-textSecondary-light hidden sm:block bg-rail/60 px-2.5 py-1 rounded-lg">
                             {member.email}
                           </div>
                           {/* Remove member button */}
                           <button
                             onClick={() => removeProjectMember(selectedProjectId, member.id)}
-                            className="p-1.5 rounded-lg border border-danger/10 text-danger hover:bg-red-50 dark:hover:bg-red-950/20 transition-all"
+                            className="p-1.5 rounded-lg border border-danger/10 text-danger hover:bg-danger/10 transition-colors"
                             title="Remove team member"
                           >
                             <Trash2 size={14} />
@@ -909,7 +920,7 @@ export const AuthorityDashboard: React.FC = () => {
                     ))}
 
                     {activeProject.members.length === 0 && (
-                      <div className="text-center py-10 text-sm text-textSecondary-light italic">
+                      <div className="text-center py-10 text-sm text-textSecondary-light">
                         No team members registered. Add new members below.
                       </div>
                     )}
@@ -922,7 +933,7 @@ export const AuthorityDashboard: React.FC = () => {
                 <Card hoverGlow={false} className="p-6">
                   <div className="flex items-center gap-2 mb-6">
                     <UserPlus className="text-primary" size={20} />
-                    <h2 className="text-base font-extrabold text-textPrimary-light dark:text-textPrimary-dark">Add New Team Member</h2>
+                    <h2 className="text-base font-semibold text-textPrimary-light">Add New Team Member</h2>
                   </div>
 
                   <form onSubmit={handleAddMemberSubmit} className="space-y-4">
@@ -990,26 +1001,26 @@ export const AuthorityDashboard: React.FC = () => {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="relative w-full max-w-xl h-full bg-bgLight dark:bg-bgDark border-l border-borderLight dark:border-borderDark shadow-2xl p-6 overflow-y-auto flex flex-col gap-6"
+              className="relative w-full max-w-xl h-full bg-bgLight border-l border-borderLight shadow-float p-6 overflow-y-auto flex flex-col gap-6"
             >
-              <div className="flex justify-between items-center border-b border-borderLight dark:border-borderDark/40 pb-4">
+              <div className="flex justify-between items-center border-b border-borderLight pb-4">
                 <div>
-                  <h3 className="text-base font-bold text-textPrimary-light dark:text-textPrimary-dark">Submission Detailed Audit Report</h3>
+                  <h3 className="text-base font-semibold text-textPrimary-light">Submission Detailed Audit Report</h3>
                   <p className="text-[10px] text-textSecondary-light">Review results generated dynamically by AI review pipeline</p>
                 </div>
                 <button
                   onClick={() => setSelectedLogForReview(null)}
-                  className="p-1 rounded-lg border border-borderLight dark:border-borderDark hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                  className="p-1 rounded-lg border border-borderLight hover:bg-tint transition-colors"
                   aria-label="Close audit report modal"
                 >
-                  ✕
+                  <X size={16} />
                 </button>
               </div>
 
               {/* Log text content */}
               <div className="space-y-2">
-                <span className="text-[10px] uppercase font-bold tracking-wider text-textSecondary-light">Submitted Work Log Text</span>
-                <div className="p-4 bg-white dark:bg-cardDark border border-borderLight dark:border-borderDark rounded-xl text-sm leading-relaxed max-h-40 overflow-y-auto text-textPrimary-light dark:text-textPrimary-dark font-medium">
+                <span className="text-[10px] font-semibold text-textSecondary-light">Submitted Work Log Text</span>
+                <div className="p-4 bg-white/75 border border-borderLight rounded-xl text-sm leading-relaxed max-h-40 overflow-y-auto text-textPrimary-light font-medium">
                   {selectedLogForReview.content}
                 </div>
               </div>
@@ -1040,19 +1051,19 @@ export const AuthorityDashboard: React.FC = () => {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="relative w-full max-w-xl h-full bg-bgLight dark:bg-bgDark border-l border-borderLight dark:border-borderDark shadow-2xl p-6 overflow-y-auto flex flex-col gap-6"
+              className="relative w-full max-w-xl h-full bg-bgLight border-l border-borderLight shadow-float p-6 overflow-y-auto flex flex-col gap-6"
             >
-              <div className="flex justify-between items-center border-b border-borderLight dark:border-borderDark/40 pb-4">
+              <div className="flex justify-between items-center border-b border-borderLight pb-4">
                 <div>
-                  <h3 className="text-base font-bold text-textPrimary-light dark:text-textPrimary-dark">Create New Project Workspace</h3>
+                  <h3 className="text-base font-semibold text-textPrimary-light">Create New Project Workspace</h3>
                   <p className="text-[10px] text-textSecondary-light">Setup a new code directory, upload team members, and define assignees</p>
                 </div>
                 <button
                   onClick={() => setIsCreateProjectOpen(false)}
-                  className="p-1 rounded-lg border border-borderLight dark:border-borderDark hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                  className="p-1 rounded-lg border border-borderLight hover:bg-tint transition-colors"
                   aria-label="Close create project drawer"
                 >
-                  ✕
+                  <X size={16} />
                 </button>
               </div>
 
@@ -1092,7 +1103,7 @@ export const AuthorityDashboard: React.FC = () => {
 
                 {/* Team upload section */}
                 <div className="space-y-3">
-                  <label className="text-xs font-bold uppercase tracking-wider text-textSecondary-light">
+                  <label className="text-xs font-semibold text-textSecondary-light">
                     Assign Project Team Members (Interns & Authorities)
                   </label>
 
@@ -1102,21 +1113,21 @@ export const AuthorityDashboard: React.FC = () => {
                     onDragOver={handleDrag}
                     onDragLeave={handleDrag}
                     onDrop={handleDrop}
-                    className={`border-2 border-dashed rounded-2xl p-6 text-center transition-all ${
+                    className={`border-2 border-dashed rounded-2xl p-6 text-center transition-colors ${
                       dragActive
                         ? 'border-primary bg-primary/5'
-                        : 'border-borderLight dark:border-borderDark/60 hover:bg-slate-50 dark:hover:bg-slate-900/30'
+                        : 'border-borderLight  hover:bg-rail/60 '
                     }`}
                   >
                     <div className="flex flex-col items-center justify-center gap-2">
                       <Users className="text-textSecondary-light opacity-60" size={24} />
-                      <p className="text-xs text-textPrimary-light dark:text-textPrimary-dark font-medium">
+                      <p className="text-xs text-textPrimary-light font-medium">
                         Drag and drop team list file here (.csv or .json)
                       </p>
                       <p className="text-[10px] text-textSecondary-light">
                         Supported: CSV with columns name,role,email or JSON arrays
                       </p>
-                      <label className="cursor-pointer text-xs font-bold text-primary dark:text-blue-400 hover:underline mt-1">
+                      <label className="cursor-pointer text-xs font-semibold text-primary hover:underline mt-1">
                         Browse files
                         <input
                           type="file"
@@ -1130,7 +1141,7 @@ export const AuthorityDashboard: React.FC = () => {
 
                   {/* Copy-paste bulk import fallback */}
                   <div className="space-y-2">
-                    <label className="text-[10px] font-bold text-textSecondary-light uppercase">
+                    <label className="text-[10px] font-semibold text-textSecondary-light">
                       Or Bulk Copy-Paste Names (Name, Role, Email - one per line)
                     </label>
                     <div className="flex gap-2">
@@ -1139,7 +1150,7 @@ export const AuthorityDashboard: React.FC = () => {
                         onChange={(e) => setMemberInputText(e.target.value)}
                         placeholder="name, role, email"
                         rows={2}
-                        className="w-full text-xs p-2 rounded-xl border border-borderLight dark:border-borderDark/40 bg-white dark:bg-cardDark text-textPrimary-light dark:text-textPrimary-dark focus:outline-none focus:border-primary"
+                        className="w-full text-xs p-2 rounded-xl border border-borderLight bg-white/75 text-textPrimary-light focus:outline-none focus:border-primary"
                       />
                       <Button
                         type="button"
@@ -1155,7 +1166,7 @@ export const AuthorityDashboard: React.FC = () => {
                   {uploadedMembers.length > 0 && (
                     <div className="space-y-2">
                       <div className="flex justify-between items-center">
-                        <span className="text-[10px] font-bold text-textSecondary-light uppercase">
+                        <span className="text-[10px] font-semibold text-textSecondary-light">
                           Draft Team Members ({uploadedMembers.length})
                         </span>
                         <button
@@ -1166,15 +1177,15 @@ export const AuthorityDashboard: React.FC = () => {
                           Clear all
                         </button>
                       </div>
-                      <div className="max-h-52 overflow-y-auto space-y-2 border border-borderLight dark:border-borderDark/40 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/30">
+                      <div className="max-h-52 overflow-y-auto space-y-2 border border-borderLight p-2.5 rounded-xl bg-rail/60">
                         {uploadedMembers.map((m, idx) => (
-                          <div key={idx} className="flex items-center justify-between p-2 bg-white dark:bg-cardDark rounded-lg border border-borderLight dark:border-borderDark/40">
+                          <div key={idx} className="flex items-center justify-between p-2 bg-white/75 rounded-lg border border-borderLight">
                             <div className="flex items-center gap-2">
-                              <div className="w-7 h-7 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs shrink-0">
+                              <div className="w-7 h-7 rounded-full bg-primary/10 text-primary flex items-center justify-center font-semibold text-xs shrink-0">
                                 {m.name.charAt(0).toUpperCase()}
                               </div>
                               <div className="min-w-0">
-                                <div className="text-xs font-bold text-textPrimary-light dark:text-textPrimary-dark truncate max-w-[140px]">{m.name}</div>
+                                <div className="text-xs font-semibold text-textPrimary-light truncate max-w-[140px]">{m.name}</div>
                                 <div className="text-[9px] text-textSecondary-light truncate max-w-[180px]">{m.role} ({m.email})</div>
                               </div>
                             </div>
@@ -1189,7 +1200,7 @@ export const AuthorityDashboard: React.FC = () => {
                                   else newRole = 'Software Engineer';
                                   setUploadedMembers(prev => prev.map((item, i) => i === idx ? { ...item, role: newRole } : item));
                                 }}
-                                className="text-[9px] font-semibold bg-slate-100 dark:bg-slate-800 text-textPrimary-light dark:text-textPrimary-dark border-none rounded p-1"
+                                className="text-[9px] font-semibold bg-tint text-textPrimary-light border-none rounded p-1"
                               >
                                 <option value="member">Member</option>
                                 <option value="intern">Intern</option>
@@ -1198,7 +1209,7 @@ export const AuthorityDashboard: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => setUploadedMembers(prev => prev.filter((_, i) => i !== idx))}
-                                className="p-1 text-danger hover:bg-red-50 dark:hover:bg-red-950/20 rounded transition-colors"
+                                className="p-1 text-danger hover:bg-danger/10 rounded transition-colors"
                               >
                                 <Trash2 size={12} />
                               </button>
@@ -1210,7 +1221,7 @@ export const AuthorityDashboard: React.FC = () => {
                   )}
                 </div>
 
-                <div className="pt-4 border-t border-borderLight dark:border-borderDark/40 flex justify-end gap-3">
+                <div className="pt-4 border-t border-borderLight flex justify-end gap-3">
                   <Button
                     type="button"
                     variant="secondary"

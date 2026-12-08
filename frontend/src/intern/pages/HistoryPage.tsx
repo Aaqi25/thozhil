@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Filter, ArrowUpDown, Clock, FileText, Calendar, Sparkles, ChevronRight, Cpu } from 'lucide-react';
+import { Search, Filter, ArrowUpDown, Clock, FileText, Calendar, Sparkles, ChevronRight, Cpu, X } from 'lucide-react';
 import { useApp } from '../context/InternContext';
 import type { WorkLog } from '../context/InternContext';
 import { Card, Button, Input } from '../components/PremiumComponents';
@@ -54,10 +54,10 @@ export const HistoryPage: React.FC = () => {
     <DashboardLayout>
       
       <div className="space-y-2">
-        <h1 className="text-3xl font-extrabold tracking-tight text-textPrimary-light dark:text-textPrimary-dark">
+        <h1 className="text-3xl font-semibold tracking-tight text-textPrimary-light">
           Evaluation History Log
         </h1>
-        <p className="text-sm text-textSecondary-light dark:text-textSecondary-dark">
+        <p className="text-sm text-textSecondary-light">
           Review details, scores, and feedback for all previous cohort submissions.
         </p>
       </div>
@@ -73,14 +73,14 @@ export const HistoryPage: React.FC = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search content, feedback, projects..."
-              className="w-full pl-10 pr-4 py-2.5 text-xs bg-bgLight dark:bg-bgDark border border-borderLight dark:border-borderDark rounded focus:outline-none transition-all font-medium text-textPrimary-light dark:text-textPrimary-dark"
+              className="w-full pl-10 pr-4 py-2.5 text-xs bg-bgLight border border-borderLight rounded focus:outline-none transition-colors font-medium text-textPrimary-light"
             />
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-textSecondary-light" size={15} />
           </div>
 
           {/* Score rating pills */}
           <div className="lg:col-span-5 flex flex-wrap gap-1.5 items-center">
-            <span className="text-[10px] uppercase font-bold text-textSecondary-light mr-2 select-none">Rating:</span>
+            <span className="text-[10px] font-semibold text-textSecondary-light mr-2 select-none">Rating:</span>
             {[
               { label: 'All', value: 'all' },
               { label: 'Excellent (80+)', value: 'excellent' },
@@ -90,10 +90,10 @@ export const HistoryPage: React.FC = () => {
               <button
                 key={p.value}
                 onClick={() => setScoreFilter(p.value as ScoreFilter)}
-                className={`text-[10px] font-semibold px-3 py-1.5 rounded-full transition-all border font-mono ${
+                className={`text-[10px] font-semibold px-3 py-1.5 rounded-full transition-colors border font-mono ${
                   scoreFilter === p.value
                     ? 'bg-primary text-white border-primary'
-                    : 'bg-white dark:bg-cardDark text-textSecondary-light dark:text-textSecondary-dark border-borderLight dark:border-borderDark hover:border-primary hover:text-primary'
+                    : 'bg-white/75  text-textSecondary-light  border-borderLight  hover:border-primary hover:text-primary'
                 }`}
               >
                 {p.label}
@@ -107,7 +107,7 @@ export const HistoryPage: React.FC = () => {
             <select
               value={sortKey}
               onChange={(e) => setSortKey(e.target.value as SortKey)}
-              className="bg-slate-50 dark:bg-[#1E293B] border border-borderLight dark:border-borderDark rounded-xl px-3 py-2 text-xs font-bold text-textPrimary-light dark:text-textPrimary-dark focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
+              className="bg-rail/60 border border-borderLight rounded-xl px-3 py-2 text-xs font-semibold text-textPrimary-light focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors"
             >
               <option value="date-desc">Newest First</option>
               <option value="date-asc">Oldest First</option>
@@ -123,7 +123,7 @@ export const HistoryPage: React.FC = () => {
       <div className="relative">
         
         {/* Vertical Center Line */}
-        <div className="absolute left-6 md:left-[50%] top-4 bottom-4 w-0.5 bg-slate-200 dark:bg-slate-800 pointer-events-none" />
+        <div className="absolute left-6 md:left-[50%] top-4 bottom-4 w-0.5 bg-line pointer-events-none" />
 
         <div className="space-y-12">
           {filteredLogs.map((log, index) => {
@@ -133,10 +133,10 @@ export const HistoryPage: React.FC = () => {
             // Align alternates left/right for desktop timeline, fallback to list for mobile
             const isEven = index % 2 === 0;
 
-            let scoreColor = 'border-red-200 text-red-600 bg-red-50 dark:border-red-950/20 dark:text-red-400 dark:bg-red-950/10';
+            let scoreColor = 'border-danger/25 text-danger bg-danger/10   ';
             if (score !== undefined) {
-              if (score >= 80) scoreColor = 'border-emerald-200 text-emerald-600 bg-emerald-50 dark:border-emerald-950/20 dark:text-emerald-400 dark:bg-emerald-950/10';
-              else if (score >= 50) scoreColor = 'border-amber-200 text-amber-600 bg-amber-50 dark:border-amber-950/20 dark:text-amber-400 dark:bg-amber-950/10';
+              if (score >= 80) scoreColor = 'border-success/25 text-success bg-success/10   ';
+              else if (score >= 50) scoreColor = 'border-warning/25 text-warning bg-warning/10   ';
             }
 
             return (
@@ -151,44 +151,44 @@ export const HistoryPage: React.FC = () => {
               >
                 
                 {/* Timeline Dot */}
-                <div className="absolute left-4 md:left-[50%] translate-x-[-50%] w-4 h-4 rounded-full bg-primary border-4 border-white dark:border-bgDark shadow z-10 hidden md:block" />
+                <div className="absolute left-4 md:left-[50%] translate-x-[-50%] w-4 h-4 rounded-full bg-primary border-4 border-white shadow z-10 hidden md:block" />
 
                 {/* Content block */}
                 <div className="w-full md:w-[46%] px-6">
                   <Card
                     onClick={() => setSelectedLog(log)}
-                    className="p-5 border hover:border-primary/50 dark:hover:border-primary/50 cursor-pointer group"
+                    className="p-5 border hover:border-primary/50 cursor-pointer group"
                   >
                     <div className="flex justify-between items-start gap-4 mb-3">
                       <div>
-                        <div className="flex items-center gap-1.5 text-xs text-textSecondary-light dark:text-textSecondary-dark font-semibold">
+                        <div className="flex items-center gap-1.5 text-xs text-textSecondary-light font-semibold">
                           <Calendar size={13} />
                           <span>{new Date(log.uploadedAt).toLocaleDateString()}</span>
                           <span className="text-[10px] opacity-60">•</span>
                           <Clock size={13} />
                           <span>{new Date(log.uploadedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                         </div>
-                        <h3 className="text-sm font-bold text-textPrimary-light dark:text-textPrimary-dark mt-1 group-hover:text-primary transition-colors">
+                        <h3 className="text-sm font-semibold text-textPrimary-light mt-1 group-hover:text-primary transition-colors">
                           {project?.code} : {project?.name}
                         </h3>
                       </div>
                       
                       {score !== undefined ? (
-                        <div className={`border rounded-full py-0.5 px-2.5 text-xs font-extrabold select-none shrink-0 ${scoreColor}`}>
+                        <div className={`border rounded-full py-0.5 px-2.5 text-xs font-semibold select-none shrink-0 ${scoreColor}`}>
                           {score}%
                         </div>
                       ) : (
-                        <div className="border rounded-full py-0.5 px-2.5 text-[10px] font-bold bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400 select-none shrink-0 animate-pulse">
+                        <div className="border rounded-full py-0.5 px-2.5 text-[10px] font-semibold bg-tint text-muted select-none shrink-0">
                           Pending AI
                         </div>
                       )}
                     </div>
 
-                    <p className="text-xs text-textSecondary-light dark:text-textSecondary-dark line-clamp-3 leading-relaxed mb-4">
+                    <p className="text-xs text-textSecondary-light line-clamp-3 leading-relaxed mb-4">
                       {log.content}
                     </p>
 
-                    <div className="flex justify-between items-center text-[10px] text-textSecondary-light dark:text-textSecondary-dark font-medium border-t border-slate-50 dark:border-slate-850 pt-3">
+                    <div className="flex justify-between items-center text-[10px] text-textSecondary-light font-medium border-t border-line pt-3">
                       <span>Intern: {project?.members.find(m => m.id === log.internId)?.name || 'Unknown'}</span>
                       <span className="flex items-center gap-0.5 text-primary group-hover:underline">
                         Audit Report <ChevronRight size={12} />
@@ -205,7 +205,7 @@ export const HistoryPage: React.FC = () => {
           })}
 
           {filteredLogs.length === 0 && (
-            <Card hoverGlow={false} className="p-8 text-center text-sm text-textSecondary-light dark:text-textSecondary-dark italic">
+            <Card hoverGlow={false} className="p-8 text-center text-sm text-textSecondary-light">
               No matching submission logs found. Check your search filters.
             </Card>
           )}
@@ -230,37 +230,38 @@ export const HistoryPage: React.FC = () => {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="relative w-full max-w-xl h-full bg-bgLight dark:bg-bgDark border-l border-borderLight dark:border-borderDark shadow-2xl p-6 overflow-y-auto flex flex-col gap-6"
+              className="relative w-full max-w-xl h-full bg-bgLight border-l border-borderLight shadow-float p-6 overflow-y-auto flex flex-col gap-6"
             >
-              <div className="flex justify-between items-center border-b border-borderLight dark:border-borderDark/40 pb-4">
+              <div className="flex justify-between items-center border-b border-borderLight pb-4">
                 <div>
-                  <h3 className="text-base font-bold text-textPrimary-light dark:text-textPrimary-dark">Submission Detailed Report</h3>
-                  <p className="text-[10px] text-textSecondary-light dark:text-textSecondary-dark">Review results evaluated dynamically by Claude-3</p>
+                  <h3 className="text-base font-semibold text-textPrimary-light">Submission Detailed Report</h3>
+                  <p className="text-xs text-textSecondary-light">Automated AI review summary</p>
                 </div>
                 <button
                   onClick={() => setSelectedLog(null)}
-                  className="p-1 rounded-lg border border-borderLight dark:border-borderDark hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                  className="p-1 rounded-lg border border-borderLight hover:bg-tint transition-colors"
+                  aria-label="Close submission report"
                 >
-                  ✕
+                  <X size={16} />
                 </button>
               </div>
 
               {/* Log context info */}
-              <div className="grid grid-cols-2 gap-4 bg-slate-50 dark:bg-slate-900 p-4 border border-borderLight dark:border-borderDark rounded-xl text-xs font-semibold">
+              <div className="grid grid-cols-2 gap-4 bg-rail/60 p-4 border border-borderLight rounded-xl text-xs font-semibold">
                 <div>
                   <div className="text-textSecondary-light">Project Code</div>
-                  <div className="text-textPrimary-light dark:text-textPrimary-dark mt-0.5">{projects.find(p => p.id === selectedLog.projectId)?.code}</div>
+                  <div className="text-textPrimary-light mt-0.5">{projects.find(p => p.id === selectedLog.projectId)?.code}</div>
                 </div>
                 <div>
                   <div className="text-textSecondary-light">Intern Developer</div>
-                  <div className="text-textPrimary-light dark:text-textPrimary-dark mt-0.5">{projects.find(p => p.id === selectedLog.projectId)?.members.find(m => m.id === selectedLog.internId)?.name || 'Unknown'}</div>
+                  <div className="text-textPrimary-light mt-0.5">{projects.find(p => p.id === selectedLog.projectId)?.members.find(m => m.id === selectedLog.internId)?.name || 'Unknown'}</div>
                 </div>
               </div>
 
               {/* Submission text content */}
               <div className="space-y-2">
-                <span className="text-[10px] uppercase font-bold tracking-wider text-textSecondary-light">Submitted Work Log Text</span>
-                <div className="p-4 bg-white dark:bg-cardDark border border-borderLight dark:border-borderDark rounded-xl text-sm leading-relaxed max-h-40 overflow-y-auto text-textPrimary-light dark:text-textPrimary-dark">
+                <span className="text-[10px] font-semibold text-textSecondary-light">Submitted Work Log Text</span>
+                <div className="p-4 bg-white/75 border border-borderLight rounded-xl text-sm leading-relaxed max-h-40 overflow-y-auto text-textPrimary-light">
                   {selectedLog.content}
                 </div>
               </div>

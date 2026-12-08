@@ -1,8 +1,10 @@
 .job-portal {
   min-height: 100vh;
-  background: var(--thozhil-background);
+  background: transparent;
   color: var(--thozhil-ink);
   font-family: inherit;
+  position: relative;
+  z-index: 10;
 }
 
 .jp-auth-page {
@@ -10,16 +12,28 @@
   display: grid;
   place-items: center;
   padding: 24px;
-  background: var(--thozhil-background);
+  background: transparent;
   color: var(--thozhil-ink);
+  position: relative;
+  z-index: 10;
 }
 
 .jp-auth-card,
 .jp-panel {
-  background: var(--thozhil-surface);
-  border: 1px solid var(--thozhil-border);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.66) 0%,
+    rgba(239, 247, 255, 0.42) 100%
+  );
+  backdrop-filter: blur(28px) saturate(195%) brightness(1.04);
+  -webkit-backdrop-filter: blur(28px) saturate(195%) brightness(1.04);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: var(--radius-panel);
+  box-shadow:
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 0 rgba(47, 128, 237, 0.1),
+    0 16px 38px -12px rgba(15, 23, 42, 0.12);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
 .jp-auth-card {
@@ -39,8 +53,12 @@
 }
 
 .jp-auth-card h1 {
-  margin: 30px 0 6px;
-  font-size: 27px;
+  margin: 26px 0 6px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
 }
 
 .jp-muted {
@@ -54,9 +72,11 @@
 .jp-tabs {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  padding: 3px;
-  background: var(--n-100);
-  border: 1px solid var(--n-200);
+  padding: 4px;
+  border-radius: var(--radius-control);
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
 }
 
 .jp-tabs button,
@@ -66,21 +86,20 @@
   color: var(--n-600);
   cursor: pointer;
   font: inherit;
-  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 7px;
+  transition: background-color 0.14s cubic-bezier(0.22, 1, 0.36, 1), color 0.14s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .jp-tabs button {
   padding: 10px;
   font-size: 12px;
-  font-family: var(--font-mono, monospace);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-weight: 700;
+  font-family: var(--font);
+  font-weight: 600;
 }
 
 .jp-tabs button.active {
-  color: #fff;
-  background: #000;
+  color: #ffffff;
+  background: var(--brand);
 }
 
 .jp-form {
@@ -94,6 +113,7 @@
 
 .jp-form label,
 .jp-search label,
+.jp-search > div,
 .jp-status-picker {
   display: grid;
   gap: 7px;
@@ -116,9 +136,10 @@
 .jp-status-picker select {
   width: 100%;
   min-width: 0;
-  border: 1px solid var(--thozhil-border);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: var(--radius-control);
-  background: var(--thozhil-surface);
+  background: rgba(255, 255, 255, 0.66);
+  backdrop-filter: blur(14px);
   color: var(--thozhil-ink);
   font: inherit;
   font-size: 14px;
@@ -151,15 +172,18 @@
 
 .jp-header {
   position: sticky;
-  z-index: 4;
+  z-index: 20;
   top: 0;
   display: flex;
   align-items: center;
-  gap: 30px;
+  gap: 24px;
   min-height: 68px;
   padding: 10px max(24px, calc((100vw - 1200px) / 2));
-  background: var(--thozhil-surface);
-  border-bottom: 1px solid var(--thozhil-border);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(240, 247, 255, 0.5) 100%);
+  backdrop-filter: blur(30px) saturate(205%);
+  -webkit-backdrop-filter: blur(30px) saturate(205%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 8px 26px -10px rgba(15, 23, 42, 0.08);
 }
 
 .jp-header nav {
@@ -188,7 +212,7 @@
   gap: 14px;
   white-space: nowrap;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .jp-user-menu small {
@@ -220,17 +244,18 @@
 
 .jp-page-title h1 {
   margin: 3px 0 0;
-  font-size: clamp(24px, 4vw, 32px);
-  letter-spacing: -.025em;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(28px, 4vw, 38px);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
 }
 
 .jp-eyebrow {
   margin: 0 0 5px;
   color: var(--thozhil-muted);
   font-size: 10px;
-  font-weight: 800;
-  letter-spacing: .11em;
-  text-transform: uppercase;
+  font-weight: 600;
 }
 
 .jp-panel {
@@ -239,7 +264,9 @@
 
 .jp-panel h2 {
   margin: 0 0 8px;
-  font-size: 19px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 22px;
 }
 
 .jp-panel h3 {
@@ -294,7 +321,7 @@
   cursor: pointer;
   font: inherit;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   transition: background .15s, border-color .15s, transform .15s;
 }
 
@@ -318,22 +345,23 @@
 
 .jp-button.subtle {
   color: var(--thozhil-text);
-  border-color: var(--thozhil-border);
-  background: var(--thozhil-surface);
+  border-color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(14px);
 }
 
 .jp-button.subtle:hover:not(:disabled) {
-  background: var(--thozhil-background);
+  background: rgba(255, 255, 255, 0.85);
 }
 
 .jp-button.danger {
-  color: #a53d48;
-  border-color: #f0d7d9;
-  background: #fff;
+  color: var(--danger);
+  border-color: rgba(220, 38, 38, 0.25);
+  background: rgba(255, 255, 255, 0.75);
 }
 
 .jp-button.danger:hover:not(:disabled) {
-  background: #fff5f5;
+  background: rgba(220, 38, 38, 0.08);
 }
 
 .jp-button.full {
@@ -350,13 +378,13 @@
 }
 
 .jp-alert.error {
-  background: #fff0f0;
-  color: #a9343e;
+  background: rgba(220, 38, 38, 0.08);
+  color: var(--danger);
 }
 
 .jp-alert.success {
-  background: #edf9f2;
-  color: #26734b;
+  background: rgba(22, 163, 74, 0.10);
+  color: var(--success);
 }
 
 .jp-status {
@@ -366,19 +394,18 @@
   background: var(--thozhil-background);
   color: var(--thozhil-muted);
   font-size: 10px;
-  font-weight: 800;
-  letter-spacing: .04em;
+  font-weight: 500;
 }
 
 .jp-status.published {
-  background: #e8f7ee;
-  color: #26734b;
+  background: rgba(22, 163, 74, 0.10);
+  color: var(--success);
 }
 
 .jp-status.inactive,
 .jp-status.draft {
-  background: #fff4e3;
-  color: #8b5d17;
+  background: rgba(217, 131, 36, 0.10);
+  color: var(--warning);
 }
 
 .jp-form-grid,
@@ -426,7 +453,7 @@
 .jp-details summary {
   cursor: pointer;
   color: var(--thozhil-brand-strong);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .jp-status-picker {
@@ -450,7 +477,7 @@
   color: var(--thozhil-brand-strong);
   cursor: pointer;
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: underline;
 }
 

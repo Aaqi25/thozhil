@@ -1,39 +1,32 @@
 import React from 'react';
-import { Spinner } from './Spinner';
 
 export const Table = ({
   headers = [],
   data = [],
   loading = false,
-  emptyMessage = 'No records found.',
+  emptyMessage = 'No records yet.',
   renderRow,
   className = '',
 }) => {
   return (
-    <div className={`w-full overflow-x-auto border border-slate-200 rounded-xl bg-white shadow-xs ${className}`}>
-      <table className="w-full text-left border-collapse text-xs">
+    <div className={`glass-card w-full overflow-x-auto rounded-card ${className}`}>
+      <table className="w-full border-collapse text-left text-xs">
         <thead>
-          <tr className="bg-slate-50/80 border-b border-slate-200 select-none">
+          <tr className="select-none border-b border-line bg-rail/70">
             {headers.map((header, idx) => (
-              <th
-                key={idx}
-                className="px-5 py-3 text-[11px] font-semibold tracking-wider text-slate-500 uppercase"
-              >
+              <th key={idx} className="px-5 py-3 text-[11px] font-medium text-muted">
                 {header}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-100 text-slate-700 relative">
+        <tbody className="relative divide-y divide-line/70 text-body">
           {loading && (
             <tr>
               <td colSpan={headers.length} className="py-12">
-                <div className="flex flex-col items-center justify-center space-y-2.5">
-                  <div className="relative w-8 h-8 flex items-center justify-center">
-                    <div className="w-8 h-8 rounded-full border-2 border-blue-500/30 border-t-blue-600 animate-spin" />
-                    <div className="absolute w-2.5 h-2.5 rounded-full bg-blue-600 animate-pulse" />
-                  </div>
-                  <span className="text-xs font-medium text-slate-500">Synchronizing records...</span>
+                <div className="flex flex-col items-center justify-center gap-2.5">
+                  <div className="h-6 w-6 animate-spin rounded-full border-2 border-brand/25 border-t-brand" />
+                  <span className="text-xs text-muted">Loading records</span>
                 </div>
               </td>
             </tr>
@@ -41,10 +34,8 @@ export const Table = ({
 
           {!loading && data.length === 0 && (
             <tr>
-              <td colSpan={headers.length} className="py-14 text-center text-slate-500">
-                <div className="flex flex-col items-center justify-center space-y-1">
-                  <span className="text-xs font-medium text-slate-600">{emptyMessage}</span>
-                </div>
+              <td colSpan={headers.length} className="py-14 text-center text-muted">
+                <span className="text-xs">{emptyMessage}</span>
               </td>
             </tr>
           )}

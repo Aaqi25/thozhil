@@ -13,8 +13,6 @@ import {
   Lock,
   SunMedium,
   ShieldCheck,
-  Eye,
-  SlidersHorizontal,
   RefreshCw,
   AlertTriangle
 } from 'lucide-react';
@@ -468,27 +466,27 @@ export const CandidateDeviceCheck = () => {
   const allPermissionsGranted = camAllowed && micAllowed && screenAllowed;
 
   return (
-    <div className="space-y-6 flex-grow flex flex-col max-w-4xl mx-auto w-full p-4 sm:p-6 lg:p-8 text-left font-sans text-slate-900 select-none">
+    <div className="space-y-6 flex-grow flex flex-col max-w-4xl mx-auto w-full p-4 sm:p-6 lg:p-8 text-left font-sans text-ink select-none">
       
       {/* Back link */}
       <button
         onClick={() => navigate(`/candidate/interviews/${id}`)}
-        className="inline-flex items-center text-xs font-medium text-slate-500 hover:text-slate-900 space-x-1.5 w-fit group transition-colors"
+        className="inline-flex items-center text-xs font-medium text-muted hover:text-ink space-x-1.5 w-fit group transition-colors"
       >
         <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
         <span>Return to instructions</span>
       </button>
 
       {/* Professional Title & Badge */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line pb-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">System & Hardware Verification</h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <h1 className="text-2xl font-semibold text-ink tracking-tight">System & Hardware Verification</h1>
+          <p className="text-xs text-muted mt-1">
             Verify camera, microphone, screen capture, and network readiness before entering your proctored assessment.
           </p>
         </div>
-        <div className="inline-flex items-center space-x-2 bg-blue-50/80 border border-blue-200/80 px-3.5 py-1.5 rounded-full text-xs font-semibold text-blue-800 self-start shadow-2xs">
-          <ShieldCheck className="w-4 h-4 text-blue-600" />
+        <div className="inline-flex items-center space-x-2 bg-tint-strong/80 border border-brand/20 px-3.5 py-1.5 rounded-full text-xs font-semibold text-brand-deep self-start">
+          <ShieldCheck className="w-4 h-4 text-brand" />
           <span>Proctored Assessment Environment</span>
         </div>
       </div>
@@ -497,7 +495,7 @@ export const CandidateDeviceCheck = () => {
         
         {/* Left Column: Camera Preview, Shutter Alert, Media Controls */}
         <div className="space-y-3.5">
-          <div className="bg-slate-950 rounded-xl overflow-hidden min-h-[300px] relative border border-slate-800 shadow-sm flex flex-col justify-center group">
+          <div className="bg-ink rounded-xl overflow-hidden min-h-[300px] relative border border-line shadow-sm flex flex-col justify-center group">
             <CameraFeed 
               cameraActive={camActive} 
               muted={!micActive} 
@@ -509,8 +507,8 @@ export const CandidateDeviceCheck = () => {
 
             {/* Top Status Bar: Connection & Lighting Indicators */}
             <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none z-20">
-              <div className="bg-slate-900/90 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-semibold text-slate-200 border border-slate-700/80 flex items-center space-x-1.5 shadow-sm">
-                <span className={`w-1.5 h-1.5 rounded-full ${camAllowed && camActive ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`} />
+              <div className="bg-ink/90 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-semibold text-white border border-line/80 flex items-center space-x-1.5 shadow-sm">
+                <span className={`w-1.5 h-1.5 rounded-full ${camAllowed && camActive ? 'bg-success' : 'bg-warning'}`} />
                 <span>{camAllowed && camActive ? 'HD Video Active' : 'Camera Access Pending'}</span>
               </div>
 
@@ -518,8 +516,8 @@ export const CandidateDeviceCheck = () => {
               {camAllowed && camActive && (
                 <div className={`px-2.5 py-1 rounded-full text-[10px] font-semibold border backdrop-blur-md flex items-center space-x-1.5 shadow-sm ${
                   isDarkOrShutterClosed 
-                    ? 'bg-amber-950/90 text-amber-300 border-amber-600/70 animate-pulse' 
-                    : 'bg-slate-900/90 text-emerald-400 border-slate-700/80'
+                    ? 'bg-ink/90 text-warning border-warning/70' 
+                    : 'bg-ink/90 text-success border-line/80'
                 }`}>
                   <SunMedium className="w-3 h-3" />
                   <span>{isDarkOrShutterClosed ? 'Shutter Closed / Dark' : `Lighting Good (${videoLuminance}%)`}</span>
@@ -529,32 +527,32 @@ export const CandidateDeviceCheck = () => {
 
             {/* Shutter Closed / Low Light Alert Popup Overlay */}
             {camAllowed && camActive && isDarkOrShutterClosed && (
-              <div className="absolute inset-0 z-30 bg-slate-950/95 backdrop-blur-md flex flex-col items-center justify-center p-4 text-center border-2 border-amber-500/80 animate-fade-in">
-                <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/40 flex items-center justify-center mb-1.5 shadow-lg animate-pulse shrink-0">
-                  <SunMedium className="w-5 h-5 text-amber-400" />
+              <div className="absolute inset-0 z-30 bg-ink/95 backdrop-blur-md flex flex-col items-center justify-center p-4 text-center border-2 border-warning/50 animate-fade-in">
+                <div className="w-10 h-10 rounded-xl bg-warning/20 text-warning border border-warning/50 flex items-center justify-center mb-1.5 shadow-float shrink-0">
+                  <SunMedium className="w-5 h-5 text-warning" />
                 </div>
                 
-                <h3 className="text-xs sm:text-sm font-bold text-white tracking-tight">
+                <h3 className="text-xs sm:text-sm font-semibold text-white tracking-tight">
                   Camera Shutter Closed or Insufficient Lighting
                 </h3>
                 
-                <p className="text-[10.5px] text-slate-300 max-w-xs mt-1 leading-snug">
+                <p className="text-[10.5px] text-muted max-w-xs mt-1 leading-snug">
                   Your video feed is completely dark. Please slide open your webcam's physical privacy shutter and ensure your room is illuminated.
                 </p>
 
                 {/* Lighting Gauge */}
-                <div className="mt-2.5 w-full max-w-xs bg-slate-900/90 border border-slate-700/80 rounded-xl p-2.5 space-y-1">
-                  <div className="flex items-center justify-between text-[10px] text-slate-300">
+                <div className="mt-2.5 w-full max-w-xs bg-ink/90 border border-line/80 rounded-xl p-2.5 space-y-1">
+                  <div className="flex items-center justify-between text-[10px] text-muted">
                     <span>Camera Brightness</span>
-                    <span className="font-mono text-amber-400 font-bold">{videoLuminance} / 255</span>
+                    <span className="font-mono text-warning font-semibold">{videoLuminance} / 255</span>
                   </div>
-                  <div className="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                  <div className="w-full bg-ink rounded-full h-1.5 overflow-hidden">
                     <div 
-                      className="bg-amber-400 h-full rounded-full transition-all duration-300"
+                      className="bg-warning h-full rounded-full transition-colors duration-300"
                       style={{ width: `${Math.min(100, Math.max(5, (videoLuminance / 40) * 100))}%` }}
                     />
                   </div>
-                  <span className="text-[9px] text-slate-400 block text-left">
+                  <span className="text-[9px] text-muted block text-left">
                     Required: &gt; 20 to pass identity verification
                   </span>
                 </div>
@@ -565,14 +563,14 @@ export const CandidateDeviceCheck = () => {
                     onClick={() => {
                       showToast('Re-checking camera feed brightness...', 'primary');
                     }}
-                    className="px-3.5 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold rounded-lg transition-all shadow-xs"
+                    className="px-3.5 py-1.5 bg-warning hover:bg-warning/90 text-ink text-xs font-semibold rounded-lg transition-colors"
                   >
                     I Have Opened the Shutter
                   </button>
                   <button
                     type="button"
                     onClick={() => setOverrideShutterWarning(true)}
-                    className="px-2.5 py-1.5 text-xs text-slate-400 hover:text-white transition-colors"
+                    className="px-2.5 py-1.5 text-xs text-muted hover:text-white transition-colors"
                     title="Continue if testing in a low-light test environment"
                   >
                     Skip (Fast Verification)
@@ -582,7 +580,7 @@ export const CandidateDeviceCheck = () => {
             )}
 
             {/* Bottom helper text */}
-            <div className="absolute bottom-3 left-3 bg-slate-900/80 backdrop-blur-sm px-2.5 py-1 rounded-md text-[10px] text-slate-300 pointer-events-none z-20">
+            <div className="absolute bottom-3 left-3 bg-ink/80 backdrop-blur-sm px-2.5 py-1 rounded-md text-[10px] text-muted pointer-events-none z-20">
               {camAllowed ? 'Ensure your face is centered and clearly visible' : 'Granting camera access...'}
             </div>
           </div>
@@ -635,7 +633,7 @@ export const CandidateDeviceCheck = () => {
                       setVideoLuminance(85);
                     }
                   }}
-                  className="text-[11px] text-slate-400 hover:text-blue-600 transition-colors flex items-center space-x-1"
+                  className="text-[11px] text-muted hover:text-brand transition-colors flex items-center space-x-1"
                 >
                   <SunMedium className="w-3 h-3" />
                   <span>{isDarkOrShutterClosed ? 'Reset Camera Feed' : 'Simulate Closed Shutter / Low Light'}</span>
@@ -646,22 +644,22 @@ export const CandidateDeviceCheck = () => {
 
           {/* Screen Recording Verification Card */}
           {!screenAllowed ? (
-            <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2.5 text-left">
+            <div className="p-4 bg-rail/60 border border-line rounded-xl space-y-2.5 text-left">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-2.5">
-                  <div className="p-2 bg-blue-600 text-white rounded-lg shadow-xs">
+                  <div className="p-2 bg-brand text-white rounded-lg">
                     <Monitor className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-xs font-bold text-slate-900 block">Proctored Screen Recording</span>
-                    <span className="text-[10px] text-slate-500">Required for assessment fairness</span>
+                    <span className="text-xs font-semibold text-ink block">Proctored Screen Recording</span>
+                    <span className="text-[10px] text-muted">Required for assessment fairness</span>
                   </div>
                 </div>
-                <span className="text-[10px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200">
+                <span className="text-[10px] font-semibold text-brand-deep bg-tint-strong px-2 py-0.5 rounded-full border border-brand/20">
                   Required
                 </span>
               </div>
-              <p className="text-[11px] text-slate-600 leading-relaxed">
+              <p className="text-[11px] text-body leading-relaxed">
                 Screen recording verifies that external unauthorized tabs or communication tools are not accessed during your evaluation.
               </p>
               <Button
@@ -676,18 +674,18 @@ export const CandidateDeviceCheck = () => {
               </Button>
             </div>
           ) : (
-            <div className="p-3.5 bg-emerald-50/80 border border-emerald-200 rounded-xl flex items-center justify-between">
+            <div className="p-3.5 bg-success/10 border border-success/25 rounded-xl flex items-center justify-between">
               <div className="flex items-center space-x-2.5">
-                <div className="p-2 bg-emerald-100 text-emerald-700 rounded-lg shadow-xs">
+                <div className="p-2 bg-success/15 text-success rounded-lg">
                   <Monitor className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="text-xs font-bold text-emerald-900 block">Screen Recording Verified</span>
-                  <span className="text-[10px] text-emerald-700">Display stream authorized</span>
+                  <span className="text-xs font-semibold text-success block">Screen Recording Verified</span>
+                  <span className="text-[10px] text-success">Display stream authorized</span>
                 </div>
               </div>
-              <span className="text-xs font-bold text-emerald-700 flex items-center space-x-1 bg-emerald-100/70 px-2.5 py-1 rounded-full border border-emerald-200">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+              <span className="text-xs font-semibold text-success flex items-center space-x-1 bg-success/15 px-2.5 py-1 rounded-full border border-success/25">
+                <CheckCircle2 className="w-3.5 h-3.5 text-success" />
                 <span>Ready</span>
               </span>
             </div>
@@ -696,27 +694,27 @@ export const CandidateDeviceCheck = () => {
 
         {/* Right Column: Readiness Checklist & Entry Button */}
         <div className="space-y-4">
-          <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-4 relative overflow-hidden">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-slate-700">Hardware Readiness Checklist</h2>
-              <span className={`text-[10px] px-2.5 py-0.5 rounded-full font-bold border ${
+          <div className="glass-card rounded-card p-5 space-y-4 relative overflow-hidden">
+            <div className="flex items-center justify-between border-b border-line pb-3">
+              <h2 className="text-xs font-semibold text-body">Hardware Readiness Checklist</h2>
+              <span className={`text-[10px] px-2.5 py-0.5 rounded-full font-semibold border ${
                 allPermissionsGranted 
-                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200' 
-                  : 'bg-amber-50 text-amber-700 border-amber-200'
+                  ? 'bg-success/10 text-success border-success/25' 
+                  : 'bg-warning/10 text-warning border-warning/25'
               }`}>
                 {allPermissionsGranted ? '3/3 Approved' : 'Action Required'}
               </span>
             </div>
 
             {/* Check 1: Camera */}
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3 hover:bg-slate-50/50 p-1.5 rounded-lg transition-colors">
+            <div className="flex items-center justify-between border-b border-line pb-3 hover:bg-rail/60 p-1.5 rounded-lg transition-colors">
               <div className="flex items-center space-x-3">
-                <div className="p-2 bg-blue-50 text-blue-600 rounded-lg border border-blue-100">
+                <div className="p-2 bg-tint-strong text-brand rounded-lg border border-line">
                   <Camera className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="text-xs font-semibold text-slate-900 block">Video Camera</span>
-                  <span className="text-[11px] text-slate-500">
+                  <span className="text-xs font-semibold text-ink block">Video Camera</span>
+                  <span className="text-[11px] text-muted">
                     {camAllowed ? (isDarkOrShutterClosed ? 'Shutter closed / dark' : 'HD camera stream active') : 'Webcam permission pending'}
                   </span>
                 </div>
@@ -724,29 +722,29 @@ export const CandidateDeviceCheck = () => {
               {camAllowed ? (
                 <span className={`inline-flex items-center space-x-1.5 text-xs font-semibold px-2.5 py-1 rounded-full border ${
                   isDarkOrShutterClosed 
-                    ? 'text-amber-700 bg-amber-50 border-amber-200' 
-                    : 'text-emerald-700 bg-emerald-50 border-emerald-200'
+                    ? 'text-warning bg-warning/10 border-warning/25' 
+                    : 'text-success bg-success/10 border-success/25'
                 }`}>
-                  {isDarkOrShutterClosed ? <AlertTriangle className="w-3.5 h-3.5 text-amber-600" /> : <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />}
+                  {isDarkOrShutterClosed ? <AlertTriangle className="w-3.5 h-3.5 text-warning" /> : <CheckCircle2 className="w-3.5 h-3.5 text-success" />}
                   <span>{isDarkOrShutterClosed ? 'Low Light' : 'Ready'}</span>
                 </span>
               ) : (
-                <span className="inline-flex items-center space-x-1.5 text-xs font-semibold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">
-                  <AlertCircle className="w-3.5 h-3.5 text-amber-600" />
+                <span className="inline-flex items-center space-x-1.5 text-xs font-semibold text-warning bg-warning/10 px-2.5 py-1 rounded-full border border-warning/25">
+                  <AlertCircle className="w-3.5 h-3.5 text-warning" />
                   <span>Pending</span>
                 </span>
               )}
             </div>
 
             {/* Check 2: Microphone */}
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3 hover:bg-slate-50/50 p-1.5 rounded-lg transition-colors">
+            <div className="flex items-center justify-between border-b border-line pb-3 hover:bg-rail/60 p-1.5 rounded-lg transition-colors">
               <div className="flex items-center space-x-3">
-                <div className="p-2 bg-indigo-50 text-indigo-600 rounded-lg border border-indigo-100">
+                <div className="p-2 bg-tint-strong text-brand rounded-lg border border-line">
                   <Mic className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="text-xs font-semibold text-slate-900 block">Microphone Stream</span>
-                  <span className="text-[11px] text-slate-500">
+                  <span className="text-xs font-semibold text-ink block">Microphone Stream</span>
+                  <span className="text-[11px] text-muted">
                     {micAllowed ? (micAudioLevel > 5 ? `Signal active (${micAudioLevel}%)` : 'Listening for audio...') : 'Microphone permission pending'}
                   </span>
                 </div>
@@ -755,32 +753,32 @@ export const CandidateDeviceCheck = () => {
                 <div className="flex flex-col items-end space-y-1">
                   <div className="flex items-center space-x-2">
                     {/* Real-time Web Audio API VU Meter */}
-                    <div className="flex items-center space-x-0.5 h-3.5 px-1 bg-slate-100 rounded-md border border-slate-200">
+                    <div className="flex items-center space-x-0.5 h-3.5 px-1 bg-tint rounded-md border border-line">
                       {[...Array(8)].map((_, barIdx) => {
                         const threshold = (barIdx + 1) * 12;
                         const isLit = micAudioLevel >= threshold;
                         return (
                           <div
                             key={barIdx}
-                            className={`w-1 rounded-full transition-all duration-75 ${
+                            className={`w-1 rounded-full transition-colors duration-75 ${
                               isLit
-                                ? barIdx > 5 ? 'bg-amber-500 h-3' : 'bg-emerald-500 h-2.5'
-                                : 'bg-slate-300 h-1'
+                                ? barIdx > 5 ? 'bg-warning h-3' : 'bg-success h-2.5'
+                                : 'bg-line h-1'
                             }`}
                           />
                         );
                       })}
                     </div>
-                    <span className="inline-flex items-center space-x-1 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                    <span className="inline-flex items-center space-x-1 text-xs font-semibold text-success bg-success/10 px-2.5 py-0.5 rounded-full border border-success/25">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-success" />
                       <span>{micAudioLevel > 5 ? 'Live' : 'Connected'}</span>
                     </span>
                   </div>
                 </div>
               ) : (
                 <div className="flex items-center space-x-2">
-                  <span className="inline-flex items-center space-x-1.5 text-xs font-semibold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">
-                    <AlertCircle className="w-3.5 h-3.5 text-amber-600" />
+                  <span className="inline-flex items-center space-x-1.5 text-xs font-semibold text-warning bg-warning/10 px-2.5 py-1 rounded-full border border-warning/25">
+                    <AlertCircle className="w-3.5 h-3.5 text-warning" />
                     <span>Pending</span>
                   </span>
                   <Button
@@ -797,25 +795,25 @@ export const CandidateDeviceCheck = () => {
             </div>
 
             {/* Check 3: Screen Recording */}
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3 hover:bg-slate-50/50 p-1.5 rounded-lg transition-colors">
+            <div className="flex items-center justify-between border-b border-line pb-3 hover:bg-rail/60 p-1.5 rounded-lg transition-colors">
               <div className="flex items-center space-x-3">
-                <div className="p-2 bg-blue-50 text-blue-600 rounded-lg border border-blue-100">
+                <div className="p-2 bg-tint-strong text-brand rounded-lg border border-line">
                   <Monitor className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="text-xs font-semibold text-slate-900 block">Screen Recording</span>
-                  <span className="text-[11px] text-slate-500">Continuous session monitoring</span>
+                  <span className="text-xs font-semibold text-ink block">Screen Recording</span>
+                  <span className="text-[11px] text-muted">Continuous session monitoring</span>
                 </div>
               </div>
               {screenAllowed ? (
-                <span className="inline-flex items-center space-x-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                <span className="inline-flex items-center space-x-1.5 text-xs font-semibold text-success bg-success/10 px-2.5 py-1 rounded-full border border-success/25">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-success" />
                   <span>Verified</span>
                 </span>
               ) : (
                 <div className="flex items-center space-x-2">
-                  <span className="inline-flex items-center space-x-1.5 text-xs font-semibold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">
-                    <AlertCircle className="w-3.5 h-3.5 text-amber-600" />
+                  <span className="inline-flex items-center space-x-1.5 text-xs font-semibold text-warning bg-warning/10 px-2.5 py-1 rounded-full border border-warning/25">
+                    <AlertCircle className="w-3.5 h-3.5 text-warning" />
                     <span>Pending</span>
                   </span>
                   <Button
@@ -832,14 +830,14 @@ export const CandidateDeviceCheck = () => {
             </div>
 
             {/* Check 4: Speaker output */}
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3 hover:bg-slate-50/50 p-1.5 rounded-lg transition-colors">
+            <div className="flex items-center justify-between border-b border-line pb-3 hover:bg-rail/60 p-1.5 rounded-lg transition-colors">
               <div className="flex items-center space-x-3">
-                <div className="p-2 bg-slate-50 text-slate-600 rounded-lg border border-slate-200">
+                <div className="p-2 bg-rail/60 text-body rounded-lg border border-line">
                   <Volume2 className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="text-xs font-semibold text-slate-900 block">Speaker Output</span>
-                  <span className="text-[11px] text-slate-500">Audio playback test</span>
+                  <span className="text-xs font-semibold text-ink block">Speaker Output</span>
+                  <span className="text-[11px] text-muted">Audio playback test</span>
                 </div>
               </div>
               <Button
@@ -854,20 +852,20 @@ export const CandidateDeviceCheck = () => {
             </div>
 
             {/* Check 5: Network connection */}
-            <div className="flex items-center justify-between hover:bg-slate-50/50 p-1.5 rounded-lg transition-colors">
+            <div className="flex items-center justify-between hover:bg-rail/60 p-1.5 rounded-lg transition-colors">
               <div className="flex items-center space-x-3">
-                <div className="p-2 bg-emerald-50 text-emerald-600 rounded-lg border border-emerald-100">
+                <div className="p-2 bg-success/10 text-success rounded-lg border border-success/20">
                   <Wifi className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="text-xs font-semibold text-slate-900 block">Network Connection</span>
-                  <span className="text-[11px] text-slate-500">Secure telemetry socket</span>
+                  <span className="text-xs font-semibold text-ink block">Network Connection</span>
+                  <span className="text-[11px] text-muted">Secure telemetry socket</span>
                 </div>
               </div>
-              <span className="relative inline-flex items-center space-x-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+              <span className="relative inline-flex items-center space-x-1.5 text-xs font-semibold text-success bg-success/10 px-2.5 py-1 rounded-full border border-success/25">
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                  <span className="hidden"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-success"></span>
                 </span>
                 <span>Stable</span>
               </span>
@@ -875,10 +873,10 @@ export const CandidateDeviceCheck = () => {
           </div>
 
           {/* Voice Settings Trigger */}
-          <div className="bg-white border border-slate-200 rounded-xl p-4 flex items-center justify-between hover:border-slate-300 transition-colors shadow-xs">
+          <div className="glass-card rounded-card p-4 flex items-center justify-between hover:border-line transition-colors">
             <div className="space-y-0.5">
-              <span className="text-xs font-bold text-slate-900 block">Voice Calibration</span>
-              <span className="text-[11px] text-slate-500">Test vocal synthesis and microphone response</span>
+              <span className="text-xs font-semibold text-ink block">Voice Calibration</span>
+              <span className="text-[11px] text-muted">Test vocal synthesis and microphone response</span>
             </div>
             <Button
               size="xs"
@@ -891,20 +889,20 @@ export const CandidateDeviceCheck = () => {
 
           {/* Permission Troubleshooting & Recovery Box */}
           {!allPermissionsGranted && (
-            <div className="p-4 bg-amber-50/80 border border-amber-200/90 rounded-xl space-y-3 text-left animate-fade-in shadow-xs">
+            <div className="p-4 bg-warning/10 border border-warning/25 rounded-xl space-y-3 text-left animate-fade-in">
               <div className="flex items-start space-x-2.5">
-                <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                <AlertTriangle className="w-4 h-4 text-warning shrink-0 mt-0.5" />
                 <div className="space-y-1">
-                  <h4 className="text-xs font-bold text-amber-950">Hardware Permissions Required</h4>
-                  <p className="text-[11px] text-amber-800 leading-relaxed">
+                  <h4 className="text-xs font-semibold text-ink">Hardware Permissions Required</h4>
+                  <p className="text-[11px] text-warning leading-relaxed">
                     {deviceError || screenError || 'This assessment uses proctored verification. Camera, microphone, and screen recording access are required.'}
                   </p>
                 </div>
               </div>
 
-              <div className="p-2.5 bg-white/70 rounded-lg border border-amber-200 text-[10px] text-amber-900 space-y-1">
-                <div className="font-semibold text-amber-950">How to authorize if blocked:</div>
-                <div>1. Look for the lock / settings icon <span className="font-mono bg-amber-100 px-1 py-0.5 rounded">🔒</span> in the left of your URL bar.</div>
+              <div className="p-2.5 bg-white/75 rounded-lg border border-warning/25 text-[10px] text-warning space-y-1">
+                <div className="font-semibold text-ink">How to authorize if blocked:</div>
+                <div>1. Look for the lock / settings icon <span className="inline-flex items-center bg-warning/15 px-1 py-0.5 rounded align-middle"><Lock className="w-3 h-3" /></span> in the left of your URL bar.</div>
                 <div>2. Set <strong>Camera</strong> and <strong>Microphone</strong> to <strong>Allow</strong>.</div>
                 <div>3. Click <strong>Re-check Hardware Access</strong> below.</div>
               </div>
@@ -917,7 +915,7 @@ export const CandidateDeviceCheck = () => {
                     onClick={handleRequestMedia}
                     loading={requestingMedia}
                     icon={RefreshCw}
-                    className="flex-1 text-amber-900 border-amber-300 hover:bg-amber-100"
+                    className="flex-1 text-warning border-warning/30 hover:bg-warning/15"
                   >
                     Re-check Hardware Access
                   </Button>
@@ -929,7 +927,7 @@ export const CandidateDeviceCheck = () => {
                     onClick={handleRequestScreen}
                     loading={requestingScreen}
                     icon={Monitor}
-                    className="flex-1 bg-blue-600 hover:bg-blue-700 text-white"
+                    className="flex-1 bg-brand hover:bg-brand-deep text-white"
                   >
                     Authorize Screen
                   </Button>
@@ -943,10 +941,10 @@ export const CandidateDeviceCheck = () => {
             <Button
               onClick={handleProceed}
               size="md"
-              className={`w-full text-sm font-semibold transition-all py-3 rounded-lg ${
+              className={`w-full text-sm font-semibold transition-colors py-3 rounded-lg ${
                 allPermissionsGranted && (!isDarkOrShutterClosed || overrideShutterWarning)
-                  ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-xs' 
-                  : 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                  ? 'bg-brand hover:bg-brand-deep text-white ' 
+                  : 'bg-line text-muted cursor-not-allowed'
               }`}
               disabled={!allPermissionsGranted || (isDarkOrShutterClosed && !overrideShutterWarning)}
               icon={ArrowRight}
@@ -958,10 +956,18 @@ export const CandidateDeviceCheck = () => {
             </Button>
 
             {(!allPermissionsGranted || (isDarkOrShutterClosed && !overrideShutterWarning)) && (
-              <p className="text-[11px] text-center text-slate-400 font-medium">
-                {isDarkOrShutterClosed && !overrideShutterWarning
-                  ? '⚠️ Camera shutter is closed or room is dark. Please ensure face is visible.'
-                  : `🔒 Missing: ${[!camAllowed && 'Camera', !micAllowed && 'Microphone', !screenAllowed && 'Screen Sharing'].filter(Boolean).join(', ')}.`}
+              <p className="text-[11px] text-center text-muted font-medium flex items-center justify-center gap-1.5">
+                {isDarkOrShutterClosed && !overrideShutterWarning ? (
+                  <>
+                    <AlertTriangle className="w-3.5 h-3.5 text-warning shrink-0" />
+                    <span>Camera shutter is closed or room is dark. Ensure your face is visible.</span>
+                  </>
+                ) : (
+                  <>
+                    <Lock className="w-3.5 h-3.5 text-muted shrink-0" />
+                    <span>Missing: {[!camAllowed && 'Camera', !micAllowed && 'Microphone', !screenAllowed && 'Screen Sharing'].filter(Boolean).join(', ')}</span>
+                  </>
+                )}
               </p>
             )}
           </div>

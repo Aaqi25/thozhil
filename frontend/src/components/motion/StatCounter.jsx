@@ -57,11 +57,11 @@ export const StatCounter = ({
 
   return (
     <div ref={elementRef} className="flex flex-col">
-      <div className="text-4xl sm:text-5xl md:text-6xl font-bold font-sans tracking-tight tabular-nums">
+      <div className="text-4xl sm:text-5xl md:text-6xl font-semibold font-sans tracking-tight tabular-nums">
         {prefix}{count.toLocaleString()}{suffix}
       </div>
       {label && (
-        <span className="text-xs uppercase tracking-[0.14em] font-mono text-neutral-500 mt-2 block">
+        <span className="text-xs font-mono text-muted mt-2 block">
           {label}
         </span>
       )}

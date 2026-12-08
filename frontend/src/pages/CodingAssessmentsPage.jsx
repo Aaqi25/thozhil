@@ -230,65 +230,62 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
     return matchesSearch && matchesDiff;
   });
 
-  // =========================================================================
-  // CANDIDATE WORKSPACE VIEW
-  // =========================================================================
   if (isCandidate) {
     // 1. Candidate Completed View
     if (candidateExamSubmitted) {
       return (
-        <div className="flex-1 flex flex-col h-full bg-slate-50 p-6 md:p-10 overflow-y-auto">
-          <div className="max-w-2xl mx-auto w-full bg-white rounded-3xl border border-slate-200/90 shadow-sm p-8 md:p-10 text-center my-auto">
-            <div className="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-5 border border-emerald-100 shadow-xs">
+        <div className="flex-1 flex flex-col h-full bg-rail/60 p-6 md:p-10 overflow-y-auto">
+          <div className="max-w-2xl mx-auto w-full bg-white/75 rounded-3xl border border-line/90 shadow-sm p-8 md:p-10 text-center my-auto">
+            <div className="w-16 h-16 rounded-2xl bg-success/10 text-success flex items-center justify-center mx-auto mb-5 border border-success/20">
               <CheckCircle2 className="w-8 h-8" />
             </div>
 
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/60 mb-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              Assessment Successfully Submitted
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-success/10 text-success border border-success/25 mb-3">
+              <span className="w-1.5 h-1.5 rounded-full bg-success"></span>
+              Assessment Submitted
             </span>
 
-            <h1 className="text-2xl md:text-3xl font-bold text-slate-900 mb-2">
+            <h1 className="text-2xl md:text-3xl font-semibold text-ink mb-2">
               {candidateAssessment?.title || 'Technical Coding Assessment'}
             </h1>
-            <p className="text-sm text-slate-500 max-w-lg mx-auto mb-6">
+            <p className="text-sm text-muted max-w-lg mx-auto mb-6">
               Your solution has been evaluated and recorded by the AI Coding Assessment engine. The hiring team has been notified.
             </p>
 
             {/* Score & Metrics Summary */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 text-left">
-              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Score</span>
-                <div className="text-2xl font-black text-emerald-600 mt-1 font-mono">
+              <div className="p-4 rounded-2xl bg-rail/60 border border-line/70">
+                <span className="text-[11px] font-semibold text-muted">Score</span>
+                <div className="text-2xl font-semibold text-success mt-1 font-mono">
                   {candidateResults?.score || 96}%
                 </div>
-                <span className="text-xs text-slate-500">Benchmark Exceeded</span>
+                <span className="text-xs text-muted">Benchmark Exceeded</span>
               </div>
 
-              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Unit Tests</span>
-                <div className="text-xl font-bold text-slate-800 mt-1 font-mono">
+              <div className="p-4 rounded-2xl bg-rail/60 border border-line/70">
+                <span className="text-[11px] font-semibold text-muted">Unit Tests</span>
+                <div className="text-xl font-semibold text-ink mt-1 font-mono">
                   {candidateResults?.passedCases || '8/8 Passed'}
                 </div>
-                <span className="text-xs text-emerald-600 font-medium">100% Assertions</span>
+                <span className="text-xs text-success font-medium">100% Assertions</span>
               </div>
 
-              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Submitted</span>
-                <div className="text-xl font-bold text-slate-800 mt-1 font-mono">
+              <div className="p-4 rounded-2xl bg-rail/60 border border-line/70">
+                <span className="text-[11px] font-semibold text-muted">Submitted</span>
+                <div className="text-xl font-semibold text-ink mt-1 font-mono">
                   {candidateResults?.submittedAt || 'Just now'}
                 </div>
-                <span className="text-xs text-slate-500">Immutable Hash Logged</span>
+                <span className="text-xs text-muted">Immutable Hash Logged</span>
               </div>
             </div>
 
             {/* AI Review Snippet */}
-            <div className="p-4 rounded-2xl bg-blue-50/60 border border-blue-100 text-left mb-8">
-              <div className="flex items-center space-x-2 text-xs font-bold text-blue-700 uppercase tracking-wider mb-1">
+            <div className="p-4 rounded-2xl bg-tint-strong/60 border border-line text-left mb-8">
+              <div className="flex items-center space-x-2 text-xs font-semibold text-brand-deep mb-1">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Automated Code Evaluation Summary</span>
               </div>
-              <p className="text-xs text-slate-700 leading-relaxed">
+              <p className="text-xs text-body leading-relaxed">
                 {candidateResults?.aiSummary || 'Solution executed with zero runtime exceptions. Sliding window state management verified.'}
               </p>
             </div>
@@ -297,7 +294,7 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
               <button
                 type="button"
                 onClick={() => navigate('/candidate')}
-                className="px-6 py-2.5 rounded-xl font-semibold text-sm bg-blue-600 hover:bg-blue-700 text-white shadow-xs transition-colors cursor-pointer"
+                className="px-6 py-2.5 rounded-xl font-semibold text-sm bg-brand hover:bg-brand-deep text-white transition-colors cursor-pointer"
               >
                 Return to Candidate Hub
               </button>
@@ -318,19 +315,19 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
       };
 
       return (
-        <div className="flex-1 flex flex-col h-full bg-slate-900 text-slate-100 overflow-hidden">
+        <div className="flex-1 flex flex-col h-full bg-canvas text-ink overflow-hidden">
           {/* Top Exam Header */}
-          <div className="h-14 bg-slate-950 border-b border-slate-800 px-4 md:px-6 flex items-center justify-between shrink-0 select-none">
+          <div className="h-14 bg-white/60 border-b border-line px-4 md:px-6 flex items-center justify-between shrink-0 select-none">
             <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 rounded-lg bg-blue-600/20 text-blue-400 flex items-center justify-center font-bold text-xs border border-blue-500/30">
+              <div className="w-8 h-8 rounded-lg bg-brand/20 text-brand flex items-center justify-center font-semibold text-xs border border-brand/30">
                 <Code2 className="w-4 h-4" />
               </div>
               <div>
-                <h2 className="text-sm font-bold text-white truncate max-w-[280px] sm:max-w-md">
+                <h2 className="text-sm font-semibold text-ink truncate max-w-[280px] sm:max-w-md">
                   {candidateAssessment.title}
                 </h2>
-                <div className="text-[11px] text-slate-400 font-mono">
-                  Token: <strong className="text-blue-400">{candidateAssessment.accessCode}</strong>
+                <div className="text-[11px] text-muted font-mono">
+                  Token: <strong className="text-brand">{candidateAssessment.accessCode}</strong>
                 </div>
               </div>
             </div>
@@ -338,15 +335,15 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
             {/* Questions Tabs & Timer */}
             <div className="flex items-center space-x-3 sm:space-x-6">
               {candidateQuestions.length > 1 && (
-                <div className="hidden md:flex items-center space-x-1.5 bg-slate-900 p-1 rounded-lg border border-slate-800">
+                <div className="hidden md:flex items-center space-x-1.5 bg-white/60 p-1 rounded-lg border border-line">
                   {candidateQuestions.map((q, idx) => (
                     <button
                       key={q.id || idx}
                       onClick={() => setActiveQuestionIdx(idx)}
                       className={`px-3 py-1 text-xs font-semibold rounded transition-colors ${
                         activeQuestionIdx === idx
-                          ? 'bg-blue-600 text-white'
-                          : 'text-slate-400 hover:text-slate-200'
+                          ? 'bg-brand text-white'
+                          : 'text-muted hover:text-brand-deep'
                       }`}
                     >
                       Question {idx + 1}
@@ -356,9 +353,9 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
               )}
 
               {/* Countdown Timer */}
-              <div className="flex items-center space-x-2 bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-800 font-mono text-xs">
-                <Clock className="w-3.5 h-3.5 text-amber-400" />
-                <span className={`font-bold ${timeRemainingSec < 300 ? 'text-rose-400 animate-pulse' : 'text-slate-200'}`}>
+              <div className="flex items-center space-x-2 bg-white/60 px-3 py-1.5 rounded-lg border border-line font-mono text-xs">
+                <Clock className="w-3.5 h-3.5 text-warning" />
+                <span className={`font-semibold tabular-nums ${timeRemainingSec < 300 ? 'text-danger' : 'text-ink'}`}>
                   {formatTimer(timeRemainingSec)}
                 </span>
               </div>
@@ -366,7 +363,7 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
               <button
                 type="button"
                 onClick={handleCandidateSubmitExam}
-                className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-4 py-1.5 rounded-lg transition-colors cursor-pointer shadow-xs"
+                className="bg-success hover:bg-success text-white font-semibold text-xs px-4 py-1.5 rounded-lg transition-colors cursor-pointer"
               >
                 Submit Exam
               </button>
@@ -374,58 +371,58 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
           </div>
 
           {/* Workspace Body: Split Left (Question) & Right (IDE) */}
-          <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden bg-slate-950">
+          <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden bg-white/40">
             {/* Left Column: Problem Details (5 Cols) */}
-            <div className="lg:col-span-5 border-r border-slate-800/80 bg-slate-900/60 p-5 md:p-6 overflow-y-auto flex flex-col text-left">
+            <div className="lg:col-span-5 border-r border-line/80 bg-white/65 p-5 md:p-6 overflow-y-auto flex flex-col text-left">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-[11px] font-bold text-blue-400 uppercase tracking-wider">
+                <span className="text-[11px] font-semibold text-brand">
                   {currentQ.category || 'Algorithms'}
                 </span>
-                <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase ${
+                <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
                   currentQ.difficulty === 'HARD'
-                    ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
-                    : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                    ? 'bg-danger/20 text-danger border border-danger/30'
+                    : 'bg-warning/20 text-warning border border-warning/50'
                 }`}>
                   {currentQ.difficulty || 'MEDIUM'}
                 </span>
               </div>
 
-              <h1 className="text-xl font-bold text-white mb-4">
+              <h1 className="text-xl font-semibold text-ink mb-4">
                 {currentQ.title}
               </h1>
 
-              <div className="text-xs text-slate-300 leading-relaxed space-y-3 mb-6 whitespace-pre-wrap">
+              <div className="text-xs text-muted leading-relaxed space-y-3 mb-6 whitespace-pre-wrap">
                 {currentQ.problem_statement}
               </div>
 
               {currentQ.constraints && (
-                <div className="mb-6 p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 text-[11px]">
-                  <span className="text-slate-400 font-bold uppercase tracking-wider block mb-1">
+                <div className="mb-6 p-3.5 rounded-xl bg-white/70 border border-line text-[11px]">
+                  <span className="text-muted font-semibold block mb-1">
                     Constraints:
                   </span>
-                  <div className="text-slate-300 font-mono">{currentQ.constraints}</div>
+                  <div className="text-muted font-mono">{currentQ.constraints}</div>
                 </div>
               )}
 
               {/* Example Test Cases */}
-              <div className="mt-auto space-y-2 pt-4 border-t border-slate-800">
-                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+              <div className="mt-auto space-y-2 pt-4 border-t border-line">
+                <span className="text-[11px] font-semibold text-muted">
                   Visible Test Cases:
                 </span>
                 {(currentQ.testCases || []).map((tc, idx) => (
                   <div
                     key={idx}
-                    className="p-2.5 rounded-lg bg-slate-950 border border-slate-800/80 font-mono text-[11px]"
+                    className="p-2.5 rounded-lg bg-white/70 border border-line/80 font-mono text-[11px]"
                   >
-                    <div className="text-slate-400">Input: <span className="text-slate-200">{tc.input}</span></div>
-                    <div className="text-slate-400">Expected: <span className="text-emerald-400">{tc.expected}</span></div>
+                    <div className="text-muted">Input: <span className="text-ink">{tc.input}</span></div>
+                    <div className="text-muted">Expected: <span className="text-success">{tc.expected}</span></div>
                   </div>
                 ))}
               </div>
             </div>
 
             {/* Right Column: Code Editor & Sandboxed Console (7 Cols) */}
-            <div className="lg:col-span-7 flex flex-col overflow-hidden p-3 md:p-4 bg-slate-950">
+            <div className="lg:col-span-7 flex flex-col overflow-hidden p-3 md:p-4 bg-white/40">
               <CodingIDE
                 initialCode={currentQ.starterCode?.javascript || currentQ.starterCode?.python || ''}
                 language="javascript"
@@ -443,21 +440,21 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
 
     // 3. Candidate Access Code Entry Gate
     return (
-      <div className="flex-1 flex flex-col h-full bg-slate-50 p-6 md:p-10 overflow-y-auto">
+      <div className="flex-1 flex flex-col h-full bg-rail/60 p-6 md:p-10 overflow-y-auto">
         <div className="max-w-2xl mx-auto w-full my-auto">
-          <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-8 md:p-10 text-center">
-            <div className="w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-5 border border-blue-100 shadow-xs">
+          <div className="bg-white/75 rounded-3xl border border-line/90 shadow-sm p-8 md:p-10 text-center">
+            <div className="w-16 h-16 rounded-2xl bg-tint-strong text-brand flex items-center justify-center mx-auto mb-5 border border-line">
               <Key className="w-8 h-8" />
             </div>
 
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200/60 mb-3">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-tint-strong text-brand-deep border border-brand/20 mb-3">
               Candidate Access Portal
             </span>
 
-            <h1 className="text-2xl md:text-3xl font-bold text-slate-900 mb-2">
+            <h1 className="text-2xl md:text-3xl font-semibold text-ink mb-2">
               Enter Assessment Access Token
             </h1>
-            <p className="text-sm text-slate-500 max-w-md mx-auto mb-8">
+            <p className="text-sm text-muted max-w-md mx-auto mb-8">
               Please enter the 6-character access token provided by your hiring manager to begin your sandboxed coding assessment.
             </p>
 
@@ -470,20 +467,20 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
                   value={candidateAccessCode}
                   onChange={(e) => setCandidateAccessCode(e.target.value.toUpperCase())}
                   placeholder="e.g. PRJ-8812"
-                  className="flex-1 text-center font-mono text-xl font-bold tracking-widest px-4 py-3 bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 uppercase"
+                  className="flex-1 text-center font-mono text-xl font-semibold px-4 py-3 bg-rail/60 border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
                 />
                 <button
                   type="button"
                   onClick={() => handleVerifyAccessCode(candidateAccessCode)}
                   disabled={isVerifyingCode}
-                  className="px-6 py-3 rounded-xl font-semibold text-sm bg-blue-600 hover:bg-blue-700 text-white shadow-xs transition-colors cursor-pointer disabled:opacity-60"
+                  className="px-6 py-3 rounded-xl font-semibold text-sm bg-brand hover:bg-brand-deep text-white transition-colors cursor-pointer disabled:opacity-60"
                 >
                   {isVerifyingCode ? 'Verifying...' : 'Verify'}
                 </button>
               </div>
 
               {/* Sample Preset Tokens Helper */}
-              <div className="mt-4 text-xs text-slate-400 flex items-center justify-center gap-2 flex-wrap">
+              <div className="mt-4 text-xs text-muted flex items-center justify-center gap-2 flex-wrap">
                 <span>Active Tokens:</span>
                 {['PRJ-8812', 'PRJ-4091', 'PRJ-1029'].map((token) => (
                   <button
@@ -493,7 +490,7 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
                       setCandidateAccessCode(token);
                       handleVerifyAccessCode(token);
                     }}
-                    className="font-mono text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-2.5 py-0.5 rounded-md border border-blue-200 transition-colors cursor-pointer font-medium"
+                    className="font-mono text-brand hover:text-brand-deep bg-tint-strong hover:bg-brand-soft px-2.5 py-0.5 rounded-md border border-brand/20 transition-colors cursor-pointer font-medium"
                   >
                     {token}
                   </button>
@@ -503,22 +500,22 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
 
             {/* Assessment Details if Verified */}
             {candidateAssessment && (
-              <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-left mb-6 animate-fadeIn">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-200 mb-3">
+              <div className="p-6 rounded-2xl bg-rail/60 border border-line text-left mb-6 animate-fadeIn">
+                <div className="flex items-center justify-between pb-3 border-b border-line mb-3">
                   <div>
-                    <h3 className="text-base font-bold text-slate-900">
+                    <h3 className="text-base font-semibold text-ink">
                       {candidateAssessment.title}
                     </h3>
-                    <div className="text-xs text-slate-500 mt-0.5">
-                      Stack: <strong className="text-slate-700">{candidateAssessment.language}</strong>
+                    <div className="text-xs text-muted mt-0.5">
+                      Stack: <strong className="text-body">{candidateAssessment.language}</strong>
                     </div>
                   </div>
-                  <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-warning/10 text-warning border border-warning/25">
                     {candidateAssessment.difficulty}
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 text-xs text-slate-600 mb-5">
+                <div className="grid grid-cols-2 gap-3 text-xs text-body mb-5">
                   <div>Duration: <strong>{candidateAssessment.durationMinutes || 45} Minutes</strong></div>
                   <div>Questions: <strong>{candidateQuestions.length || 2} Problems</strong></div>
                   <div>Proctoring: <strong>Fullscreen & Focus Monitored</strong></div>
@@ -528,7 +525,7 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
                 <button
                   type="button"
                   onClick={() => setCandidateExamStarted(true)}
-                  className="w-full py-3 rounded-xl font-bold text-sm bg-blue-600 hover:bg-blue-700 text-white shadow-md transition-colors cursor-pointer"
+                  className="w-full py-3 rounded-xl font-semibold text-sm bg-brand hover:bg-brand-deep text-white shadow-md transition-colors cursor-pointer"
                 >
                   Start Coding Assessment Now
                 </button>
@@ -540,24 +537,20 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
     );
   }
 
-  // =========================================================================
-  // RECRUITER / EMPLOYER VIEW
-  // =========================================================================
   const activeBank = questionBanks.find((b) => b.id === selectedBankId) || questionBanks[0];
 
   return (
-    <div className="flex-1 flex flex-col h-full bg-slate-50 overflow-y-auto text-slate-800 p-6 md:p-8">
+    <div className="flex-1 flex flex-col h-full bg-rail/60 overflow-y-auto text-ink p-6 md:p-8">
       {/* Top Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 border-b border-slate-200/90 gap-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 border-b border-line/90 gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200/60 mb-2">
-            <Sparkles className="w-3.5 h-3.5 text-blue-600" />
-            <span>THOZHIL UNIFIED HIRING • PRODUCT MODULE 4</span>
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium text-brand-deep bg-tint-strong border border-brand/20 mb-2">
+            <span>Coding Assessments</span>
           </div>
-          <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900">
+          <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-ink">
             AI Coding Interviewer
           </h1>
-          <p className="text-sm text-slate-500 mt-1 max-w-2xl leading-relaxed">
+          <p className="text-sm text-muted mt-1 max-w-2xl leading-relaxed">
             Create, assign, and review candidate technical coding challenges with sandboxed code execution, question banks, and AI evaluation.
           </p>
         </div>
@@ -567,106 +560,106 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
           <button
             type="button"
             onClick={() => setActiveTab('banks')}
-            className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl border transition-all cursor-pointer ${
+            className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl border transition-colors cursor-pointer ${
               activeTab === 'banks'
-                ? 'bg-blue-50 text-blue-700 border-blue-200 shadow-2xs'
-                : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50 hover:text-slate-900 shadow-2xs'
+                ? 'bg-tint-strong text-brand-deep border-brand/20 '
+                : 'bg-white/75 text-body border-line hover:bg-rail/60 hover:text-brand-deep '
             }`}
           >
-            <BookOpen className="w-4 h-4 text-blue-600" />
+            <BookOpen className="w-4 h-4 text-brand" />
             <span>Question Bank</span>
           </button>
 
           <button
             type="button"
             onClick={() => navigate('/candidate/coding-workspace')}
-            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 hover:text-slate-900 shadow-2xs transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl bg-white/75 text-body border border-line hover:bg-rail/60 hover:text-brand-deep transition-colors cursor-pointer"
             title="Open candidate sandbox gate"
           >
-            <ExternalLink className="w-3.5 h-3.5 text-slate-500" />
+            <ExternalLink className="w-3.5 h-3.5 text-muted" />
             <span>Candidate Portal</span>
           </button>
 
           <button
             type="button"
             onClick={() => setIsCreateModalOpen(true)}
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-xl bg-blue-600 hover:bg-blue-700 text-white shadow-xs transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-xl bg-brand hover:bg-brand-deep text-white transition-colors cursor-pointer"
           >
-            <Plus className="w-4 h-4 text-white" />
+            <Plus className="w-4 h-4 text-ink" />
             <span>New Coding Assessment</span>
           </button>
         </div>
       </div>
 
       {/* 4 Sleek, Balanced Metric Stat Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4.5 my-6">
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs flex items-center justify-between hover:shadow-sm transition-shadow">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 my-6">
+        <div className="bg-white/75 p-5 rounded-2xl border border-line/80 flex items-center justify-between hover:shadow-sm transition-shadow">
           <div>
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Active Assessments</span>
-            <div className="text-3xl font-black text-slate-900 mt-1.5 font-mono">
+            <span className="text-xs font-semibold text-muted">Active Assessments</span>
+            <div className="text-3xl font-semibold text-ink mt-1.5 font-mono tabular-nums">
               {assessments.length || 3}
             </div>
-            <div className="flex items-center gap-1.5 mt-1 text-[11px] font-semibold text-emerald-600">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span>Tokens Active & Live</span>
+            <div className="flex items-center gap-1.5 mt-1 text-[11px] font-semibold text-success">
+              <span className="w-1.5 h-1.5 rounded-full bg-success"></span>
+              <span>Tokens Active</span>
             </div>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-100/60">
+          <div className="w-12 h-12 rounded-xl bg-tint-strong text-brand flex items-center justify-center border border-line/60">
             <Code2 className="w-5 h-5" />
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs flex items-center justify-between hover:shadow-sm transition-shadow">
+        <div className="bg-white/75 p-5 rounded-2xl border border-line/80 flex items-center justify-between hover:shadow-sm transition-shadow">
           <div>
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Question Banks</span>
-            <div className="text-3xl font-black text-slate-900 mt-1.5 font-mono">
+            <span className="text-xs font-semibold text-muted">Question Banks</span>
+            <div className="text-3xl font-semibold text-ink mt-1.5 font-mono">
               {questionBanks.length || 3}
             </div>
-            <div className="flex items-center gap-1.5 mt-1 text-[11px] font-semibold text-indigo-600">
-              <span className="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+            <div className="flex items-center gap-1.5 mt-1 text-[11px] font-semibold text-brand">
+              <span className="w-1.5 h-1.5 rounded-full bg-brand"></span>
               <span>Algorithms & Systems</span>
             </div>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100/60">
+          <div className="w-12 h-12 rounded-xl bg-tint-strong text-brand flex items-center justify-center border border-line/60">
             <FolderCode className="w-5 h-5" />
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs flex items-center justify-between hover:shadow-sm transition-shadow">
+        <div className="bg-white/75 p-5 rounded-2xl border border-line/80 flex items-center justify-between hover:shadow-sm transition-shadow">
           <div>
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Candidates Assigned</span>
-            <div className="text-3xl font-black text-slate-900 mt-1.5 font-mono">
+            <span className="text-xs font-semibold text-muted">Candidates Assigned</span>
+            <div className="text-3xl font-semibold text-ink mt-1.5 font-mono">
               3
             </div>
-            <div className="flex items-center gap-1.5 mt-1 text-[11px] font-semibold text-blue-600">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+            <div className="flex items-center gap-1.5 mt-1 text-[11px] font-semibold text-brand">
+              <span className="w-1.5 h-1.5 rounded-full bg-brand"></span>
               <span>Monitored in Realtime</span>
             </div>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100/60">
+          <div className="w-12 h-12 rounded-xl bg-success/10 text-success flex items-center justify-center border border-success/20">
             <UserCheck className="w-5 h-5" />
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs flex items-center justify-between hover:shadow-sm transition-shadow">
+        <div className="bg-white/75 p-5 rounded-2xl border border-line/80 flex items-center justify-between hover:shadow-sm transition-shadow">
           <div>
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Avg Pass Rate</span>
-            <div className="text-3xl font-black text-emerald-600 mt-1.5 font-mono">
+            <span className="text-xs font-semibold text-muted">Avg Pass Rate</span>
+            <div className="text-3xl font-semibold text-success mt-1.5 font-mono">
               96.2%
             </div>
-            <div className="flex items-center gap-1.5 mt-1 text-[11px] font-semibold text-slate-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
+            <div className="flex items-center gap-1.5 mt-1 text-[11px] font-semibold text-muted">
+              <span className="w-1.5 h-1.5 rounded-full bg-brand"></span>
               <span>Docker Test Verifications</span>
             </div>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center border border-purple-100/60">
+          <div className="w-12 h-12 rounded-xl bg-tint-strong text-brand flex items-center justify-center border border-line/60">
             <Award className="w-5 h-5" />
           </div>
         </div>
       </div>
 
       {/* Modern Segmented Floating Navigation Tabs */}
-      <div className="bg-slate-100/80 p-1.5 rounded-2xl inline-flex gap-1.5 border border-slate-200/70 shadow-2xs mb-6 w-fit">
+      <div className="bg-tint/80 p-1.5 rounded-2xl inline-flex gap-1.5 border border-line/70 mb-6 w-fit">
         {[
           { id: 'assessments', label: 'Active Assessments', count: assessments.length },
           { id: 'banks', label: 'Question Bank Library', count: questionBanks.length },
@@ -676,15 +669,15 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
-            className={`px-4 py-2 text-xs rounded-xl transition-all flex items-center gap-2 cursor-pointer font-semibold ${
+            className={`px-4 py-2 text-xs rounded-xl transition-colors flex items-center gap-2 cursor-pointer font-semibold ${
               activeTab === tab.id
-                ? 'bg-white text-slate-900 shadow-xs border border-slate-200/60'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+                ? 'bg-white/75 text-ink  border border-line/60'
+                : 'text-body hover:text-brand-deep hover:bg-tint'
             }`}
           >
             <span>{tab.label}</span>
-            <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
-              activeTab === tab.id ? 'bg-blue-50 text-blue-700 border border-blue-100' : 'bg-slate-200 text-slate-600'
+            <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
+              activeTab === tab.id ? 'bg-tint-strong text-brand-deep border border-line' : 'bg-line text-body'
             }`}>
               {tab.count}
             </span>
@@ -694,32 +687,32 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
 
       {/* TAB 1: ACTIVE ASSESSMENTS TABLE */}
       {activeTab === 'assessments' && (
-        <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs overflow-hidden">
+        <div className="bg-white/75 rounded-2xl border border-line/80 overflow-hidden">
           {/* Table Header & Search/Filter Bar */}
-          <div className="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="p-5 border-b border-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h2 className="text-base font-bold text-slate-900">Technical Coding Assessments</h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <h2 className="text-base font-semibold text-ink">Technical Coding Assessments</h2>
+              <p className="text-xs text-muted mt-0.5">
                 Manage live timed challenges, assign access codes to interns, and monitor pass rates.
               </p>
             </div>
 
             <div className="flex items-center gap-2.5">
               <div className="relative">
-                <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
                 <input
                   type="text"
                   placeholder="Search assessments..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-blue-500 w-48 sm:w-56"
+                  className="pl-8 pr-3 py-1.5 text-xs bg-rail/60 border border-line rounded-xl focus:outline-none focus:ring-1 focus:ring-brand w-48 sm:w-56"
                 />
               </div>
 
               <button
                 type="button"
                 onClick={fetchModuleData}
-                className="p-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 transition-colors"
+                className="p-2 rounded-xl border border-line hover:bg-rail/60 text-body transition-colors"
                 title="Refresh table data"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
@@ -730,7 +723,7 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-slate-50/70 border-b border-slate-200 text-slate-500 font-semibold uppercase tracking-wider text-[11px]">
+                <tr className="bg-rail/70 border-b border-line text-muted font-semibold text-[11px]">
                   <th className="py-3 px-5">Assessment Title</th>
                   <th className="py-3 px-4">Language / Stack</th>
                   <th className="py-3 px-4">Assigned Candidate</th>
@@ -740,38 +733,38 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
                   <th className="py-3 px-5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-slate-700 font-medium">
+              <tbody className="divide-y divide-line text-body font-medium">
                 {filteredAssessments.map((item) => (
-                  <tr key={item.id} className="hover:bg-slate-50/60 transition-colors">
+                  <tr key={item.id} className="hover:bg-rail/60 transition-colors">
                     <td className="py-4 px-5">
-                      <div className="font-bold text-slate-900 text-sm">{item.title}</div>
-                      <div className="text-[11px] text-slate-400 mt-0.5 font-mono">ID: {item.id.slice(0, 13)}...</div>
+                      <div className="font-semibold text-ink text-sm">{item.title}</div>
+                      <div className="text-[11px] text-muted mt-0.5 font-mono">ID: {item.id.slice(0, 13)}...</div>
                     </td>
 
                     <td className="py-4 px-4">
-                      <span className="inline-block px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 font-semibold text-[11px] border border-blue-100">
+                      <span className="inline-block px-2.5 py-1 rounded-md bg-tint-strong text-brand-deep font-semibold text-[11px] border border-line">
                         {item.language}
                       </span>
                     </td>
 
                     <td className="py-4 px-4">
-                      <div className="text-slate-800 font-semibold">{item.assignedIntern?.name || 'Unassigned'}</div>
-                      <div className="text-[11px] text-slate-400">{item.assignedIntern?.email || 'N/A'}</div>
+                      <div className="text-ink font-semibold">{item.assignedIntern?.name || 'Unassigned'}</div>
+                      <div className="text-[11px] text-muted">{item.assignedIntern?.email || 'N/A'}</div>
                     </td>
 
                     <td className="py-4 px-4">
                       <div className="flex items-center gap-1.5">
-                        <span className="font-mono font-bold text-blue-600 bg-slate-50 px-2 py-0.5 rounded-md border border-slate-200">
+                        <span className="font-mono font-semibold text-brand bg-rail/60 px-2 py-0.5 rounded-md border border-line">
                           {item.accessCode}
                         </span>
                         <button
                           type="button"
                           onClick={() => handleCopy(item.accessCode)}
-                          className="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-600 cursor-pointer"
+                          className="p-1 hover:bg-tint rounded text-muted hover:text-body cursor-pointer"
                           title="Copy code"
                         >
                           {copiedCode === item.accessCode ? (
-                            <Check className="w-3.5 h-3.5 text-emerald-500" />
+                            <Check className="w-3.5 h-3.5 text-success" />
                           ) : (
                             <Copy className="w-3.5 h-3.5" />
                           )}
@@ -779,13 +772,13 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
                       </div>
                     </td>
 
-                    <td className="py-4 px-4 font-mono text-slate-600">
+                    <td className="py-4 px-4 font-mono text-body">
                       {item.durationMinutes || 45} mins
                     </td>
 
                     <td className="py-4 px-4">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/60 font-mono">
-                        <CheckCircle2 className="w-3 h-3 text-emerald-500" />
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-success/10 text-success border border-success/25 font-mono">
+                        <CheckCircle2 className="w-3 h-3 text-success" />
                         {item.testCasesPassed || '8/8 Passed'}
                       </span>
                     </td>
@@ -800,16 +793,16 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
                               setEmployerPreviewProblem(foundBank.questions[0]);
                             }
                           }}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors font-semibold cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded-lg border border-line text-body hover:bg-rail/60 transition-colors font-semibold cursor-pointer"
                         >
-                          <Eye className="w-3.5 h-3.5 text-slate-500" />
+                          <Eye className="w-3.5 h-3.5 text-muted" />
                           <span>Preview IDE</span>
                         </button>
 
                         <button
                           type="button"
                           onClick={() => setActiveTab('submissions')}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition-colors font-semibold cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded-lg border border-line bg-white/70 text-body hover:border-brand/30 hover:text-brand-deep transition-colors font-semibold cursor-pointer"
                         >
                           <span>Review</span>
                         </button>
@@ -828,9 +821,9 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Left: Question Banks List (4 cols) */}
           <div className="lg:col-span-4 space-y-3">
-            <div className="bg-white p-4.5 rounded-2xl border border-slate-200/80 shadow-2xs mb-3">
-              <h3 className="text-sm font-bold text-slate-900 mb-0.5">Question Bank Categories</h3>
-              <p className="text-xs text-slate-500">Select a bank to inspect problem statements and test suites.</p>
+            <div className="bg-white/75 p-4.5 rounded-2xl border border-line/80 mb-3">
+              <h3 className="text-sm font-semibold text-ink mb-0.5">Question Bank Categories</h3>
+              <p className="text-xs text-muted">Select a bank to inspect problem statements and test suites.</p>
             </div>
 
             {questionBanks.map((bank) => {
@@ -839,31 +832,31 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
                 <div
                   key={bank.id}
                   onClick={() => setSelectedBankId(bank.id)}
-                  className={`p-4 rounded-2xl border transition-all cursor-pointer ${
+                  className={`p-4 rounded-2xl border transition-colors cursor-pointer ${
                     isSelected
-                      ? 'bg-blue-50/70 border-blue-400 shadow-xs border-l-4 border-l-blue-600'
-                      : 'bg-white border-slate-200/80 hover:border-slate-300 hover:shadow-2xs'
+                      ? 'bg-tint-strong/70 border-brand/40  border-l-4 border-l-brand'
+                      : 'bg-white/75 border-line/80 hover:border-line hover:'
                   }`}
                 >
                   <div className="flex items-start gap-3">
                     <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border transition-colors ${
-                      isSelected ? 'bg-blue-600 text-white border-blue-600 shadow-2xs' : 'bg-slate-100 text-slate-600 border-slate-200/80'
+                      isSelected ? 'bg-brand text-white border-brand ' : 'bg-tint text-body border-line/80'
                     }`}>
                       <Layers className="w-4 h-4" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-2">
-                        <h4 className="text-sm font-bold text-slate-900 truncate" title={bank.name}>{bank.name}</h4>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 shrink-0">
+                        <h4 className="text-sm font-semibold text-ink truncate" title={bank.name}>{bank.name}</h4>
+                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-tint text-body border border-line shrink-0">
                           {bank.questionCount || bank.questions?.length} Qs
                         </span>
                       </div>
-                      <div className="text-xs text-slate-500 truncate mt-0.5">{bank.category}</div>
+                      <div className="text-xs text-muted truncate mt-0.5">{bank.category}</div>
                     </div>
                   </div>
-                  <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400 font-mono">
-                    <span>Status: <strong className="text-emerald-600 font-semibold">{bank.status}</strong></span>
-                    <span className="text-blue-600 font-medium hover:underline flex items-center gap-0.5 font-sans">
+                  <div className="mt-3 pt-2.5 border-t border-line flex items-center justify-between text-[11px] text-muted font-mono">
+                    <span>Status: <strong className="text-success font-semibold">{bank.status}</strong></span>
+                    <span className="text-brand font-medium hover:underline flex items-center gap-0.5 font-sans">
                       Explore <ChevronRight className="w-3 h-3" />
                     </span>
                   </div>
@@ -872,91 +865,91 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
             })}
 
             {/* Upload PDF Box */}
-            <div className="p-5 rounded-2xl border-2 border-dashed border-slate-200 hover:border-blue-400 bg-white hover:bg-blue-50/20 transition-all text-center cursor-pointer group">
-              <div className="w-10 h-10 rounded-xl bg-slate-100 group-hover:bg-blue-100 text-slate-500 group-hover:text-blue-600 flex items-center justify-center mx-auto mb-2 transition-colors">
+            <div className="p-5 rounded-2xl border-2 border-dashed border-line hover:border-brand/40 bg-white/75 hover:bg-tint-strong/20 transition-colors text-center cursor-pointer group">
+              <div className="w-10 h-10 rounded-xl bg-tint group-hover:bg-brand-soft text-muted group-hover:text-brand flex items-center justify-center mx-auto mb-2 transition-colors">
                 <Upload className="w-5 h-5" />
               </div>
-              <div className="text-xs font-bold text-slate-800">Upload Question Bank PDF</div>
-              <div className="text-[11px] text-slate-400 mt-0.5">Parse structured coding challenges automatically</div>
+              <div className="text-xs font-semibold text-ink">Upload Question Bank PDF</div>
+              <div className="text-[11px] text-muted mt-0.5">Parse structured coding challenges automatically</div>
             </div>
           </div>
 
           {/* Right: Questions Explorer in Selected Bank (8 cols) */}
-          <div className="lg:col-span-8 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-2xs">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-5">
+          <div className="lg:col-span-8 bg-white/75 p-6 rounded-2xl border border-line/80">
+            <div className="flex items-center justify-between pb-4 border-b border-line mb-5">
               <div>
-                <h3 className="text-base font-bold text-slate-900">{activeBank?.name}</h3>
-                <p className="text-xs text-slate-500 mt-0.5">Detailed problem statements, constraints & unit assertions</p>
+                <h3 className="text-base font-semibold text-ink">{activeBank?.name}</h3>
+                <p className="text-xs text-muted mt-0.5">Detailed problem statements, constraints & unit assertions</p>
               </div>
-              <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200/60">
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-tint-strong text-brand-deep border border-brand/20">
                 {activeBank?.questions?.length || 2} Problems Available
               </span>
             </div>
 
             <div className="space-y-4">
               {(activeBank?.questions || []).map((q) => (
-                <div key={q.id} className="p-5 rounded-2xl border border-slate-200/90 bg-slate-50/40 space-y-3.5 hover:border-slate-300 transition-colors">
+                <div key={q.id} className="p-5 rounded-2xl border border-line/90 bg-rail/60 space-y-3.5 hover:border-line transition-colors">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h4 className="text-base font-bold text-slate-900">{q.title}</h4>
-                      <div className="flex items-center gap-2 mt-0.5 text-xs text-slate-500">
-                        <span className="font-semibold text-slate-700">{q.category}</span>
+                      <h4 className="text-base font-semibold text-ink">{q.title}</h4>
+                      <div className="flex items-center gap-2 mt-0.5 text-xs text-muted">
+                        <span className="font-semibold text-body">{q.category}</span>
                         <span>•</span>
                         <span className="flex items-center gap-1 font-mono text-[11px]">
-                          <Clock className="w-3 h-3 text-slate-400" />
+                          <Clock className="w-3 h-3 text-muted" />
                           {q.timeLimit}
                         </span>
                       </div>
                     </div>
 
-                    <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider ${
+                    <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${
                       q.difficulty === 'HARD'
-                        ? 'bg-rose-50 text-rose-700 border border-rose-200'
-                        : 'bg-amber-50 text-amber-700 border border-amber-200'
+                        ? 'bg-danger/10 text-danger border border-danger/25'
+                        : 'bg-warning/10 text-warning border border-warning/25'
                     }`}>
                       {q.difficulty}
                     </span>
                   </div>
 
-                  <p className="text-xs text-slate-600 leading-relaxed">
+                  <p className="text-xs text-body leading-relaxed">
                     {q.problem_statement}
                   </p>
 
                   {q.constraints && (
-                    <div className="text-[11px] font-mono text-slate-600 bg-slate-100/80 p-2.5 rounded-xl border border-slate-200/60">
-                      <strong className="text-slate-800">CONSTRAINTS: </strong> {q.constraints}
+                    <div className="text-[11px] font-mono text-body bg-tint/80 p-2.5 rounded-xl border border-line/60">
+                      <strong className="text-ink">CONSTRAINTS: </strong> {q.constraints}
                     </div>
                   )}
 
                   {/* Formatted Test Cases Display */}
                   {q.testCases && q.testCases.length > 0 && (
                     <div className="space-y-1.5 pt-1">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                      <span className="text-[11px] font-semibold text-muted">
                         Example Fixtures:
                       </span>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         {q.testCases.slice(0, 2).map((tc, tcIdx) => (
-                          <div key={tcIdx} className="p-2.5 rounded-xl bg-white border border-slate-200/80 text-[11px] font-mono text-slate-700">
-                            <div><span className="text-slate-400">Input:</span> {tc.input}</div>
-                            <div><span className="text-slate-400">Expected:</span> <span className="text-emerald-600 font-semibold">{tc.expected}</span></div>
+                          <div key={tcIdx} className="p-2.5 rounded-xl bg-white/75 border border-line/80 text-[11px] font-mono text-body">
+                            <div><span className="text-muted">Input:</span> {tc.input}</div>
+                            <div><span className="text-muted">Expected:</span> <span className="text-success font-semibold">{tc.expected}</span></div>
                           </div>
                         ))}
                       </div>
                     </div>
                   )}
 
-                  <div className="flex items-center justify-between pt-2 border-t border-slate-200/60">
-                    <span className="text-xs font-semibold text-slate-400 flex items-center gap-1">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                  <div className="flex items-center justify-between pt-2 border-t border-line/60">
+                    <span className="text-xs font-semibold text-muted flex items-center gap-1">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-success" />
                       {(q.testCases || []).length} Verified Test Cases
                     </span>
 
                     <button
                       type="button"
                       onClick={() => setEmployerPreviewProblem(q)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-xl bg-white text-blue-600 border border-blue-200 hover:bg-blue-50 font-semibold transition-colors cursor-pointer shadow-2xs"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-xl bg-white/75 text-brand border border-brand/20 hover:bg-tint-strong font-semibold transition-colors cursor-pointer"
                     >
-                      <Play className="w-3 h-3 text-blue-600" />
+                      <Play className="w-3 h-3 text-brand" />
                       <span>Test Solve in IDE</span>
                     </button>
                   </div>
@@ -969,11 +962,11 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
 
       {/* TAB 3: CANDIDATES ACCESS CODES ROSTER */}
       {activeTab === 'candidates' && (
-        <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs overflow-hidden">
-          <div className="p-5 border-b border-slate-100 flex items-center justify-between">
+        <div className="bg-white/75 rounded-2xl border border-line/80 overflow-hidden">
+          <div className="p-5 border-b border-line flex items-center justify-between">
             <div>
-              <h2 className="text-base font-bold text-slate-900">Candidate Tokens & Proctoring Gate</h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <h2 className="text-base font-semibold text-ink">Candidate Tokens & Proctoring Gate</h2>
+              <p className="text-xs text-muted mt-0.5">
                 Every candidate is provisioned a secure 6-character access token for sandbox entry.
               </p>
             </div>
@@ -982,7 +975,7 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-slate-50/70 border-b border-slate-200 text-slate-500 font-semibold uppercase tracking-wider text-[11px]">
+                <tr className="bg-rail/70 border-b border-line text-muted font-semibold text-[11px]">
                   <th className="py-3 px-5">Candidate Name</th>
                   <th className="py-3 px-4">Email Address</th>
                   <th className="py-3 px-4">Designated Assessment</th>
@@ -991,35 +984,35 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
                   <th className="py-3 px-5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-slate-700 font-medium">
+              <tbody className="divide-y divide-line text-body font-medium">
                 {assessments.map((item) => (
-                  <tr key={item.id} className="hover:bg-slate-50/60 transition-colors">
-                    <td className="py-4 px-5 font-bold text-slate-900">
+                  <tr key={item.id} className="hover:bg-rail/60 transition-colors">
+                    <td className="py-4 px-5 font-semibold text-ink">
                       {item.assignedIntern?.name}
                     </td>
-                    <td className="py-4 px-4 font-mono text-slate-500">
+                    <td className="py-4 px-4 font-mono text-muted">
                       {item.assignedIntern?.email}
                     </td>
-                    <td className="py-4 px-4 font-semibold text-slate-800">
+                    <td className="py-4 px-4 font-semibold text-ink">
                       {item.title}
                     </td>
                     <td className="py-4 px-4">
                       <div className="flex items-center gap-1.5">
-                        <span className="font-mono font-bold text-blue-600 bg-slate-50 px-2 py-0.5 rounded-md border border-slate-200">
+                        <span className="font-mono font-semibold text-brand bg-rail/60 px-2 py-0.5 rounded-md border border-line">
                           {item.accessCode}
                         </span>
                         <button
                           type="button"
                           onClick={() => handleCopy(item.accessCode)}
-                          className="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-600 cursor-pointer"
+                          className="p-1 hover:bg-tint rounded text-muted hover:text-body cursor-pointer"
                         >
                           <Copy className="w-3.5 h-3.5" />
                         </button>
                       </div>
                     </td>
                     <td className="py-4 px-4">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 font-mono">
-                        <CheckCircle2 className="w-3 h-3 text-emerald-500" />
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-success/10 text-success border border-success/25 font-mono">
+                        <CheckCircle2 className="w-3 h-3 text-success" />
                         {item.testCasesPassed}
                       </span>
                     </td>
@@ -1030,7 +1023,7 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
                           setCandidateAccessCode(item.accessCode);
                           navigate('/candidate/coding-workspace');
                         }}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 text-xs rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 text-xs rounded-xl border border-line bg-white/70 hover:border-brand/30 hover:bg-tint text-body font-semibold transition-colors cursor-pointer"
                       >
                         <span>Enter as Candidate</span>
                       </button>
@@ -1047,63 +1040,63 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
       {activeTab === 'submissions' && (
         <div className="space-y-4">
           {submissions.map((sub) => (
-            <div key={sub.id} className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-2xs">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-3 mb-4">
+            <div key={sub.id} className="bg-white/75 p-6 rounded-2xl border border-line/80">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-line gap-3 mb-4">
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="text-base font-bold text-slate-900">{sub.assessmentTitle}</h3>
-                    <span className="px-2.5 py-0.5 rounded-full text-xs font-bold font-mono bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <h3 className="text-base font-semibold text-ink">{sub.assessmentTitle}</h3>
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold font-mono bg-success/10 text-success border border-success/25">
                       {sub.testCasesPassed}
                     </span>
                   </div>
-                  <div className="text-xs text-slate-500 mt-1">
-                    Candidate: <strong className="text-slate-800">{sub.candidate?.name}</strong> ({sub.candidate?.email}) • Stack: {sub.language}
+                  <div className="text-xs text-muted mt-1">
+                    Candidate: <strong className="text-ink">{sub.candidate?.name}</strong> ({sub.candidate?.email}) • Stack: {sub.language}
                   </div>
                 </div>
 
                 <div className="text-right">
-                  <div className="text-2xl font-black text-emerald-600 font-mono">{sub.score}%</div>
-                  <div className="text-[11px] text-slate-400 font-medium">Evaluation: Strong Candidate</div>
+                  <div className="text-2xl font-semibold text-success font-mono">{sub.score}%</div>
+                  <div className="text-[11px] text-muted font-medium">Evaluation: Strong Candidate</div>
                 </div>
               </div>
 
               {/* AI Code Review Metrics */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4 text-xs">
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-                  <span className="text-slate-400 font-bold block mb-1">Code Quality</span>
-                  <div className="text-lg font-bold text-slate-800 font-mono">{sub.aiReview?.codeQuality || 92}/100</div>
-                  <span className="text-[11px] text-emerald-600 font-medium">Clean modular structure</span>
+                <div className="p-3.5 rounded-xl bg-rail/60 border border-line">
+                  <span className="text-muted font-semibold block mb-1">Code Quality</span>
+                  <div className="text-lg font-semibold text-ink font-mono">{sub.aiReview?.codeQuality || 92}/100</div>
+                  <span className="text-[11px] text-success font-medium">Clean modular structure</span>
                 </div>
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-                  <span className="text-slate-400 font-bold block mb-1">Algorithmic Efficiency</span>
-                  <div className="text-lg font-bold text-slate-800 font-mono">{sub.aiReview?.algorithmicEfficiency || 95}/100</div>
-                  <span className="text-[11px] text-emerald-600 font-medium">O(1) sliding window runtime</span>
+                <div className="p-3.5 rounded-xl bg-rail/60 border border-line">
+                  <span className="text-muted font-semibold block mb-1">Algorithmic Efficiency</span>
+                  <div className="text-lg font-semibold text-ink font-mono">{sub.aiReview?.algorithmicEfficiency || 95}/100</div>
+                  <span className="text-[11px] text-success font-medium">O(1) sliding window runtime</span>
                 </div>
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-                  <span className="text-slate-400 font-bold block mb-1">Security & Sandbox</span>
-                  <div className="text-lg font-bold text-slate-800 font-mono">{sub.aiReview?.securityCompliance || 100}/100</div>
-                  <span className="text-[11px] text-emerald-600 font-medium">Zero memory leaks</span>
+                <div className="p-3.5 rounded-xl bg-rail/60 border border-line">
+                  <span className="text-muted font-semibold block mb-1">Security & Sandbox</span>
+                  <div className="text-lg font-semibold text-ink font-mono">{sub.aiReview?.securityCompliance || 100}/100</div>
+                  <span className="text-[11px] text-success font-medium">Zero memory leaks</span>
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-blue-50/60 border border-blue-100 text-xs text-slate-700 mb-4">
-                <span className="font-bold text-blue-800 block mb-0.5">AI Evaluator Feedback:</span>
+              <div className="p-3.5 rounded-xl bg-tint-strong/60 border border-line text-xs text-body mb-4">
+                <span className="font-semibold text-brand-deep block mb-0.5">AI Evaluator Feedback:</span>
                 {sub.aiReview?.summary}
               </div>
 
               {/* Action Buttons */}
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-line">
                 <button
                   type="button"
                   onClick={() => showToast(`Requested resubmission for ${sub.candidate?.name}`, 'info')}
-                  className="px-3 py-1.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-semibold transition-colors cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl border border-line text-body hover:bg-rail/60 text-xs font-semibold transition-colors cursor-pointer"
                 >
                   Request Re-test
                 </button>
                 <button
                   type="button"
                   onClick={() => showToast(`Approved ${sub.candidate?.name}'s coding assessment!`, 'success')}
-                  className="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors cursor-pointer shadow-xs"
+                  className="px-4 py-1.5 rounded-xl bg-success hover:bg-success text-white text-xs font-semibold transition-colors cursor-pointer"
                 >
                   Approve Assessment
                 </button>
@@ -1115,31 +1108,31 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
 
       {/* CREATE ASSESSMENT MODAL */}
       {isCreateModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 md:p-8 border border-slate-200 shadow-xl">
-            <h3 className="text-lg font-bold text-slate-900 mb-1">New Coding Assessment</h3>
-            <p className="text-xs text-slate-500 mb-5">Create a challenge and generate candidate access tokens.</p>
+        <div className="fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="glass-overlay rounded-panel max-w-lg w-full p-6 md:p-8">
+            <h3 className="text-lg font-semibold text-ink mb-1">New Coding Assessment</h3>
+            <p className="text-xs text-muted mb-5">Create a challenge and generate candidate access tokens.</p>
 
             <form onSubmit={handleCreateAssessment} className="space-y-4 text-xs">
               <div>
-                <label className="font-bold text-slate-700 block mb-1">Assessment Title</label>
+                <label className="font-semibold text-body block mb-1">Assessment Title</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Distributed Key-Value Store & Consensus"
                   value={newAssessment.title}
                   onChange={(e) => setNewAssessment({ ...newAssessment, title: e.target.value })}
-                  className="w-full p-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full p-2.5 rounded-xl border border-line focus:outline-none focus:ring-2 focus:ring-brand"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="font-bold text-slate-700 block mb-1">Primary Stack / Language</label>
+                  <label className="font-semibold text-body block mb-1">Primary Stack / Language</label>
                   <select
                     value={newAssessment.language}
                     onChange={(e) => setNewAssessment({ ...newAssessment, language: e.target.value })}
-                    className="w-full p-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                    className="w-full p-2.5 rounded-xl border border-line focus:outline-none focus:ring-2 focus:ring-brand bg-white/75"
                   >
                     <option value="JavaScript / Python">JavaScript / Python</option>
                     <option value="TypeScript & Node.js">TypeScript & Node.js</option>
@@ -1150,11 +1143,11 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
                 </div>
 
                 <div>
-                  <label className="font-bold text-slate-700 block mb-1">Duration (Minutes)</label>
+                  <label className="font-semibold text-body block mb-1">Duration (Minutes)</label>
                   <select
                     value={newAssessment.durationMinutes}
                     onChange={(e) => setNewAssessment({ ...newAssessment, durationMinutes: parseInt(e.target.value) })}
-                    className="w-full p-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                    className="w-full p-2.5 rounded-xl border border-line focus:outline-none focus:ring-2 focus:ring-brand bg-white/75"
                   >
                     <option value={30}>30 Minutes</option>
                     <option value={45}>45 Minutes</option>
@@ -1165,28 +1158,28 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
               </div>
 
               <div>
-                <label className="font-bold text-slate-700 block mb-1">Candidate Email to Assign</label>
+                <label className="font-semibold text-body block mb-1">Candidate Email to Assign</label>
                 <input
                   type="email"
                   required
                   placeholder="e.g. candidate@university.edu"
                   value={newAssessment.assignedCandidateEmail}
                   onChange={(e) => setNewAssessment({ ...newAssessment, assignedCandidateEmail: e.target.value })}
-                  className="w-full p-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full p-2.5 rounded-xl border border-line focus:outline-none focus:ring-2 focus:ring-brand"
                 />
               </div>
 
-              <div className="flex justify-end space-x-2 pt-4 border-t border-slate-100">
+              <div className="flex justify-end space-x-2 pt-4 border-t border-line">
                 <button
                   type="button"
                   onClick={() => setIsCreateModalOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-line text-body hover:bg-rail/60 font-semibold cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold cursor-pointer shadow-xs"
+                  className="px-4 py-2 rounded-xl bg-brand hover:bg-brand-deep text-white font-semibold cursor-pointer"
                 >
                   Create & Provision Access Code
                 </button>
@@ -1198,25 +1191,25 @@ export const CodingAssessmentsPage = ({ isCandidate = false }) => {
 
       {/* EMPLOYER TEST SOLVE / PREVIEW MODAL */}
       {employerPreviewProblem && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4 md:p-8">
-          <div className="bg-slate-900 rounded-3xl max-w-5xl w-full h-[90vh] flex flex-col border border-slate-800 shadow-2xl overflow-hidden">
-            <div className="h-12 bg-slate-950 px-5 flex items-center justify-between border-b border-slate-800 shrink-0">
+        <div className="fixed inset-0 z-50 bg-ink/80 backdrop-blur-xs flex items-center justify-center p-4 md:p-8">
+          <div className="glass-overlay rounded-panel max-w-5xl w-full h-[90vh] flex flex-col overflow-hidden">
+            <div className="h-12 bg-white/70 px-5 flex items-center justify-between border-b border-line shrink-0">
               <div className="flex items-center space-x-2">
-                <Terminal className="w-4 h-4 text-blue-400" />
-                <span className="text-xs font-bold text-white">
+                <Terminal className="w-4 h-4 text-brand" />
+                <span className="text-xs font-semibold text-ink">
                   Preview Sandboxed Environment: {employerPreviewProblem.title}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setEmployerPreviewProblem(null)}
-                className="text-xs px-3 py-1 rounded-lg border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer"
+                className="text-xs px-3 py-1 rounded-lg border border-line text-muted hover:text-brand-deep hover:bg-white/60 cursor-pointer"
               >
                 Close
               </button>
             </div>
 
-            <div className="flex-1 p-4 bg-slate-950 overflow-hidden">
+            <div className="flex-1 p-4 bg-white/60 overflow-hidden">
               <CodingIDE
                 initialCode={employerPreviewProblem.starterCode?.javascript || employerPreviewProblem.starterCode?.python || ''}
                 language="javascript"

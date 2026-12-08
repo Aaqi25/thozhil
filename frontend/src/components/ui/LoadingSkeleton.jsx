@@ -1,34 +1,28 @@
 import React from 'react';
 
-export const LoadingSkeleton = ({
-  variant = 'line', // 'line' | 'circle' | 'card' | 'table'
-  count = 1,
-  className = '',
-}) => {
-  const baseStyle = 'bg-gray-200 animate-pulse rounded-lg';
+const BLOCK = 'animate-pulse rounded-md bg-tint-strong';
 
+export const LoadingSkeleton = ({ variant = 'line', count = 1, className = '' }) => {
   const items = Array.from({ length: count });
 
   if (variant === 'circle') {
-    return (
-      <div className={`rounded-full bg-gray-200 animate-pulse ${className}`} />
-    );
+    return <div className={`animate-pulse rounded-full bg-tint-strong ${className}`} />;
   }
 
   if (variant === 'card') {
     return (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
+      <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {items.map((_, idx) => (
-          <div key={idx} className="bg-white border border-brandBorder rounded-xl p-5 space-y-4">
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-full bg-gray-250 animate-pulse" />
-              <div className="space-y-1.5 flex-1">
-                <div className="h-4 w-2/3 bg-gray-250 animate-pulse rounded" />
-                <div className="h-3 w-1/2 bg-gray-250 animate-pulse rounded" />
+          <div key={idx} className="space-y-4 rounded-card border border-line bg-white/75 p-5">
+            <div className="flex items-center gap-3">
+              <div className={`h-10 w-10 rounded-full ${BLOCK}`} />
+              <div className="flex-1 space-y-1.5">
+                <div className={`h-4 w-2/3 ${BLOCK}`} />
+                <div className={`h-3 w-1/2 ${BLOCK}`} />
               </div>
             </div>
-            <div className="h-16 w-full bg-gray-250 animate-pulse rounded" />
-            <div className="h-8 w-1/3 bg-gray-250 animate-pulse rounded" />
+            <div className={`h-16 w-full ${BLOCK}`} />
+            <div className={`h-8 w-1/3 ${BLOCK}`} />
           </div>
         ))}
       </div>
@@ -37,24 +31,23 @@ export const LoadingSkeleton = ({
 
   if (variant === 'table') {
     return (
-      <div className="space-y-3 w-full border border-brandBorder rounded-xl p-5 bg-white">
-        <div className="h-6 w-full bg-gray-250 animate-pulse rounded" />
-        <hr className="border-brandBorder" />
+      <div className="w-full space-y-3 rounded-card border border-line bg-white/75 p-5">
+        <div className={`h-6 w-full ${BLOCK}`} />
+        <hr className="border-line" />
         {items.map((_, idx) => (
-          <div key={idx} className="h-10 w-full bg-gray-250 animate-pulse rounded" />
+          <div key={idx} className={`h-10 w-full ${BLOCK}`} />
         ))}
       </div>
     );
   }
 
   return (
-    <div className="space-y-2.5 w-full">
+    <div className="w-full space-y-2.5">
       {items.map((_, idx) => (
-        <div
-          key={idx}
-          className={`${baseStyle} h-4 ${className}`}
-        />
+        <div key={idx} className={`${BLOCK} h-4 ${className}`} />
       ))}
     </div>
   );
 };
+
+export default LoadingSkeleton;

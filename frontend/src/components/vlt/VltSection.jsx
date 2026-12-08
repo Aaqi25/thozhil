@@ -1,31 +1,21 @@
 /**
- * VltSection — standard public-page section wrapper
- * Provides consistent max-width, padding, and optional top border.
- * Usage: <VltSection border><h2>...</h2></VltSection>
+ * VltSection — standard public-page section wrapper.
  */
 import React from 'react';
 
-export const VltSection = ({
-  children,
-  className = '',
-  border = false,
-  dark = false,
-  id,
-  as: Tag = 'section',
-  ...props
-}) => {
+export const VltSection = ({ children, className = '', border = false, dark = false, id, as: Tag = 'section', ...props }) => {
   const base = [
-    dark ? 'theme-dark bg-black text-white' : 'bg-white text-black',
-    'py-24 px-6 md:px-12',
-    border ? 'border-t border-black/10' : '',
+    dark ? 'bg-ink text-white' : 'bg-canvas text-ink',
+    'px-6 py-20 md:px-8 md:py-24',
+    border ? 'border-t border-line' : '',
     className,
-  ].filter(Boolean).join(' ');
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <Tag id={id} className={base} {...props}>
-      <div className="max-w-[1600px] mx-auto">
-        {children}
-      </div>
+      <div className="mx-auto max-w-[1600px]">{children}</div>
     </Tag>
   );
 };

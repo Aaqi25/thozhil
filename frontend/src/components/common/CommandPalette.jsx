@@ -11,9 +11,6 @@ import {
   ExternalLink, 
   FileText, 
   UserPlus, 
-  Sparkles,
-  Command,
-  X,
   ArrowRight
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -107,15 +104,15 @@ export const CommandPalette = ({ isOpen, onClose }) => {
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 p-4 select-none animate-fade-in">
       {/* Backdrop */}
       <div 
-        className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs transition-opacity" 
+        className="fixed inset-0 bg-ink/60 backdrop-blur-xs transition-opacity" 
         onClick={onClose} 
       />
 
       {/* Palette Box */}
-      <div className="relative w-full max-w-xl bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden z-10 flex flex-col">
+      <div className="relative w-full max-w-xl glass-overlay rounded-panel overflow-hidden z-10 flex flex-col">
         {/* Search Header */}
-        <div className="flex items-center px-4 border-b border-slate-100 bg-slate-50/50">
-          <Search className="w-4 h-4 text-slate-400 shrink-0 mr-3" />
+        <div className="flex items-center px-4 border-b border-line bg-rail/60">
+          <Search className="w-4 h-4 text-muted shrink-0 mr-3" />
           <input
             ref={inputRef}
             type="text"
@@ -126,18 +123,18 @@ export const CommandPalette = ({ isOpen, onClose }) => {
             }}
             onKeyDown={handleKeyDown}
             placeholder="Type a command, candidate name, or search assessments..."
-            className="w-full py-4 text-sm text-slate-900 bg-transparent outline-none placeholder-slate-400 font-medium"
+            className="w-full py-4 text-sm text-ink bg-transparent outline-none placeholder:text-muted font-medium"
           />
           <div className="flex items-center space-x-1.5 shrink-0 pl-2">
-            <span className="text-[10px] font-semibold text-slate-400 border border-slate-200 bg-white px-1.5 py-0.5 rounded shadow-xs">ESC</span>
+            <span className="text-[10px] font-semibold text-muted glass-card px-1.5 py-0.5 rounded">ESC</span>
           </div>
         </div>
 
         {/* Results List */}
         <div className="max-h-80 overflow-y-auto p-2 divide-y divide-slate-50 text-left">
           {filteredItems.length === 0 ? (
-            <div className="py-10 text-center text-xs text-slate-400">
-              No results found for "<span className="font-semibold text-slate-600">{query}</span>"
+            <div className="py-10 text-center text-xs text-muted">
+              No results found for "<span className="font-semibold text-body">{query}</span>"
             </div>
           ) : (
             filteredItems.map((item, idx) => {
@@ -150,29 +147,29 @@ export const CommandPalette = ({ isOpen, onClose }) => {
                   onClick={() => handleSelect(item)}
                   onMouseEnter={() => setSelectedIndex(idx)}
                   className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl cursor-pointer transition-colors ${
-                    isSelected ? 'bg-blue-50 text-blue-900' : 'hover:bg-slate-50 text-slate-700'
+                    isSelected ? 'bg-tint-strong text-brand-deep' : 'hover:bg-rail/60 text-body'
                   }`}
                 >
                   <div className="flex items-center space-x-3 min-w-0">
                     <div className={`p-2 rounded-lg shrink-0 ${
-                      isSelected ? 'bg-blue-600 text-white shadow-xs' : 'bg-slate-100 text-slate-500'
+                      isSelected ? 'bg-brand text-white ' : 'bg-tint text-muted'
                     }`}>
                       <Icon className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs font-bold truncate">{item.title}</div>
+                      <div className="text-xs font-semibold truncate">{item.title}</div>
                       {item.subtitle && (
-                        <div className="text-[11px] text-slate-400 truncate">{item.subtitle}</div>
+                        <div className="text-[11px] text-muted truncate">{item.subtitle}</div>
                       )}
                     </div>
                   </div>
 
                   <div className="flex items-center space-x-2 shrink-0 ml-3">
-                    <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">
+                    <span className="text-[10px] font-semibold text-muted">
                       {item.category}
                     </span>
                     {isSelected && (
-                      <ArrowRight className="w-3.5 h-3.5 text-blue-600" />
+                      <ArrowRight className="w-3.5 h-3.5 text-brand" />
                     )}
                   </div>
                 </div>
@@ -182,13 +179,13 @@ export const CommandPalette = ({ isOpen, onClose }) => {
         </div>
 
         {/* Footer info */}
-        <div className="px-4 py-2.5 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+        <div className="px-4 py-2.5 bg-rail/70 border-t border-line flex items-center justify-between text-[11px] text-muted">
           <div className="flex items-center space-x-3">
-            <span><strong className="text-slate-600">↑↓</strong> Navigate</span>
-            <span><strong className="text-slate-600">↵</strong> Select</span>
-            <span><strong className="text-slate-600">ESC</strong> Close</span>
+            <span><strong className="text-body">↑↓</strong> Navigate</span>
+            <span><strong className="text-body">↵</strong> Select</span>
+            <span><strong className="text-body">ESC</strong> Close</span>
           </div>
-          <span className="font-medium text-slate-500">Thozhil AI Command</span>
+          <span className="font-medium text-muted">Thozhil AI Command</span>
         </div>
       </div>
     </div>

@@ -9,7 +9,7 @@ export const ProtectedRoute = ({ children, allowedRoles }) => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
+      <div className="min-h-screen bg-rail/60 flex items-center justify-center p-6">
         <BrandLoader message="Initializing Enterprise Workspace..." subMessage="Loading session security & evaluation modules" />
       </div>
     );

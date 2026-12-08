@@ -116,13 +116,13 @@ export const AIReviewCard: React.FC<AIReviewCardProps> = ({ review, isLoading = 
   if (isLoading) {
     return (
       <Card className="p-8 flex flex-col justify-center items-center gap-6 min-h-[400px]">
-        <div className="w-32 h-32 rounded-full border-4 border-slate-100 border-t-primary animate-spin" />
+        <div className="w-32 h-32 rounded-full border-4 border-line border-t-primary animate-spin" />
         <div className="text-center">
-          <h3 className="text-lg font-semibold text-textPrimary-light dark:text-textPrimary-dark flex items-center gap-2 justify-center">
-            <Cpu className="animate-pulse text-accent" />
+          <h3 className="text-lg font-semibold text-textPrimary-light flex items-center gap-2 justify-center">
+            <Cpu className="text-accent" />
             AI Review In Progress
           </h3>
-          <p className="text-sm text-textSecondary-light dark:text-textSecondary-dark mt-1">
+          <p className="text-sm text-textSecondary-light mt-1">
             Analyzing log content against project requirements...
           </p>
         </div>
@@ -133,14 +133,14 @@ export const AIReviewCard: React.FC<AIReviewCardProps> = ({ review, isLoading = 
   if (!review) {
     return (
       <Card className="p-8 flex flex-col justify-center items-center text-center gap-4 min-h-[350px]">
-        <div className="w-16 h-16 rounded-full bg-slate-50 dark:bg-slate-800 flex items-center justify-center text-textSecondary-light dark:text-textSecondary-dark">
+        <div className="w-16 h-16 rounded-full bg-rail/60 flex items-center justify-center text-textSecondary-light">
           <Cpu size={28} />
         </div>
         <div>
-          <h3 className="text-lg font-semibold text-textPrimary-light dark:text-textPrimary-dark">
+          <h3 className="text-lg font-semibold text-textPrimary-light">
             Awaiting Submission
           </h3>
-          <p className="text-sm text-textSecondary-light dark:text-textSecondary-dark max-w-sm mt-1">
+          <p className="text-sm text-textSecondary-light max-w-sm mt-1">
             Once you upload a work log, our AI models will instantly assess, score, and provide detailed reports.
           </p>
         </div>
@@ -175,17 +175,17 @@ export const AIReviewCard: React.FC<AIReviewCardProps> = ({ review, isLoading = 
       {/* Header row */}
       <div className="flex justify-between items-center mb-6">
         <div className="flex items-center gap-2">
-          <span className="label-caps text-textSecondary-light dark:text-textSecondary-dark">Review Result</span>
+          <span className="text-xs font-medium text-textSecondary-light">Review Result</span>
         </div>
         <div className="flex items-center gap-3">
           <span className={`status-chip ${statusBadge.chipClass}`}>{statusBadge.text}</span>
-          <span className="label-caps text-textSecondary-light dark:text-textSecondary-dark">
-            Confidence: <span className="font-semibold text-textPrimary-light dark:text-textPrimary-dark normal-case" style={{ fontFamily: 'Inter, sans-serif', textTransform: 'none', letterSpacing: 'normal' }}>{Math.round(review.confidence * 100)}%</span>
+          <span className="text-xs font-medium text-textSecondary-light tabular-nums">
+            Confidence: <span className="font-semibold text-textPrimary-light">{Math.round(review.confidence * 100)}%</span>
           </span>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center border-b border-borderLight dark:border-borderDark pb-6">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center border-b border-borderLight pb-6">
         {/* Score Ring */}
         <div className="md:col-span-4 flex flex-col items-center justify-center">
           <div className="relative flex items-center justify-center">
@@ -194,13 +194,13 @@ export const AIReviewCard: React.FC<AIReviewCardProps> = ({ review, isLoading = 
               stroke={6}
               progress={animatedScore}
               colorClass={strokeColorClass}
-              ringColorClass="stroke-slate-200 dark:stroke-slate-700"
+              ringColorClass="stroke-line "
             />
             <div className="absolute flex flex-col items-center justify-center">
-              <span className={`text-4xl font-bold tracking-tight ${scoreColorClass}`} style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}>
+              <span className={`text-4xl font-semibold tracking-tight tabular-nums ${scoreColorClass}`}>
                 {animatedScore}
               </span>
-              <span className="label-caps text-textSecondary-light dark:text-textSecondary-dark mt-0.5">
+              <span className="text-xs font-medium text-textSecondary-light mt-0.5">
                 score
               </span>
             </div>
@@ -210,47 +210,47 @@ export const AIReviewCard: React.FC<AIReviewCardProps> = ({ review, isLoading = 
         {/* Evaluation Summary */}
         <div className="md:col-span-8 space-y-4">
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-textSecondary-light dark:text-textSecondary-dark mb-1 flex items-center gap-1.5">
+            <h4 className="text-xs font-semibold text-textSecondary-light mb-1 flex items-center gap-1.5">
               <Award size={14} className="text-primary" />
               Overall Assessment
             </h4>
-            <p className="text-base font-medium text-textPrimary-light dark:text-textPrimary-dark leading-relaxed">
+            <p className="text-base font-medium text-textPrimary-light leading-relaxed">
               "{review.feedback}"
             </p>
           </div>
 
           {/* TTS Player */}
-          <div className="pt-3 border-t border-borderLight dark:border-borderDark">
+          <div className="pt-3 border-t border-borderLight">
             <div className="flex items-center gap-2 mb-2">
-              <Volume2 size={13} className="text-textSecondary-light dark:text-textSecondary-dark" />
-              <span className="label-caps text-textSecondary-light dark:text-textSecondary-dark">Listen</span>
+              <Volume2 size={13} className="text-textSecondary-light" />
+              <span className="text-xs font-medium text-textSecondary-light">Listen</span>
               <span className="ml-auto flex items-center gap-1.5 text-[11px] font-medium text-textSecondary-light">
-                <span className={`w-1.5 h-1.5 rounded-full ${ttsState === 'speaking' ? 'bg-secondary animate-pulse' : ttsState === 'paused' ? 'bg-warning' : 'bg-slate-300 dark:bg-slate-600'}`} />
+                <span className={`w-1.5 h-1.5 rounded-full ${ttsState === 'speaking' ? 'bg-secondary' : ttsState === 'paused' ? 'bg-warning' : 'bg-line'}`} />
                 {ttsStatus}
               </span>
             </div>
             <div className="flex items-center gap-2 flex-wrap">
               {ttsState === 'idle' && (
                 <button type="button" onClick={playTTS}
-                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-borderLight dark:border-borderDark rounded hover:border-secondary hover:text-secondary dark:hover:border-secondary dark:hover:text-secondary transition-colors text-textSecondary-light dark:text-textSecondary-dark">
+                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-borderLight rounded hover:border-secondary hover:text-secondary transition-colors text-textSecondary-light">
                   <Play size={11} fill="currentColor" /> Play
                 </button>
               )}
               {ttsState === 'speaking' && (
                 <button type="button" onClick={pauseTTS}
-                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-borderLight dark:border-borderDark rounded hover:border-warning hover:text-warning transition-colors text-textSecondary-light dark:text-textSecondary-dark">
+                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-borderLight rounded hover:border-warning hover:text-warning transition-colors text-textSecondary-light">
                   <Pause size={11} fill="currentColor" /> Pause
                 </button>
               )}
               {ttsState === 'paused' && (
                 <button type="button" onClick={resumeTTS}
-                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-borderLight dark:border-borderDark rounded hover:border-secondary hover:text-secondary transition-colors text-textSecondary-light dark:text-textSecondary-dark">
+                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-borderLight rounded hover:border-secondary hover:text-secondary transition-colors text-textSecondary-light">
                   <Play size={11} fill="currentColor" /> Resume
                 </button>
               )}
               {ttsState !== 'idle' && (
                 <button type="button" onClick={stopTTS}
-                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-borderLight dark:border-borderDark rounded hover:border-danger hover:text-danger transition-colors text-textSecondary-light dark:text-textSecondary-dark">
+                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-borderLight rounded hover:border-danger hover:text-danger transition-colors text-textSecondary-light">
                   <Square size={11} fill="currentColor" /> Stop
                 </button>
               )}
@@ -263,7 +263,7 @@ export const AIReviewCard: React.FC<AIReviewCardProps> = ({ review, isLoading = 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6">
         {/* Strengths */}
         <div className="space-y-3">
-          <h5 className="label-caps text-success flex items-center gap-1.5">
+          <h5 className="text-xs font-medium text-success flex items-center gap-1.5">
             <CheckCircle2 size={13} />
             Strengths
           </h5>
@@ -275,7 +275,7 @@ export const AIReviewCard: React.FC<AIReviewCardProps> = ({ review, isLoading = 
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.1 }}
                   key={i}
-                  className="text-sm font-medium text-textPrimary-light dark:text-textPrimary-dark flex gap-2 items-start"
+                  className="text-sm font-medium text-textPrimary-light flex gap-2 items-start"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-success shrink-0 mt-1.5" />
                   <span>{str}</span>
@@ -283,15 +283,15 @@ export const AIReviewCard: React.FC<AIReviewCardProps> = ({ review, isLoading = 
               ))}
             </ul>
           ) : (
-            <p className="text-xs font-medium italic text-textSecondary-light dark:text-textSecondary-dark">
-              No strengths identified.
+            <p className="text-xs font-medium text-textSecondary-light">
+              No strengths identified
             </p>
           )}
         </div>
 
         {/* Weaknesses / Bugs */}
         <div className="space-y-3">
-          <h5 className="label-caps text-danger flex items-center gap-1.5">
+          <h5 className="text-xs font-medium text-danger flex items-center gap-1.5">
             <AlertOctagon size={13} />
             Bugs & Issues
           </h5>
@@ -303,7 +303,7 @@ export const AIReviewCard: React.FC<AIReviewCardProps> = ({ review, isLoading = 
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.1 }}
                   key={i}
-                  className="text-sm font-medium text-textPrimary-light dark:text-textPrimary-dark flex gap-2 items-start"
+                  className="text-sm font-medium text-textPrimary-light flex gap-2 items-start"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-danger shrink-0 mt-1.5" />
                   <span>{weak}</span>
@@ -311,15 +311,15 @@ export const AIReviewCard: React.FC<AIReviewCardProps> = ({ review, isLoading = 
               ))}
             </ul>
           ) : (
-            <p className="text-xs font-medium italic text-textSecondary-light dark:text-textSecondary-dark">
-              No bugs found.
+            <p className="text-xs font-medium text-textSecondary-light">
+              No bugs found
             </p>
           )}
         </div>
 
         {/* Suggestions */}
         <div className="space-y-3">
-          <h5 className="label-caps text-secondary flex items-center gap-1.5">
+          <h5 className="text-xs font-medium text-secondary flex items-center gap-1.5">
             <HelpCircle size={13} />
             Suggestions
           </h5>
@@ -331,21 +331,21 @@ export const AIReviewCard: React.FC<AIReviewCardProps> = ({ review, isLoading = 
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.1 }}
-                    className="flex flex-col gap-1 text-sm text-slate-600 dark:text-slate-300"
+                    className="flex flex-col gap-1 text-sm text-body"
                   >
                     <div className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-                      <span className="font-semibold text-amber-700 dark:text-amber-500">Suggestion {i+1}</span>
+                      <span className="w-1.5 h-1.5 rounded-full bg-warning" />
+                      <span className="font-semibold text-warning">Suggestion {i+1}</span>
                     </div>
-                    <div className="ml-3.5 whitespace-pre-wrap font-mono text-xs bg-amber-50/50 dark:bg-amber-900/10 p-2 rounded border border-amber-100 dark:border-amber-900/30 overflow-x-auto">
+                    <div className="ml-3.5 whitespace-pre-wrap font-mono text-xs bg-warning/10 p-2 rounded border border-warning/20 overflow-x-auto">
                       {sug}
                     </div>
                   </motion.li>
                 ))}
             </ul>
           ) : (
-            <p className="text-xs font-medium italic text-textSecondary-light dark:text-textSecondary-dark">
-              No suggestions.
+            <p className="text-xs font-medium text-textSecondary-light">
+              No suggestions
             </p>
           )}
         </div>
@@ -353,15 +353,15 @@ export const AIReviewCard: React.FC<AIReviewCardProps> = ({ review, isLoading = 
 
       {/* Manager Summary */}
       {review.managerSummary && (
-        <div className="mt-6 border-t border-borderLight dark:border-borderDark pt-6 space-y-4">
-          <h4 className="label-caps text-textSecondary-light dark:text-textSecondary-dark flex items-center gap-1.5">
+        <div className="mt-6 border-t border-borderLight pt-6 space-y-4">
+          <h4 className="text-xs font-medium text-textSecondary-light flex items-center gap-1.5">
             <Cpu size={13} />
             Manager Summary
           </h4>
-          <div className="p-4 bg-bgLight dark:bg-bgDark border border-borderLight dark:border-borderDark rounded space-y-3">
+          <div className="p-4 bg-bgLight border border-borderLight rounded space-y-3">
             <div className="flex items-center gap-3 flex-wrap">
               <div className="text-xs font-semibold text-textSecondary-light">
-                Overall Assessment Score: <span className="text-textPrimary-light dark:text-textPrimary-dark font-extrabold text-sm">{review.score} / 100</span>
+                Overall Assessment Score: <span className="text-textPrimary-light font-semibold text-sm">{review.score} / 100</span>
               </div>
               {review.riskLevel && (
                 <span className={`status-chip ${
@@ -373,13 +373,13 @@ export const AIReviewCard: React.FC<AIReviewCardProps> = ({ review, isLoading = 
                 </span>
               )}
             </div>
-            <p className="text-sm font-medium text-textPrimary-light dark:text-textPrimary-dark leading-relaxed">
+            <p className="text-sm font-medium text-textPrimary-light leading-relaxed">
               {review.managerSummary}
             </p>
             {review.recommendation && (
-              <div className="mt-3 flex items-start gap-2 bg-bgLight dark:bg-bgDark border border-borderLight dark:border-borderDark rounded p-3">
-                <p className="text-xs font-medium text-textSecondary-light dark:text-textSecondary-dark leading-relaxed">
-                  <span className="font-semibold text-textPrimary-light dark:text-textPrimary-dark">Recommendation: </span>{review.recommendation}
+              <div className="mt-3 flex items-start gap-2 bg-bgLight border border-borderLight rounded p-3">
+                <p className="text-xs font-medium text-textSecondary-light leading-relaxed">
+                  <span className="font-semibold text-textPrimary-light">Recommendation: </span>{review.recommendation}
                 </p>
               </div>
             )}
@@ -388,10 +388,10 @@ export const AIReviewCard: React.FC<AIReviewCardProps> = ({ review, isLoading = 
       )}
 
       {/* Expandable detailed dimensions */}
-      <div className="mt-6 border-t border-borderLight dark:border-borderDark pt-4">
+      <div className="mt-6 border-t border-borderLight pt-4">
         <button
           onClick={() => setIsExpanded(!isExpanded)}
-          className="w-full flex justify-between items-center py-2 label-caps text-textSecondary-light dark:text-textSecondary-dark hover:text-textPrimary-light dark:hover:text-textPrimary-dark transition-colors"
+          className="w-full flex justify-between items-center py-2 text-xs font-medium text-textSecondary-light hover:text-textPrimary-light transition-colors"
         >
           <span>Breakdown Metrics</span>
           {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
@@ -413,10 +413,10 @@ export const AIReviewCard: React.FC<AIReviewCardProps> = ({ review, isLoading = 
                 return (
                   <div key={idx} className="space-y-1.5">
                     <div className="flex justify-between text-xs font-semibold">
-                      <span className="text-textPrimary-light dark:text-textPrimary-dark">{crit.name}</span>
-                      <span className="text-textSecondary-light dark:text-textSecondary-dark">{crit.score}/100</span>
+                      <span className="text-textPrimary-light">{crit.name}</span>
+                      <span className="text-textSecondary-light">{crit.score}/100</span>
                     </div>
-                    <div className="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div className="h-1.5 w-full bg-tint rounded-full overflow-hidden">
                       <motion.div
                         initial={{ width: 0 }}
                         animate={{ width: `${crit.score}%` }}

@@ -5,22 +5,9 @@ import {
   Plus,
   Play,
   Code2,
-  Cpu,
-  Layers,
-  Clock,
-  CheckCircle2,
-  BookOpen,
   Trash2,
-  Copy,
   Search,
-  Filter,
-  ArrowRight,
   Lightbulb,
-  Terminal,
-  HelpCircle,
-  FileCode,
-  ShieldCheck,
-  RotateCcw,
   Lock
 } from 'lucide-react';
 import { Button } from '../components/ui/Button';
@@ -296,7 +283,7 @@ Protect distributed microservices from cascading failures by halting outgoing RP
 
 #### State Transitions:
 1. **CLOSED**: Normal operation. Failures are tracked. If \`failureCount >= failureThreshold\`, trip to **OPEN**.
-2. **OPEN**: All requests fail-fast immediately with \`CircuitBreakerOpenException\` without executing the network call. After \`recoveryTimeoutMs\`, transition to **HALF-OPEN**.
+2. **OPEN**: All requests fail-fast immediately with \`CircuitBreakerOpenException\` without executing the network call. After \`recoveryTimeoutMs\`, to **HALF-OPEN**.
 3. **HALF-OPEN**: Permit a single probe request. If successful, reset to **CLOSED**; if it fails, trip back to **OPEN**.`,
     starterCode: `export class CircuitBreaker {
   constructor(options = {}) {
@@ -599,19 +586,19 @@ export function solve(input) {
   if (!isAppointed) {
     return (
       <div className="flex-1 flex items-center justify-center p-6 text-center font-sans py-20">
-        <div className="max-w-md w-full bg-white rounded-3xl p-8 border border-slate-200 shadow-xl space-y-4">
-          <div className="w-16 h-16 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto shadow-sm">
+        <div className="max-w-md w-full glass-card rounded-panel p-8 space-y-4">
+          <div className="w-16 h-16 rounded-2xl bg-warning/15 text-warning flex items-center justify-center mx-auto shadow-sm">
             <Lock className="w-8 h-8" />
           </div>
           <div className="space-y-1">
-            <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200 px-3 py-0.5 rounded-full">
+            <span className="text-[10px] font-semibold bg-warning/10 text-warning border border-warning/25 px-3 py-0.5 rounded-full">
               Manager Appointment Required
             </span>
-            <h1 className="text-xl font-bold text-slate-900 pt-2">
+            <h1 className="text-xl font-semibold text-ink pt-2">
               Practice Sandbox Restricted
             </h1>
           </div>
-          <p className="text-xs text-slate-600 leading-relaxed">
+          <p className="text-xs text-body leading-relaxed">
             Candidate practice challenges and live test rooms are only accessible once a hiring manager or interviewer appoints a video interview session for your profile. Please check back after your interview has been scheduled.
           </p>
           <div className="pt-2">
@@ -629,24 +616,24 @@ export function solve(input) {
   }
 
   return (
-    <div className="space-y-6 flex-grow flex flex-col max-w-5xl mx-auto w-full p-4 sm:p-6 lg:p-8 text-left font-sans text-slate-900 pb-16">
+    <div className="space-y-6 flex-grow flex flex-col max-w-5xl mx-auto w-full p-4 sm:p-6 lg:p-8 text-left font-sans text-ink pb-16">
       
       {/* Top Banner */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-xs space-y-4">
+      <div className="glass-card rounded-panel p-6 sm:p-7 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center space-x-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 px-2.5 py-0.5 rounded-md border border-blue-200 flex items-center space-x-1">
-                <Sparkles className="w-3 h-3 text-blue-600" />
+              <span className="text-[10px] font-semibold bg-tint-strong text-brand-deep px-2.5 py-0.5 rounded-md border border-brand/20 flex items-center space-x-1">
+                <Sparkles className="w-3 h-3 text-brand" />
                 <span>Interactive Practice Sandbox</span>
               </span>
-              <span className="text-slate-300">•</span>
-              <span className="text-xs text-slate-500 font-medium">100% Private & Ungraded</span>
+              <span className="text-muted">•</span>
+              <span className="text-xs text-muted font-medium">100% Private & Ungraded</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
               Candidate Practice Sandbox
             </h1>
-            <p className="text-xs sm:text-sm text-slate-500 max-w-2xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-muted max-w-2xl leading-relaxed">
               Calibrate your coding speed, articulate your thought process out loud, and execute test cases before your official assessment. Choose an industry-standard template or author your own custom challenge.
             </p>
           </div>
@@ -664,7 +651,7 @@ export function solve(input) {
         </div>
 
         {/* Mode Selector Tabs */}
-        <div className="flex items-center space-x-1 border-t border-slate-100 pt-4 overflow-x-auto">
+        <div className="flex items-center space-x-1 border-t border-line pt-4 overflow-x-auto">
           {[
             { id: 'templates', label: `Ready-made Templates (${READYMADE_TEMPLATES.length})`, icon: BookOpen },
             { id: 'create', label: 'Create Custom Question', icon: Plus },
@@ -677,8 +664,8 @@ export function solve(input) {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center space-x-2 px-4 py-2 text-xs font-semibold rounded-lg transition-colors shrink-0 ${
                   activeTab === tab.id
-                    ? 'bg-blue-600 text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                    ? 'bg-brand text-white '
+                    : 'text-body hover:text-ink hover:bg-tint'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -693,7 +680,7 @@ export function solve(input) {
       {activeTab === 'templates' && (
         <div className="space-y-4">
           {/* Search & Track Filters */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-3 border border-slate-200 rounded-xl shadow-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white/75 p-3 border border-line rounded-xl">
             <div className="flex flex-wrap items-center gap-1.5">
               {['ALL', 'Frontend', 'Backend', 'Algorithms', 'Distributed Systems'].map((track) => (
                 <button
@@ -701,8 +688,8 @@ export function solve(input) {
                   onClick={() => setSelectedTrack(track)}
                   className={`px-3 py-1 rounded-md text-xs font-medium transition-colors ${
                     selectedTrack === track
-                      ? 'bg-slate-900 text-white font-semibold'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                      ? 'bg-brand font-semibold text-white'
+                      : 'bg-tint text-body hover:bg-line'
                   }`}
                 >
                   {track}
@@ -711,13 +698,13 @@ export function solve(input) {
             </div>
 
             <div className="relative w-full sm:w-64">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-muted absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search templates, tags, algorithms..."
-                className="w-full bg-slate-50 border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-blue-600"
+                className="w-full bg-rail/60 border border-line rounded-lg pl-8 pr-3 py-1.5 text-xs text-ink focus:outline-none focus:border-brand"
               />
             </div>
           </div>
@@ -727,54 +714,54 @@ export function solve(input) {
             {filteredTemplates.map((template) => (
               <div
                 key={template.id}
-                className="bg-white border border-slate-200 rounded-xl p-5 hover:border-slate-300 transition-shadow shadow-xs flex flex-col justify-between space-y-4 text-left group"
+                className="glass-card rounded-card p-5 hover:border-line transition-shadow flex flex-col justify-between space-y-4 text-left group"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded uppercase tracking-wider">
+                    <span className="text-[10px] font-semibold text-brand-deep bg-tint-strong border border-brand/20 px-2 py-0.5 rounded">
                       {template.track}
                     </span>
 
-                    <div className="flex items-center space-x-2 text-[11px] text-slate-500 font-medium">
+                    <div className="flex items-center space-x-2 text-[11px] text-muted font-medium">
                       <span className="flex items-center space-x-1">
-                        <Clock className="w-3 h-3 text-slate-400" />
+                        <Clock className="w-3 h-3 text-muted" />
                         <span>{template.duration}m</span>
                       </span>
                       <span>•</span>
                       <span className={
                         template.difficulty === 'Senior' || template.difficulty === 'Staff'
-                          ? 'text-purple-700 font-bold'
+                          ? 'font-semibold text-brand-deep'
                           : template.difficulty === 'Intermediate'
-                          ? 'text-blue-700 font-semibold'
-                          : 'text-emerald-700 font-semibold'
+                          ? 'text-brand-deep font-semibold'
+                          : 'text-success font-semibold'
                       }>
                         {template.difficulty}
                       </span>
                     </div>
                   </div>
 
-                  <h3 className="text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors leading-snug">
+                  <h3 className="text-base font-semibold text-ink group-hover:text-brand transition-colors leading-snug">
                     {template.title}
                   </h3>
 
-                  <p className="text-xs text-slate-500 leading-relaxed line-clamp-3">
+                  <p className="text-xs text-muted leading-relaxed line-clamp-3">
                     {template.description}
                   </p>
 
                   {/* Tags */}
                   <div className="flex flex-wrap gap-1 pt-1">
                     {template.tags.map((t) => (
-                      <span key={t} className="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-medium">
+                      <span key={t} className="text-[10px] bg-tint text-body px-2 py-0.5 rounded font-medium">
                         #{t}
                       </span>
                     ))}
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                <div className="pt-3 border-t border-line flex items-center justify-between gap-2">
                   <button
                     onClick={() => setPreviewTemplate(template)}
-                    className="text-xs text-slate-600 hover:text-slate-900 font-semibold inline-flex items-center space-x-1"
+                    className="text-xs text-body hover:text-ink font-semibold inline-flex items-center space-x-1"
                   >
                     <span>View Problem Spec</span>
                   </button>
@@ -797,18 +784,18 @@ export function solve(input) {
 
       {/* TAB 2: CANDIDATE CREATE CUSTOM QUESTION */}
       {activeTab === 'create' && (
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-xs space-y-6">
+        <div className="glass-card rounded-panel p-6 sm:p-7 space-y-6">
           <div className="space-y-1">
-            <h2 className="text-lg font-bold text-slate-900">Author Custom Practice Challenge</h2>
-            <p className="text-xs text-slate-500">
+            <h2 className="text-lg font-semibold text-ink">Author Custom Practice Challenge</h2>
+            <p className="text-xs text-muted">
               Create a custom problem statement, starter code, and test cases to practice exactly what you want.
             </p>
           </div>
 
           {/* Quick-Add Presets Chips */}
-          <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
-            <div className="flex items-center space-x-1.5 text-xs font-semibold text-slate-700">
-              <Lightbulb className="w-3.5 h-3.5 text-amber-500" />
+          <div className="p-4 bg-rail/60 border border-line rounded-xl space-y-2">
+            <div className="flex items-center space-x-1.5 text-xs font-semibold text-body">
+              <Lightbulb className="w-3.5 h-3.5 text-warning" />
               <span>Quick-Add Popular Interview Presets:</span>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -817,7 +804,7 @@ export function solve(input) {
                   key={pIdx}
                   type="button"
                   onClick={() => handleApplyQuickPreset(p)}
-                  className="px-3 py-1 bg-white border border-slate-200 hover:border-blue-400 hover:bg-blue-50 text-xs text-slate-700 rounded-lg transition-colors font-medium text-left"
+                  className="px-3 py-1 bg-white/75 border border-line hover:border-brand/40 hover:bg-tint-strong text-xs text-body rounded-lg transition-colors font-medium text-left"
                 >
                   + {p.title}
                 </button>
@@ -829,22 +816,22 @@ export function solve(input) {
           <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="sm:col-span-2 space-y-1">
-                <label className="text-xs font-semibold text-slate-700 block">Question Title *</label>
+                <label className="text-xs font-semibold text-body block">Question Title *</label>
                 <input
                   type="text"
                   value={customTitle}
                   onChange={(e) => setCustomTitle(e.target.value)}
                   placeholder="e.g. Implement Deep Clone Function"
-                  className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-600 font-medium"
+                  className="w-full glass-card rounded-control px-3 py-2 text-xs text-ink focus:outline-none focus:border-brand font-medium"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-slate-700 block">Category / Track</label>
+                <label className="text-xs font-semibold text-body block">Category / Track</label>
                 <select
                   value={customTrack}
                   onChange={(e) => setCustomTrack(e.target.value)}
-                  className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-600"
+                  className="w-full glass-card rounded-control px-3 py-2 text-xs text-ink focus:outline-none focus:border-brand"
                 >
                   <option value="Frontend">Frontend / React</option>
                   <option value="Backend">Backend / Node.js</option>
@@ -857,11 +844,11 @@ export function solve(input) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-slate-700 block">Difficulty</label>
+                <label className="text-xs font-semibold text-body block">Difficulty</label>
                 <select
                   value={customDifficulty}
                   onChange={(e) => setCustomDifficulty(e.target.value)}
-                  className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-600"
+                  className="w-full glass-card rounded-control px-3 py-2 text-xs text-ink focus:outline-none focus:border-brand"
                 >
                   <option value="Beginner">Beginner / Junior</option>
                   <option value="Intermediate">Intermediate / Mid-Level</option>
@@ -871,42 +858,42 @@ export function solve(input) {
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-slate-700 block">Recommended Duration (Minutes)</label>
+                <label className="text-xs font-semibold text-body block">Recommended Duration (Minutes)</label>
                 <input
                   type="number"
                   min={5}
                   max={120}
                   value={customDuration}
                   onChange={(e) => setCustomDuration(e.target.value)}
-                  className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-600"
+                  className="w-full glass-card rounded-control px-3 py-2 text-xs text-ink focus:outline-none focus:border-brand"
                 />
               </div>
             </div>
 
             {/* Problem Description */}
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-700 block">Problem Statement & Requirements</label>
+              <label className="text-xs font-semibold text-body block">Problem Statement & Requirements</label>
               <textarea
                 rows={4}
                 value={customDescription}
                 onChange={(e) => setCustomDescription(e.target.value)}
                 placeholder="Describe the task, edge case requirements, inputs, outputs, and constraints..."
-                className="w-full bg-white border border-slate-200 rounded-lg p-3 text-xs text-slate-900 focus:outline-none focus:border-blue-600 leading-relaxed font-sans"
+                className="w-full glass-card rounded-control p-3 text-xs text-ink focus:outline-none focus:border-brand leading-relaxed font-sans"
               />
             </div>
 
             {/* Starter Code Editor */}
             <div className="space-y-1">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-semibold text-slate-700">Starter Code Boilerplate</label>
-                <span className="text-[10px] text-slate-400 font-mono">JavaScript (ES6+)</span>
+                <label className="text-xs font-semibold text-body">Starter Code Boilerplate</label>
+                <span className="text-[10px] text-muted font-mono">JavaScript (ES6+)</span>
               </div>
-              <div className="border border-slate-800 rounded-xl overflow-hidden bg-slate-950">
+              <div className="overflow-hidden rounded-control border border-line bg-white/70">
                 <textarea
                   rows={8}
                   value={customStarterCode}
                   onChange={(e) => setCustomStarterCode(e.target.value)}
-                  className="w-full bg-slate-950 text-slate-200 font-mono text-xs p-4 focus:outline-none leading-relaxed resize-y"
+                  className="w-full resize-y bg-white/70 p-4 font-mono text-xs text-ink focus:outline-none leading-relaxed resize-y"
                   spellCheck="false"
                 />
               </div>
@@ -915,11 +902,11 @@ export function solve(input) {
             {/* Test Cases Builder */}
             <div className="space-y-2 pt-2">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-semibold text-slate-700">Automated Sandbox Test Cases</label>
+                <label className="text-xs font-semibold text-body">Automated Sandbox Test Cases</label>
                 <button
                   type="button"
                   onClick={handleAddTestCase}
-                  className="text-xs font-semibold text-blue-600 hover:text-blue-700 inline-flex items-center space-x-1"
+                  className="text-xs font-semibold text-brand hover:text-brand-deep inline-flex items-center space-x-1"
                 >
                   <Plus className="w-3 h-3" />
                   <span>Add Test Case</span>
@@ -928,16 +915,16 @@ export function solve(input) {
 
               <div className="space-y-2">
                 {customTestCases.map((tc, idx) => (
-                  <div key={idx} className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+                  <div key={idx} className="p-3 bg-rail/60 border border-line rounded-xl space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+                      <span className="text-[10px] font-semibold text-muted">
                         Case {idx + 1}
                       </span>
                       {customTestCases.length > 1 && (
                         <button
                           type="button"
                           onClick={() => handleRemoveTestCase(idx)}
-                          className="text-slate-400 hover:text-red-600 text-xs p-1"
+                          className="text-muted hover:text-danger text-xs p-1"
                           title="Remove test case"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -951,14 +938,14 @@ export function solve(input) {
                         value={tc.input}
                         onChange={(e) => handleUpdateTestCase(idx, 'input', e.target.value)}
                         placeholder="Input invocation, e.g. solve(10)"
-                        className="bg-white border border-slate-200 rounded-md px-2.5 py-1.5 text-xs font-mono text-slate-800 focus:outline-none focus:border-blue-600"
+                        className="bg-white/75 border border-line rounded-md px-2.5 py-1.5 text-xs font-mono text-ink focus:outline-none focus:border-brand"
                       />
                       <input
                         type="text"
                         value={tc.expected}
                         onChange={(e) => handleUpdateTestCase(idx, 'expected', e.target.value)}
                         placeholder="Expected return, e.g. 10"
-                        className="bg-white border border-slate-200 rounded-md px-2.5 py-1.5 text-xs font-mono text-slate-800 focus:outline-none focus:border-blue-600"
+                        className="bg-white/75 border border-line rounded-md px-2.5 py-1.5 text-xs font-mono text-ink focus:outline-none focus:border-brand"
                       />
                     </div>
                   </div>
@@ -967,7 +954,7 @@ export function solve(input) {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-end gap-3 pt-4 border-t border-slate-100">
+            <div className="flex flex-col sm:flex-row items-center justify-end gap-3 pt-4 border-t border-line">
               <Button
                 type="button"
                 onClick={() => handleSaveCustomQuestion(false)}
@@ -996,7 +983,7 @@ export function solve(input) {
       {activeTab === 'saved' && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-slate-900">My Custom Questions ({savedQuestions.length})</h2>
+            <h2 className="text-base font-semibold text-ink">My Custom Questions ({savedQuestions.length})</h2>
             <Button
               onClick={() => setActiveTab('create')}
               variant="secondary"
@@ -1012,28 +999,28 @@ export function solve(input) {
               {savedQuestions.map((q) => (
                 <div
                   key={q.id}
-                  className="bg-white border border-slate-200 rounded-xl p-5 hover:border-slate-300 transition-shadow shadow-xs flex flex-col justify-between space-y-4"
+                  className="glass-card rounded-card p-5 hover:border-line transition-shadow flex flex-col justify-between space-y-4"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded uppercase tracking-wider">
+                      <span className="text-[10px] font-semibold text-brand-deep bg-tint-strong border border-brand/20 px-2 py-0.5 rounded">
                         {q.track || 'General'}
                       </span>
-                      <span className="text-xs text-slate-500 font-medium">
+                      <span className="text-xs text-muted font-medium">
                         {q.duration || 30} mins
                       </span>
                     </div>
 
-                    <h3 className="text-base font-bold text-slate-900">{q.title}</h3>
-                    <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+                    <h3 className="text-base font-semibold text-ink">{q.title}</h3>
+                    <p className="text-xs text-muted line-clamp-2 leading-relaxed">
                       {q.description || 'Custom candidate challenge.'}
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
+                  <div className="pt-3 border-t border-line flex items-center justify-between">
                     <button
                       onClick={() => handleDeleteSavedQuestion(q.id)}
-                      className="text-xs text-red-600 hover:text-red-700 font-medium inline-flex items-center space-x-1"
+                      className="text-xs text-danger hover:text-danger font-medium inline-flex items-center space-x-1"
                     >
                       <Trash2 className="w-3 h-3" />
                       <span>Delete</span>
@@ -1052,11 +1039,11 @@ export function solve(input) {
               ))}
             </div>
           ) : (
-            <div className="bg-white border border-slate-200 rounded-xl p-10 text-center space-y-3">
-              <Code2 className="w-8 h-8 text-slate-400 mx-auto" />
+            <div className="glass-card rounded-card p-10 text-center space-y-3">
+              <Code2 className="w-8 h-8 text-muted mx-auto" />
               <div className="space-y-1">
-                <h3 className="text-sm font-bold text-slate-800">No Custom Questions Created Yet</h3>
-                <p className="text-xs text-slate-500 max-w-sm mx-auto">
+                <h3 className="text-sm font-semibold text-ink">No Custom Questions Created Yet</h3>
+                <p className="text-xs text-muted max-w-sm mx-auto">
                   Author a custom problem or use a quick preset to tailor practice challenges to your exact stack.
                 </p>
               </div>
@@ -1085,23 +1072,23 @@ export function solve(input) {
             <div className="flex items-center space-x-2 text-xs">
               <Badge variant="primary" size="xs">{previewTemplate.track}</Badge>
               <Badge variant="secondary" size="xs">{previewTemplate.difficulty}</Badge>
-              <span className="text-slate-500 font-medium">{previewTemplate.duration} mins target</span>
+              <span className="text-muted font-medium">{previewTemplate.duration} mins target</span>
             </div>
 
-            <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 leading-relaxed font-sans whitespace-pre-wrap max-h-60 overflow-y-auto">
+            <div className="p-4 bg-rail/60 border border-line rounded-xl text-xs text-body leading-relaxed font-sans whitespace-pre-wrap max-h-60 overflow-y-auto">
               {previewTemplate.problemStatement || previewTemplate.description}
             </div>
 
             <div className="space-y-2">
-              <span className="text-xs font-semibold text-slate-700 block">Preconfigured Test Cases:</span>
+              <span className="text-xs font-semibold text-body block">Preconfigured Test Cases:</span>
               <div className="space-y-1.5">
                 {(previewTemplate.testCases || []).map((tc, idx) => (
-                  <div key={idx} className="p-2.5 bg-white border border-slate-200 rounded-lg text-xs flex items-center justify-between">
+                  <div key={idx} className="p-2.5 glass-card rounded-control text-xs flex items-center justify-between">
                     <div>
-                      <p className="font-mono text-slate-800 text-[11px]">{tc.input}</p>
-                      <p className="text-[10px] text-slate-500">{tc.note}</p>
+                      <p className="font-mono text-ink text-[11px]">{tc.input}</p>
+                      <p className="text-[10px] text-muted">{tc.note}</p>
                     </div>
-                    <span className="text-[10px] font-mono text-emerald-600 font-semibold bg-emerald-50 px-2 py-0.5 rounded">
+                    <span className="text-[10px] font-mono text-success font-semibold bg-success/10 px-2 py-0.5 rounded">
                       {tc.expected}
                     </span>
                   </div>
@@ -1109,7 +1096,7 @@ export function solve(input) {
               </div>
             </div>
 
-            <div className="flex justify-end space-x-2 pt-3 border-t border-slate-100">
+            <div className="flex justify-end space-x-2 pt-3 border-t border-line">
               <Button onClick={() => setPreviewTemplate(null)} variant="secondary" size="sm">
                 Close
               </Button>

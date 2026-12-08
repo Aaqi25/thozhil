@@ -3,9 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Check, Loader2, X, AlertTriangle, Info, AlertCircle } from 'lucide-react';
 import { useApp } from '../context/InternContext';
 
-// ==========================================
-// BUTTON
-// ==========================================
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'accent' | 'danger' | 'ghost' | 'outline';
   size?: 'sm' | 'md' | 'lg';
@@ -23,21 +20,21 @@ export const Button: React.FC<ButtonProps> = ({
   className = '',
   ...props
 }) => {
-  const baseStyle = 'relative font-semibold overflow-hidden transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-1 flex items-center justify-center gap-2 select-none rounded-md';
+  const baseStyle = 'relative font-semibold overflow-hidden transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-1 flex items-center justify-center gap-2 select-none rounded-md';
 
   const variants = {
     // Brand blue — the main CTA (matches sample "Paste Code" button)
     primary: 'bg-secondary text-white hover:bg-secondary-hover shadow-sm hover:shadow-brand-glow',
     // Outline — secondary action (matches sample "Upload File / ZIP")
-    outline: 'bg-white dark:bg-cardDark text-textPrimary-light dark:text-textPrimary-dark border border-borderLight dark:border-borderDark hover:border-secondary hover:text-secondary dark:hover:text-secondary',
+    outline: 'bg-white/75  text-textPrimary-light  border border-borderLight  hover:border-secondary hover:text-secondary ',
     // Secondary — same as outline
-    secondary: 'bg-white dark:bg-cardDark text-textPrimary-light dark:text-textPrimary-dark border border-borderLight dark:border-borderDark hover:border-secondary hover:text-secondary',
+    secondary: 'bg-white/75  text-textPrimary-light  border border-borderLight  hover:border-secondary hover:text-secondary',
     // Accent — same as primary in this theme
     accent: 'bg-secondary text-white hover:bg-secondary-hover',
     // Danger
-    danger: 'bg-danger text-white hover:bg-red-600',
+    danger: 'bg-danger text-white hover:bg-danger',
     // Ghost
-    ghost: 'bg-transparent text-textSecondary-light dark:text-textSecondary-dark hover:bg-brand-light dark:hover:bg-slate-800 border border-transparent',
+    ghost: 'bg-transparent text-textSecondary-light  hover:bg-brand-light  border border-transparent',
   };
 
   const sizes = {
@@ -91,9 +88,6 @@ export const Button: React.FC<ButtonProps> = ({
   );
 };
 
-// ==========================================
-// CARD — white surface, soft shadow, rounded-lg
-// ==========================================
 interface CardProps {
   children: React.ReactNode;
   className?: string;
@@ -111,11 +105,11 @@ export const Card: React.FC<CardProps> = ({
     <div
       onClick={onClick}
       className={`
-        bg-white dark:bg-cardDark
-        border border-borderLight dark:border-borderDark
+        bg-white/75 
+        border border-borderLight 
         rounded-xl
         shadow-card
-        transition-all duration-150
+        transition-colors duration-150
         p-6
         ${onClick ? 'cursor-pointer hover:shadow-card-hover hover:border-secondary/30' : hoverGlow ? 'hover:shadow-card-hover' : ''}
         ${className}
@@ -126,9 +120,6 @@ export const Card: React.FC<CardProps> = ({
   );
 };
 
-// ==========================================
-// FLOATING INPUT
-// ==========================================
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label: string;
   error?: string;
@@ -155,10 +146,10 @@ export const Input: React.FC<InputProps> = ({ label, error, className = '', ...p
           if (props.onChange) props.onChange(e);
         }}
         className={`
-          w-full px-3 pt-5 pb-1.5 text-sm bg-white dark:bg-bgDark
-          text-textPrimary-light dark:text-textPrimary-dark
-          border ${error ? 'border-danger' : 'border-borderLight dark:border-borderDark'}
-          rounded-md transition-all duration-150 shadow-sm
+          w-full px-3 pt-5 pb-1.5 text-sm bg-white/75 
+          text-textPrimary-light 
+          border ${error ? 'border-danger' : 'border-borderLight '}
+          rounded-md transition-colors duration-150 shadow-sm
           ${className}
         `}
         {...props}
@@ -166,8 +157,8 @@ export const Input: React.FC<InputProps> = ({ label, error, className = '', ...p
       />
       <label
         className={`
-          absolute left-3 top-1/2 -translate-y-1/2 text-sm text-textSecondary-light dark:text-textSecondary-dark
-          pointer-events-none transition-all duration-150 origin-left
+          absolute left-3 top-1/2 -translate-y-1/2 text-sm text-textSecondary-light 
+          pointer-events-none transition-colors duration-150 origin-left
           ${(isFocused || hasValue) ? 'scale-75 -translate-y-[15px] text-secondary' : ''}
         `}
       >
@@ -190,9 +181,6 @@ export const Input: React.FC<InputProps> = ({ label, error, className = '', ...p
   );
 };
 
-// ==========================================
-// FLOATING TEXTAREA
-// ==========================================
 interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
   label: string;
   error?: string;
@@ -219,10 +207,10 @@ export const Textarea: React.FC<TextareaProps> = ({ label, error, className = ''
           if (props.onChange) props.onChange(e);
         }}
         className={`
-          w-full px-3 pt-5 pb-2 text-sm bg-white dark:bg-bgDark
-          text-textPrimary-light dark:text-textPrimary-dark
-          border ${error ? 'border-danger' : 'border-borderLight dark:border-borderDark'}
-          rounded-md transition-all duration-150 resize-y min-h-[120px] shadow-sm
+          w-full px-3 pt-5 pb-2 text-sm bg-white/75 
+          text-textPrimary-light 
+          border ${error ? 'border-danger' : 'border-borderLight '}
+          rounded-md transition-colors duration-150 resize-y min-h-[120px] shadow-sm
           ${className}
         `}
         {...props}
@@ -230,8 +218,8 @@ export const Textarea: React.FC<TextareaProps> = ({ label, error, className = ''
       />
       <label
         className={`
-          absolute left-3 top-4 text-sm text-textSecondary-light dark:text-textSecondary-dark
-          pointer-events-none transition-all duration-150 origin-left
+          absolute left-3 top-4 text-sm text-textSecondary-light 
+          pointer-events-none transition-colors duration-150 origin-left
           ${(isFocused || hasValue) ? 'scale-75 -translate-y-[10px] text-secondary' : ''}
         `}
       >
@@ -254,18 +242,12 @@ export const Textarea: React.FC<TextareaProps> = ({ label, error, className = ''
   );
 };
 
-// ==========================================
-// SKELETON
-// ==========================================
 export const SkeletonLoader: React.FC<{ className?: string }> = ({ className = '' }) => {
   return (
     <div className={`shimmer-glow rounded-md ${className}`} style={{ minHeight: '1em' }} />
   );
 };
 
-// ==========================================
-// PROGRESS RING
-// ==========================================
 interface ProgressRingProps {
   radius: number;
   stroke: number;
@@ -279,7 +261,7 @@ export const ProgressRing: React.FC<ProgressRingProps> = ({
   stroke,
   progress,
   colorClass = 'stroke-secondary',
-  ringColorClass = 'stroke-slate-100 dark:stroke-slate-700'
+  ringColorClass = 'stroke-line '
 }) => {
   const normalizedRadius = radius - stroke * 2;
   const circumference = normalizedRadius * 2 * Math.PI;
@@ -310,9 +292,6 @@ export const ProgressRing: React.FC<ProgressRingProps> = ({
   );
 };
 
-// ==========================================
-// TOAST CONTAINER
-// ==========================================
 export const ToastContainer: React.FC = () => {
   const { toasts, removeToast } = useApp();
 
@@ -342,19 +321,19 @@ export const ToastContainer: React.FC = () => {
             transition={{ duration: 0.18 }}
             className={`
               pointer-events-auto px-4 py-3 flex gap-3 items-start rounded-lg
-              bg-white dark:bg-cardDark
-              border border-borderLight dark:border-borderDark
+              bg-white/75 
+              border border-borderLight 
               border-l-4 ${accents[toast.type]}
               shadow-dropdown
             `}
           >
             <div className="mt-0.5">{icons[toast.type]}</div>
-            <div className="flex-1 text-sm font-medium text-textPrimary-light dark:text-textPrimary-dark">
+            <div className="flex-1 text-sm font-medium text-textPrimary-light">
               {toast.message}
             </div>
             <button
               onClick={() => removeToast(toast.id)}
-              className="text-textSecondary-light dark:text-textSecondary-dark hover:text-textPrimary-light dark:hover:text-textPrimary-dark transition-colors"
+              className="text-textSecondary-light hover:text-textPrimary-light transition-colors"
             >
               <X size={14} />
             </button>

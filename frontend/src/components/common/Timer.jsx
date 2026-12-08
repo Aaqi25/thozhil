@@ -38,9 +38,9 @@ export const Timer = ({
   };
 
   const getColorClass = () => {
-    if (secondsLeft <= dangerThreshold) return 'text-brandDanger bg-red-50 border-brandDanger/30 animate-pulse';
-    if (secondsLeft <= warningThreshold) return 'text-brandWarning bg-amber-50 border-brandWarning/30';
-    return 'text-primary bg-blue-50 border-primary/20';
+    if (secondsLeft <= dangerThreshold) return 'text-brandDanger bg-danger/10 border-brandDanger/30';
+    if (secondsLeft <= warningThreshold) return 'text-brandWarning bg-warning/10 border-brandWarning/30';
+    return 'text-primary bg-tint-strong border-primary/20';
   };
 
   return (

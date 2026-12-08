@@ -107,11 +107,11 @@ export const VoiceLabModal = ({ isOpen, onClose }) => {
         </p>
 
         {/* Section 1: Speech to Text (STT) */}
-        <div className="p-4 bg-gray-50 border border-brandBorder rounded-xl space-y-4">
+        <div className="p-4 bg-rail/60 border border-brandBorder rounded-xl space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
               <Mic className="w-4 h-4 text-primary" />
-              <h4 className="text-xs font-bold uppercase tracking-wider text-brandHeading">1. Speech-to-Text (Sarvam STT)</h4>
+              <h4 className="text-xs font-semibold text-brandHeading">1. Speech-to-Text (Sarvam STT)</h4>
             </div>
             {sttProvider && <Badge variant="primary">{sttProvider}</Badge>}
           </div>
@@ -133,14 +133,13 @@ export const VoiceLabModal = ({ isOpen, onClose }) => {
                 size="sm"
                 onClick={stopRecording}
                 icon={Square}
-                className="animate-pulse"
               >
                 Stop Recording
               </Button>
             )}
 
             {isRecording && (
-              <span className="text-xs font-semibold text-brandDanger flex items-center space-x-1.5 animate-pulse">
+              <span className="text-xs font-semibold text-brandDanger flex items-center space-x-1.5">
                 <span className="w-2 h-2 rounded-full bg-brandDanger inline-block"></span>
                 <span>Listening to microphone...</span>
               </span>
@@ -155,7 +154,7 @@ export const VoiceLabModal = ({ isOpen, onClose }) => {
           </div>
 
           {sttError && (
-            <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-xs text-brandDanger flex items-center space-x-2">
+            <div className="p-3 bg-danger/10 border border-danger/25 rounded-lg text-xs text-brandDanger flex items-center space-x-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{sttError}</span>
             </div>
@@ -163,8 +162,8 @@ export const VoiceLabModal = ({ isOpen, onClose }) => {
 
           {transcript && (
             <div className="space-y-1.5">
-              <span className="text-[10px] uppercase font-bold tracking-wider text-brandBody">Transcribed Result:</span>
-              <div className="p-3.5 bg-white border border-brandBorder rounded-lg text-xs text-brandHeading font-mono leading-relaxed">
+              <span className="text-[10px] font-semibold text-brandBody">Transcribed Result:</span>
+              <div className="p-3.5 bg-white/75 border border-brandBorder rounded-lg text-xs text-brandHeading font-mono leading-relaxed">
                 "{transcript}"
               </div>
             </div>
@@ -172,14 +171,14 @@ export const VoiceLabModal = ({ isOpen, onClose }) => {
         </div>
 
         {/* Section 2: Text to Speech (TTS) */}
-        <div className="p-4 bg-gray-50 border border-brandBorder rounded-xl space-y-4">
+        <div className="p-4 bg-rail/60 border border-brandBorder rounded-xl space-y-4">
           <div className="flex items-center space-x-2">
             <Volume2 className="w-4 h-4 text-primary" />
-            <h4 className="text-xs font-bold uppercase tracking-wider text-brandHeading">2. Text-to-Speech (Sarvam TTS)</h4>
+            <h4 className="text-xs font-semibold text-brandHeading">2. Text-to-Speech (Sarvam TTS)</h4>
           </div>
 
           <div className="space-y-2">
-            <label className="text-[10px] uppercase font-bold tracking-wider text-brandBody block">Text to Speak</label>
+            <label className="text-[10px] font-semibold text-brandBody block">Text to Speak</label>
             <textarea
               value={ttsText}
               onChange={(e) => setTtsText(e.target.value)}
@@ -195,7 +194,7 @@ export const VoiceLabModal = ({ isOpen, onClose }) => {
               <select
                 value={speaker}
                 onChange={(e) => setSpeaker(e.target.value)}
-                className="text-xs border border-brandBorder rounded-lg px-2.5 py-1 bg-white outline-none"
+                className="text-xs border border-brandBorder rounded-lg px-2.5 py-1 bg-white/75 outline-none"
               >
                 <option value="meera">Meera (Female)</option>
                 <option value="pavithra">Pavithra (Female)</option>
@@ -217,7 +216,7 @@ export const VoiceLabModal = ({ isOpen, onClose }) => {
           </div>
 
           {ttsError && (
-            <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-xs text-brandDanger flex items-center space-x-2">
+            <div className="p-3 bg-danger/10 border border-danger/25 rounded-lg text-xs text-brandDanger flex items-center space-x-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{ttsError}</span>
             </div>

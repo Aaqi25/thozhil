@@ -1,79 +1,107 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { motion, LayoutGroup } from 'framer-motion';
 import { Button } from '../ui/Button';
 import BrandLogo from '../BrandLogo';
+import { ServicesDropdown } from '../navigation/ModelsDropdown';
+import { AnimatedEmoji } from '../motion/AnimatedEmoji';
+
+const LANDING_NAV = [
+  { id: 'jobs', label: 'Job portal', to: '/job-portal', emoji: 'jobs' },
+  { id: 'candidate', label: 'Candidate', to: '/candidate', emoji: 'wave' },
+  { id: 'employer', label: 'Employer', to: '/recruiter', emoji: 'briefcase' },
+  { id: 'analytics', label: 'Analytics', to: '/recruiter/analytics', emoji: 'target' },
+];
 
 export const LandingLayout = ({ children }) => {
   const navigate = useNavigate();
+  const [hoveredNav, setHoveredNav] = useState(null);
 
   return (
-    <div className="min-h-screen bg-thozhil-background flex flex-col font-sans text-slate-900 selection:bg-thozhil-soft selection:text-thozhil-ink">
-      
-      {/* Top Navbar */}
-      <header className="sticky top-0 z-50 flex min-h-16 flex-wrap items-center justify-between gap-3 border-b border-thozhil-border bg-white px-4 py-3 shadow-xs sm:px-6 md:px-12">
-        <Link to="/" className="flex items-center space-x-2.5 group">
-          <BrandLogo imageClassName="h-8 w-auto max-w-[190px]" caption="Unified platform" className="gap-3" />
-        </Link>
-
-        {/* Center menu navigation links */}
-        <nav className="hidden md:flex items-center space-x-6 text-xs font-semibold text-slate-600">
-          <Link to="/job-portal" className="hover:text-thozhil transition-colors">
-            Jobs & internships
-          </Link>
-          <Link to="/candidate" className="hover:text-thozhil transition-colors">
-            Candidate Assessment
-          </Link>
-          <Link to="/recruiter" className="hover:text-thozhil transition-colors">
-            Employer Workspace
-          </Link>
-          <Link to="/recruiter/analytics" className="hover:text-thozhil transition-colors">
-            Analytics
-          </Link>
-        </nav>
-
-        {/* Dual Direct Portal Access Controls & Sign in */}
-        <div className="flex items-center space-x-2.5">
-          <Link
-            to="/login"
-            className="text-xs font-semibold text-slate-600 hover:text-slate-900 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition-colors hidden sm:inline-block"
-          >
-            Sign in
-          </Link>
-          <Button 
-            onClick={() => navigate('/candidate')} 
-            variant="outline" 
-            size="sm"
-          >
-            Candidate Portal
-          </Button>
-          <Button 
-            onClick={() => navigate('/recruiter')} 
-            variant="primary"
-            size="sm"
-          >
-            Employer Portal
-          </Button>
-        </div>
-      </header>
-
-      {/* Main Page Container */}
-      <main className="flex-grow">
-        {children}
-      </main>
-
-      {/* Modern Clean Footer */}
-      <footer className="border-t border-thozhil-border bg-white px-6 py-8 text-center text-xs text-slate-500 select-none md:px-12">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-3">
-            <BrandLogo imageClassName="h-7 w-auto max-w-[160px]" caption="Jobs, recruitment & assessment" className="gap-3" />
-            <span className="hidden text-slate-400 sm:inline">|</span>
-            <span>One THOZHIL platform for opportunity and assessment</span>
+    <div className="flex min-h-screen flex-col font-sans text-ink relative z-10">
+      <LayoutGroup id="landing-topbar">
+        <header
+          onMouseLeave={() => setHoveredNav(null)}
+          className="glass-topbar sticky top-0 z-50 flex min-h-16 flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:px-6 md:px-8"
+        >
+          <div className="flex items-center gap-2 sm:gap-4">
+            <Link to="/" className="flex items-center gap-2.5 shrink-0">
+              <BrandLogo imageClassName="h-8 w-auto max-w-[160px]" className="gap-2" />
+            </Link>
+            <ServicesDropdown
+              compact
+              navHovered={(hoveredNav || 'services') === 'services'}
+              navLayoutId="landing-topbar-pill"
+              onNavHover={() => setHoveredNav('services')}
+            />
           </div>
-          <div className="flex space-x-6 text-xs font-medium">
-            <Link to="/job-portal" className="text-slate-600 hover:text-thozhil transition-colors">Job Portal</Link>
-            <Link to="/candidate" className="text-slate-600 hover:text-thozhil transition-colors">Candidate Hub</Link>
-            <Link to="/recruiter" className="text-slate-600 hover:text-thozhil transition-colors">Employer Hub</Link>
-            <Link to="/login" className="text-slate-600 hover:text-thozhil transition-colors">Sign in</Link>
+
+          <nav className="hidden items-center gap-1 lg:flex">
+            {LANDING_NAV.map((item) => {
+              const activePill = hoveredNav || 'services';
+              const isHovered = activePill === item.id;
+              return (
+                <Link
+                  key={item.id}
+                  to={item.to}
+                  onMouseEnter={() => setHoveredNav(item.id)}
+                  className="relative inline-flex items-center rounded-control px-3 py-1.5 text-sm font-medium text-body transition-colors duration-120 hover:text-ink"
+                >
+                  {isHovered && (
+                    <motion.span
+                      layoutId="landing-topbar-pill"
+                      transition={{ type: 'spring', stiffness: 460, damping: 32, mass: 0.45 }}
+                      className="glass-pill absolute inset-0 z-0 rounded-control pointer-events-none"
+                    />
+                  )}
+                  <span className="relative z-10 inline-flex items-center gap-1.5">
+                    <AnimatedEmoji name={item.emoji} size={15} className="text-brand" active={isHovered} />
+                    <span>{item.label}</span>
+                  </span>
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <Link
+              to="/login"
+              onMouseEnter={() => setHoveredNav('signin')}
+              className="hidden relative rounded-control px-2.5 py-1.5 text-sm font-medium text-body transition-colors hover:text-ink sm:inline-block"
+            >
+              {(hoveredNav || 'services') === 'signin' && (
+                <motion.span
+                  layoutId="landing-topbar-pill"
+                  transition={{ type: 'spring', stiffness: 460, damping: 32, mass: 0.45 }}
+                  className="glass-pill absolute inset-0 z-0 rounded-control pointer-events-none"
+                />
+              )}
+              <span className="relative z-10">Sign in</span>
+            </Link>
+            <Button onClick={() => navigate('/candidate')} variant="outline" size="sm">
+              Candidate
+            </Button>
+            <Button onClick={() => navigate('/recruiter')} variant="primary" size="sm">
+              Employer
+            </Button>
+          </div>
+        </header>
+      </LayoutGroup>
+
+      <main className="flex-grow">{children}</main>
+
+      <footer className="glass border-t border-white/75 px-6 py-8 text-center text-xs text-muted select-none md:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 md:flex-row">
+          <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-3">
+            <BrandLogo imageClassName="h-7 w-auto max-w-[160px]" caption="Jobs, recruitment and assessment" className="gap-3" />
+            <span className="hidden text-line sm:inline">|</span>
+            <span>One platform for opportunity and assessment</span>
+          </div>
+          <div className="flex gap-5 font-medium">
+            <Link to="/job-portal" className="text-body transition-colors hover:text-brand-deep">Job portal</Link>
+            <Link to="/candidate" className="text-body transition-colors hover:text-brand-deep">Candidate hub</Link>
+            <Link to="/recruiter" className="text-body transition-colors hover:text-brand-deep">Employer hub</Link>
+            <Link to="/login" className="text-body transition-colors hover:text-brand-deep">Sign in</Link>
           </div>
         </div>
       </footer>

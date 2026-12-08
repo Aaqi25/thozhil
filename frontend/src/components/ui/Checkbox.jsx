@@ -1,37 +1,35 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useId } from 'react';
 
-export const Checkbox = forwardRef(({
-  label,
-  error,
-  className = '',
-  id,
-  ...props
-}, ref) => {
-  const checkboxId = id || `checkbox-${Math.random().toString(36).substring(2, 5)}`;
-  
+export const Checkbox = forwardRef(({ label, error, className = '', id, ...props }, ref) => {
+  const generatedId = useId();
+  const checkboxId = id || `checkbox-${generatedId}`;
+
   return (
-    <div className={`flex flex-col space-y-1 ${className}`}>
-      <div className="flex items-start space-x-2.5">
+    <div className={`flex flex-col gap-1 ${className}`}>
+      <div className="flex items-start gap-2.5">
         <input
           ref={ref}
           type="checkbox"
           id={checkboxId}
-          className="h-4.5 w-4.5 rounded border-brandBorder text-primary focus:ring-primary/20 focus:ring-offset-0 focus:outline-none transition-all duration-200 mt-0.5 cursor-pointer accent-primary"
+          className="mt-0.5 h-4 w-4 cursor-pointer rounded border-line accent-brand focus:outline-none focus:ring-2 focus:ring-brand/25 focus:ring-offset-0"
           {...props}
         />
         {label && (
-          <label htmlFor={checkboxId} className="text-sm font-medium text-brandHeading cursor-pointer select-none leading-tight">
+          <label
+            htmlFor={checkboxId}
+            className="cursor-pointer select-none text-sm font-medium leading-tight text-ink"
+          >
             {label}
           </label>
         )}
       </div>
       {error && (
-        <span className="text-xs text-brandDanger font-medium flex items-center pl-7">
-          {error.message || error}
-        </span>
+        <span className="pl-7 text-xs font-medium text-danger">{error.message || error}</span>
       )}
     </div>
   );
 });
 
 Checkbox.displayName = 'Checkbox';
+
+export default Checkbox;

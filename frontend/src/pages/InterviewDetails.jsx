@@ -1,16 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import {
   Copy,
   Check,
   UserPlus,
   ArrowLeft,
-  Share2,
-  Users,
-  BookOpen,
-  Clock,
-  ShieldCheck,
   Pencil,
   Video
 } from 'lucide-react';
@@ -116,12 +111,12 @@ export const InterviewDetails = () => {
   const questions = interview.questions || [];
 
   return (
-    <div className="space-y-6 flex-1 flex flex-col text-left font-sans text-slate-900">
+    <div className="space-y-6 flex-1 flex flex-col text-left font-sans text-ink">
       {/* Top Header & Breadcrumb */}
-      <div className="space-y-3 pb-2 border-b border-slate-200">
+      <div className="space-y-3 pb-2 border-b border-line">
         <button
           onClick={() => navigate('/recruiter/interviews')}
-          className="inline-flex items-center text-xs font-medium text-slate-500 hover:text-slate-900 space-x-1"
+          className="inline-flex items-center text-xs font-medium text-muted hover:text-ink space-x-1"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Assessments</span>
@@ -130,14 +125,14 @@ export const InterviewDetails = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-2.5">
-              <h1 className="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">
+              <h1 className="text-xl md:text-2xl font-semibold text-ink tracking-tight">
                 {interview.title || interview.jobRole}
               </h1>
               <Badge variant={interview.status === 'Active' || !interview.status ? 'success' : 'secondary'} size="xs">
                 {interview.status || 'Active'}
               </Badge>
             </div>
-            <div className="flex items-center space-x-2 text-xs text-slate-500 mt-1">
+            <div className="flex items-center space-x-2 text-xs text-muted mt-1">
               <span>{interview.department || 'Engineering'}</span>
               <span>•</span>
               <span>{interview.duration || 30} mins</span>
@@ -176,17 +171,17 @@ export const InterviewDetails = () => {
       </div>
 
       {/* Shareable Link Box */}
-      <div className="bg-slate-50 rounded-xl p-4 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-rail/60 rounded-xl p-4 border border-line flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="space-y-0.5">
-          <span className="text-xs font-semibold text-slate-800">Shareable Assessment Link</span>
-          <p className="text-[11px] text-slate-500">Candidates can access this specific evaluation directly with this URL.</p>
+          <span className="text-xs font-semibold text-ink">Shareable Assessment Link</span>
+          <p className="text-[11px] text-muted">Candidates can access this specific evaluation directly with this URL.</p>
         </div>
         <div className="flex items-center space-x-2">
           <input
             type="text"
             readOnly
             value={candidateInviteLink}
-            className="bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-700 w-64 truncate select-all focus:outline-none focus:border-blue-600 shadow-xs"
+            className="glass-card rounded-control px-3 py-1.5 text-xs text-body w-64 truncate select-all focus:outline-none focus:border-brand"
           />
           <Button onClick={handleCopyLink} size="xs" variant="secondary">
             {copied ? 'Copied' : 'Copy'}
@@ -197,17 +192,17 @@ export const InterviewDetails = () => {
       {/* Main Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left: Candidate Roster for this opening */}
-        <div className="lg:col-span-7 bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden flex flex-col">
-          <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+        <div className="lg:col-span-7 bg-white/75 rounded-xl border border-line overflow-hidden flex flex-col">
+          <div className="px-5 py-3.5 border-b border-line flex items-center justify-between bg-rail/60">
             <div>
-              <h2 className="text-xs font-bold uppercase tracking-wider text-slate-700">Assigned Candidates</h2>
-              <span className="text-[11px] text-slate-400">{interviewCandidates.length} total applicant records</span>
+              <h2 className="text-xs font-semibold text-body">Assigned Candidates</h2>
+              <span className="text-[11px] text-muted">{interviewCandidates.length} total applicant records</span>
             </div>
           </div>
 
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-line">
             {interviewCandidates.length === 0 ? (
-              <div className="p-8 text-center text-xs text-slate-400">
+              <div className="p-8 text-center text-xs text-muted">
                 No candidates have been assigned to this assessment yet.
               </div>
             ) : (
@@ -216,26 +211,26 @@ export const InterviewDetails = () => {
                 const isEvaluated = score !== undefined && score !== null;
 
                 return (
-                  <div key={cand.id} className="px-5 py-3.5 flex items-center justify-between hover:bg-slate-50/60 transition-colors">
+                  <div key={cand.id} className="px-5 py-3.5 flex items-center justify-between hover:bg-rail/60 transition-colors">
                     <div className="flex items-center space-x-3 min-w-0 pr-3">
                       <Avatar name={cand.name} size="sm" />
                       <div className="min-w-0">
-                        <span className="text-xs font-semibold text-slate-900 block truncate">{cand.name}</span>
-                        <span className="text-[11px] text-slate-500 block truncate">{cand.email}</span>
+                        <span className="text-xs font-semibold text-ink block truncate">{cand.name}</span>
+                        <span className="text-[11px] text-muted block truncate">{cand.email}</span>
                       </div>
                     </div>
 
                     <div className="flex items-center space-x-3 shrink-0">
                       {isEvaluated ? (
                         <div className="text-right">
-                          <span className="text-xs font-bold text-slate-900">{score}%</span>
-                          <span className="text-[10px] text-slate-400 block">{cand.recommendation || 'Evaluated'}</span>
+                          <span className="text-xs font-semibold text-ink">{score}%</span>
+                          <span className="text-[10px] text-muted block">{cand.recommendation || 'Evaluated'}</span>
                         </div>
                       ) : (
                         <div className="flex items-center space-x-1.5">
                           {(cand.recording_url || cand.recordingUrl) && (
-                            <span className="text-[10px] text-blue-700 bg-blue-50 border border-blue-200 px-1.5 py-0.5 rounded flex items-center space-x-1 font-semibold">
-                              <Video className="w-2.5 h-2.5 text-blue-600" />
+                            <span className="text-[10px] text-brand-deep bg-tint-strong border border-brand/20 px-1.5 py-0.5 rounded flex items-center space-x-1 font-semibold">
+                              <Video className="w-2.5 h-2.5 text-brand" />
                               <span>Recorded</span>
                             </span>
                           )}
@@ -275,27 +270,27 @@ export const InterviewDetails = () => {
         </div>
 
         {/* Right: Configured Questions List */}
-        <div className="lg:col-span-5 bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden flex flex-col">
-          <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+        <div className="lg:col-span-5 bg-white/75 rounded-xl border border-line overflow-hidden flex flex-col">
+          <div className="px-5 py-3.5 border-b border-line flex items-center justify-between bg-rail/60">
             <div>
-              <h2 className="text-xs font-bold uppercase tracking-wider text-slate-700">Configured Questions</h2>
-              <span className="text-[11px] text-slate-400">{questions.length} total questions</span>
+              <h2 className="text-xs font-semibold text-body">Configured Questions</h2>
+              <span className="text-[11px] text-muted">{questions.length} total questions</span>
             </div>
           </div>
 
-          <div className="divide-y divide-slate-100 max-h-96 overflow-y-auto">
+          <div className="divide-y divide-line max-h-96 overflow-y-auto">
             {questions.length === 0 ? (
-              <div className="p-8 text-center text-xs text-slate-400">
+              <div className="p-8 text-center text-xs text-muted">
                 No questions configured for this assessment.
               </div>
             ) : (
               questions.map((q, idx) => (
-                <div key={q.id || idx} className="p-4 space-y-1.5 hover:bg-slate-50/60 transition-colors">
+                <div key={q.id || idx} className="p-4 space-y-1.5 hover:bg-rail/60 transition-colors">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold text-slate-400">Question {idx + 1}</span>
+                    <span className="text-[10px] font-semibold text-muted">Question {idx + 1}</span>
                     <Badge variant="secondary" size="xs">{q.category || 'Technical'}</Badge>
                   </div>
-                  <p className="text-xs text-slate-900 font-medium leading-relaxed">{q.text}</p>
+                  <p className="text-xs text-ink font-medium leading-relaxed">{q.text}</p>
                 </div>
               ))
             )}
@@ -312,28 +307,28 @@ export const InterviewDetails = () => {
       >
         <form onSubmit={handleSubmit(handleInviteSubmit)} className="space-y-4 text-left">
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700 block">Candidate Name</label>
+            <label className="text-xs font-semibold text-body block">Candidate Name</label>
             <input
               type="text"
               {...register('name', { required: 'Candidate name is required' })}
               placeholder="e.g. Jordan Lee"
-              className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-600"
+              className="w-full glass-card rounded-control px-3 py-2 text-xs text-ink focus:outline-none focus:border-brand"
             />
-            {errors.name && <span className="text-[11px] text-red-600 font-medium">{errors.name.message}</span>}
+            {errors.name && <span className="text-[11px] text-danger font-medium">{errors.name.message}</span>}
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700 block">Email Address</label>
+            <label className="text-xs font-semibold text-body block">Email Address</label>
             <input
               type="email"
               {...register('email', { required: 'Email is required' })}
               placeholder="jordan.lee@company.com"
-              className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-600"
+              className="w-full glass-card rounded-control px-3 py-2 text-xs text-ink focus:outline-none focus:border-brand"
             />
-            {errors.email && <span className="text-[11px] text-red-600 font-medium">{errors.email.message}</span>}
+            {errors.email && <span className="text-[11px] text-danger font-medium">{errors.email.message}</span>}
           </div>
 
-          <div className="flex items-center justify-end space-x-2 pt-3 border-t border-slate-100">
+          <div className="flex items-center justify-end space-x-2 pt-3 border-t border-line">
             <Button
               type="button"
               variant="outline"

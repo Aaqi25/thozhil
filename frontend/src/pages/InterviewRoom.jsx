@@ -518,7 +518,7 @@ export const InterviewRoom = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans select-none text-left relative overflow-hidden">
+    <div className="min-h-screen bg-rail/60 text-ink flex flex-col font-sans select-none text-left relative overflow-hidden">
       
       {/* Proctoring Shield Enforcement */}
       <ProctorShield
@@ -537,53 +537,53 @@ export const InterviewRoom = () => {
       />
 
       {/* Top Header */}
-      <header className="h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between shrink-0 shadow-xs z-20">
+      <header className="h-16 bg-white/75 border-b border-line px-6 flex items-center justify-between shrink-0 z-20">
         <div className="flex items-center space-x-3">
-          <div className="w-8 h-8 rounded-lg bg-blue-600 text-white font-bold text-xs flex items-center justify-center shadow-xs">
+          <div className="w-8 h-8 rounded-lg bg-brand text-white font-semibold text-xs flex items-center justify-center">
             IX
           </div>
           <div>
             <div className="flex items-center space-x-2">
-              <h1 className="text-xs font-bold text-slate-900">{interview.title || 'Recorded Assessment'}</h1>
+              <h1 className="text-xs font-semibold text-ink">{interview.title || 'Recorded Assessment'}</h1>
               {isTamil && (
-                <span className="bg-orange-50 text-orange-800 border border-orange-200 px-2 py-0.5 rounded-full font-semibold text-[10px] flex items-center space-x-1">
+                <span className="bg-warning/10 text-warning border border-warning/25 px-2 py-0.5 rounded-full font-semibold text-[10px] flex items-center space-x-1">
                   <span>தமிழ்</span>
-                  <span className="text-[9px] text-orange-600">({interviewLanguage.mode === 'codemix' ? 'Tamil + English' : 'Tamil'})</span>
+                  <span className="text-[9px] text-warning">({interviewLanguage.mode === 'codemix' ? 'Tamil + English' : 'Tamil'})</span>
                 </span>
               )}
             </div>
-            <span className="text-[10px] text-slate-500">Candidate: {candidate.name}</span>
+            <span className="text-[10px] text-muted">Candidate: {candidate.name}</span>
           </div>
         </div>
 
         <div className="flex items-center space-x-3 text-xs">
           {/* Progress badge */}
-          <span className="bg-slate-100 text-slate-700 border border-slate-200 px-3 py-1 rounded-full font-semibold text-xs">
+          <span className="bg-tint text-body border border-line px-3 py-1 rounded-full font-semibold text-xs">
             Question {currentQuestionIdx + 1} of {questions.length}
           </span>
 
           {/* Recording indicator with dynamic states */}
           {recordingState === RECORDING_STATES.UPLOADING && (
-            <div className="flex items-center space-x-1.5 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full text-blue-700 font-semibold text-xs">
-              <RefreshCw className="w-3 h-3 animate-spin text-blue-600" />
+            <div className="flex items-center space-x-1.5 bg-tint-strong border border-brand/20 px-3 py-1 rounded-full text-brand-deep font-semibold text-xs">
+              <RefreshCw className="w-3 h-3 animate-spin text-brand" />
               <span>Saving Video...</span>
             </div>
           )}
           {recordingState === RECORDING_STATES.UPLOADED && (
-            <div className="flex items-center space-x-1.5 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full text-emerald-700 font-semibold text-xs">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+            <div className="flex items-center space-x-1.5 bg-success/10 border border-success/25 px-3 py-1 rounded-full text-success font-semibold text-xs">
+              <CheckCircle2 className="w-3.5 h-3.5 text-success" />
               <span>Video Archived</span>
             </div>
           )}
           {recordingState === RECORDING_STATES.FAILED && (
-            <div className="flex items-center space-x-1.5 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full text-amber-700 font-semibold text-xs">
-              <AlertCircle className="w-3.5 h-3.5 text-amber-600" />
+            <div className="flex items-center space-x-1.5 bg-warning/10 border border-warning/25 px-3 py-1 rounded-full text-warning font-semibold text-xs">
+              <AlertCircle className="w-3.5 h-3.5 text-warning" />
               <span>Local Stream</span>
             </div>
           )}
           {(recordingState === RECORDING_STATES.RECORDING || recordingState === RECORDING_STATES.IDLE) && (
-            <div className="flex items-center space-x-1.5 bg-red-50 border border-red-200 px-3 py-1 rounded-full text-red-700 font-semibold text-xs">
-              <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
+            <div className="flex items-center space-x-1.5 bg-danger/10 border border-danger/25 px-3 py-1 rounded-full text-danger font-semibold text-xs">
+              <span className="w-2 h-2 rounded-full bg-danger" />
               <span>
                 REC {Math.floor(recordingDuration / 60)}:{(recordingDuration % 60).toString().padStart(2, '0')}
               </span>
@@ -591,8 +591,8 @@ export const InterviewRoom = () => {
           )}
 
           {/* Tab focus */}
-          <div className="flex items-center space-x-1 text-slate-600 bg-white border border-slate-200 px-3 py-1 rounded-full shadow-xs text-xs">
-            <Eye className="w-3.5 h-3.5 text-blue-600" />
+          <div className="flex items-center space-x-1 text-body bg-white/75 border border-line px-3 py-1 rounded-full text-xs">
+            <Eye className="w-3.5 h-3.5 text-brand" />
             <span>{tabSwitches > 0 ? `${tabSwitches} Focus Changes` : 'Screen Focused'}</span>
           </div>
         </div>
@@ -603,10 +603,10 @@ export const InterviewRoom = () => {
         
         {/* Left: Question Prompt */}
         <div className="lg:col-span-6 flex flex-col space-y-4">
-          <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-xs flex-1 flex flex-col justify-between space-y-4 relative overflow-hidden">
+          <div className="bg-white/75 rounded-xl border border-line p-6 flex-1 flex flex-col justify-between space-y-4 relative overflow-hidden">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700 px-3 py-1 rounded-full border border-slate-200">
+                <span className="text-[10px] font-semibold bg-tint text-body px-3 py-1 rounded-full border border-line">
                   {currentQuestion?.category || 'Technical Assessment'}
                 </span>
                 <Button
@@ -619,21 +619,21 @@ export const InterviewRoom = () => {
                 </Button>
               </div>
 
-              <h2 className="text-xl font-bold text-slate-900 leading-snug tracking-tight">
+              <h2 className="text-xl font-semibold text-ink leading-snug tracking-tight">
                 {currentQuestion?.text || 'Loading question prompt...'}
               </h2>
 
               {currentQuestion?.description && (
-                <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-700 leading-relaxed">
+                <div className="p-4 bg-rail/60 border border-line rounded-lg text-xs text-body leading-relaxed">
                   {currentQuestion.description}
                 </div>
               )}
             </div>
 
             {/* Camera feed thumbnail */}
-            <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div className="pt-4 border-t border-line flex items-center justify-between">
               <div className="flex items-center space-x-3">
-                <div className="w-28 h-18 bg-slate-950 rounded-lg overflow-hidden relative border border-slate-800 shadow-xs">
+                <div className="w-28 h-18 bg-ink rounded-lg overflow-hidden relative border border-line">
                   <CameraFeed 
                     cameraActive={!camOff} 
                     muted={micMuted} 
@@ -649,27 +649,27 @@ export const InterviewRoom = () => {
                   />
                   
                   <div className="absolute top-1 left-1.5 flex items-center space-x-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping" />
-                    <span className="text-[8px] font-bold text-white uppercase tracking-wider">Live</span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-danger" />
+                    <span className="text-[8px] font-semibold text-white">Live</span>
                   </div>
                 </div>
                 <div className="text-xs">
-                  <span className="font-semibold text-slate-800 block">Proctored Session</span>
-                  <span className="text-[10px] text-slate-400">Stream encrypted & monitored</span>
+                  <span className="font-semibold text-ink block">Proctored Session</span>
+                  <span className="text-[10px] text-muted">Stream encrypted & monitored</span>
                 </div>
               </div>
 
               <div className="flex items-center space-x-2">
                 <button
                   onClick={() => setMicMuted(!micMuted)}
-                  className={`p-2 rounded-lg border text-xs transition-colors ${micMuted ? 'bg-red-50 text-red-600 border-red-200' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}`}
+                  className={`p-2 rounded-lg border text-xs transition-colors ${micMuted ? 'bg-danger/10 text-danger border-danger/25' : 'bg-rail/60 text-body border-line hover:bg-tint'}`}
                   title={micMuted ? 'Unmute' : 'Mute'}
                 >
                   {micMuted ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
                 </button>
                 <button
                   onClick={() => setCamOff(!camOff)}
-                  className={`p-2 rounded-lg border text-xs transition-colors ${camOff ? 'bg-red-50 text-red-600 border-red-200' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}`}
+                  className={`p-2 rounded-lg border text-xs transition-colors ${camOff ? 'bg-danger/10 text-danger border-danger/25' : 'bg-rail/60 text-body border-line hover:bg-tint'}`}
                   title={camOff ? 'Turn on camera' : 'Turn off camera'}
                 >
                   {camOff ? <VideoOff className="w-4 h-4" /> : <Video className="w-4 h-4" />}
@@ -682,31 +682,31 @@ export const InterviewRoom = () => {
         {/* Right: Response Workspace */}
         <div className="lg:col-span-6 flex flex-col space-y-3 h-full">
           {/* Workspace Mode Switcher */}
-          <div className="bg-white border border-slate-200 rounded-xl px-4 py-2 flex items-center justify-between shadow-xs select-none shrink-0">
-            <div className="flex items-center space-x-1.5 bg-slate-100 p-1 rounded-lg border border-slate-200">
+          <div className="glass-card rounded-card px-4 py-2 flex items-center justify-between select-none shrink-0">
+            <div className="flex items-center space-x-1.5 bg-tint p-1 rounded-lg border border-line">
               <button
                 type="button"
                 onClick={() => setWorkspaceMode('editor')}
-                className={`flex items-center space-x-1.5 px-3 py-1 text-xs font-semibold rounded-md transition-all ${
+                className={`flex items-center space-x-1.5 px-3 py-1 text-xs font-semibold rounded-md transition-colors ${
                   workspaceMode === 'editor'
-                    ? 'bg-blue-600 text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
+                    ? 'bg-brand text-white '
+                    : 'text-body hover:text-ink hover:bg-line/60'
                 }`}
               >
                 <Code2 className="w-3.5 h-3.5" />
                 <span>Coding IDE Sandbox</span>
                 {isCodingQuestion && (
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 ml-1" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-success ml-1" />
                 )}
               </button>
 
               <button
                 type="button"
                 onClick={() => setWorkspaceMode('written')}
-                className={`flex items-center space-x-1.5 px-3 py-1 text-xs font-semibold rounded-md transition-all ${
+                className={`flex items-center space-x-1.5 px-3 py-1 text-xs font-semibold rounded-md transition-colors ${
                   workspaceMode === 'written'
-                    ? 'bg-blue-600 text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
+                    ? 'bg-brand text-white '
+                    : 'text-body hover:text-ink hover:bg-line/60'
                 }`}
               >
                 <Mic className="w-3.5 h-3.5" />
@@ -714,11 +714,11 @@ export const InterviewRoom = () => {
               </button>
             </div>
 
-            <div className="flex items-center space-x-2 text-[11px] text-slate-500 font-medium">
+            <div className="flex items-center space-x-2 text-[11px] text-muted font-medium">
               <span className="hidden sm:inline">
                 {workspaceMode === 'editor' ? 'Interactive Execution Engine' : 'Audio & Text Recording'}
               </span>
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              <span className="w-2 h-2 rounded-full bg-success" />
             </div>
           </div>
 
@@ -769,23 +769,23 @@ export const InterviewRoom = () => {
                 className="flex-1 min-h-[460px]"
               />
             ) : (
-              <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-xs flex-1 flex flex-col justify-between space-y-4 relative overflow-hidden">
+              <div className="bg-white/75 rounded-xl border border-line p-6 flex-1 flex flex-col justify-between space-y-4 relative overflow-hidden">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-900">Spoken / Written Response</span>
+                    <span className="text-xs font-semibold text-ink">Spoken / Written Response</span>
                     {answering ? (
-                      <div className="flex items-center space-x-2 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
-                        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                        <span className="text-xs text-emerald-700 font-semibold">Recording Voice Input</span>
+                      <div className="flex items-center space-x-2 bg-success/10 border border-success/25 px-2.5 py-1 rounded-full">
+                        <span className="w-2 h-2 rounded-full bg-success" />
+                        <span className="text-xs text-success font-semibold">Recording Voice Input</span>
                       </div>
                     ) : (
-                      <span className="text-[11px] text-slate-400">Audio input or typed notes</span>
+                      <span className="text-[11px] text-muted">Audio input or typed notes</span>
                     )}
                   </div>
 
                   {/* Audio Waveform Visualizer */}
                   <div className="w-full">
-                    <VoiceWaveform isActive={answering} className="w-full h-12 rounded-lg bg-slate-50 border border-slate-200" />
+                    <VoiceWaveform isActive={answering} className="w-full h-12 rounded-lg bg-rail/60 border border-line" />
                   </div>
 
                   <textarea
@@ -793,28 +793,28 @@ export const InterviewRoom = () => {
                     value={currentTranscriptText}
                     onChange={(e) => setCurrentTranscriptText(e.target.value)}
                     placeholder="Speak into your microphone or type your response here..."
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-4 text-xs text-slate-900 focus:outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 leading-relaxed transition-all"
+                    className="w-full bg-rail/60 border border-line rounded-lg p-4 text-xs text-ink focus:outline-none focus:bg-white/75 focus:border-brand focus:ring-2 focus:ring-brand/20 leading-relaxed transition-colors"
                   />
                   
-                  <div className="flex items-center justify-between text-[11px] text-slate-400 px-1">
+                  <div className="flex items-center justify-between text-[11px] text-muted px-1">
                     <span>{currentTranscriptText.trim() ? `${currentTranscriptText.trim().split(/\s+/).length} words` : '0 words'}</span>
                     <span>{currentTranscriptText.length} characters</span>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between pt-2 border-t border-slate-100">
+                <div className="flex items-center justify-between pt-2 border-t border-line">
                   {!answering ? (
                     <Button onClick={handleStartAnswering} size="sm" variant="secondary" icon={Mic}>
                       Start Recording Voice
                     </Button>
                   ) : (
-                    <Button onClick={() => setAnswering(false)} size="sm" variant="outline" className="text-emerald-700 border-emerald-300 bg-emerald-50">
+                    <Button onClick={() => setAnswering(false)} size="sm" variant="outline" className="text-success border-success/30 bg-success/10">
                       Finish Recording
                     </Button>
                   )}
 
-                  <span className="text-[11px] text-slate-400 flex items-center space-x-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                  <span className="text-[11px] text-muted flex items-center space-x-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-success" />
                     <span>Draft saved locally</span>
                   </span>
                 </div>
@@ -826,7 +826,7 @@ export const InterviewRoom = () => {
       </main>
 
       {/* Bottom Action Footer */}
-      <footer className="h-16 bg-white border-t border-slate-200 px-6 flex items-center justify-between shrink-0 shadow-xs z-20">
+      <footer className="h-16 bg-white/75 border-t border-line px-6 flex items-center justify-between shrink-0 z-20">
         <Button
           onClick={() => currentQuestionIdx > 0 && setCurrentQuestionIdx(currentQuestionIdx - 1)}
           disabled={currentQuestionIdx === 0}

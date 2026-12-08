@@ -1,21 +1,30 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
+import { motion, LayoutGroup } from 'framer-motion';
 import {
   ShieldCheck,
   BookOpen,
   LogOut,
-  User,
   HelpCircle,
   Video,
   CheckCircle2,
-  ExternalLink,
-  ChevronDown
+  ChevronDown,
+  X,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useAuth } from '../../context/AuthContext';
 import { Button } from '../ui/Button';
 import { Modal } from '../ui/Modal';
 import BrandLogo from '../BrandLogo';
+import { ServicesDropdown } from '../navigation/ModelsDropdown';
+import { AnimatedEmoji } from '../motion/AnimatedEmoji';
+
+const TOAST_TONE = {
+  success: 'border-l-success',
+  danger: 'border-l-danger',
+  warning: 'border-l-warning',
+  primary: 'border-l-brand',
+};
 
 export const CandidateLayout = ({ children }) => {
   const { toasts, dismissToast, showToast, candidates, interviews } = useApp();
@@ -25,12 +34,12 @@ export const CandidateLayout = ({ children }) => {
   const [logoutModalOpen, setLogoutModalOpen] = useState(false);
   const [guideModalOpen, setGuideModalOpen] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [hoveredNav, setHoveredNav] = useState(null);
 
   const accountMenuRef = useRef(null);
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Close account popover when clicking outside
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (accountMenuRef.current && !accountMenuRef.current.contains(e.target)) {
@@ -41,12 +50,12 @@ export const CandidateLayout = ({ children }) => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // Determine active candidate information with URL query priority
   const searchParams = new URLSearchParams(location.search);
   const qCandId = searchParams.get('candidateId');
   const qIntId = searchParams.get('interviewId');
 
-  const storedCandId = typeof window !== 'undefined' ? sessionStorage.getItem('interviewx_active_candidate_id') : null;
+  const storedCandId =
+    typeof window !== 'undefined' ? sessionStorage.getItem('interviewx_active_candidate_id') : null;
 
   let activeCandidate = null;
   if (qCandId) {
@@ -60,7 +69,7 @@ export const CandidateLayout = ({ children }) => {
         c.interview_id === qIntId ||
         c.id === matchInt?.candidate_id ||
         c.id === matchInt?.candidateId ||
-        c.id === matchInt?.candidate?.id
+        c.id === matchInt?.candidate?.id,
     );
   }
   if (!activeCandidate && storedCandId) {
@@ -74,13 +83,14 @@ export const CandidateLayout = ({ children }) => {
   const candidateEmail = activeCandidate?.email || user?.email || 'Account email unavailable';
   const candidateRole = activeCandidate?.role || 'Candidate assessment';
 
-  const candidateInitials = candidateName
-    .split(' ')
-    .filter(Boolean)
-    .map((n) => n[0])
-    .join('')
-    .substring(0, 2)
-    .toUpperCase() || 'CA';
+  const candidateInitials =
+    candidateName
+      .split(' ')
+      .filter(Boolean)
+      .map((n) => n[0])
+      .join('')
+      .substring(0, 2)
+      .toUpperCase() || 'CA';
 
   const handleConfirmLogout = async () => {
     try {
@@ -98,87 +108,106 @@ export const CandidateLayout = ({ children }) => {
     }
   };
 
+  const tabClass = ({ isActive }) =>
+    `relative inline-flex items-center gap-1.5 rounded-control px-3 py-1.5 text-[13px] transition-colors ${
+      isActive
+        ? 'bg-white/75 font-medium text-brand-deep'
+        : 'font-normal text-body hover:text-ink'
+    }`;
+
   return (
-    <div className="min-h-screen bg-thozhil-background text-slate-900 flex flex-col font-sans antialiased text-left selection:bg-thozhil-soft selection:text-thozhil-ink">
-      
-      {/* Calm, Focused Candidate Top Bar */}
-      <header className="h-14 bg-white border-b border-slate-200 shrink-0 sticky top-0 z-30 shadow-xs px-4 sm:px-8 flex items-center justify-between">
-        
-        {/* Brand & Context */}
-        <div className="flex items-center space-x-6">
-          <Link to="/candidate" className="flex items-center space-x-2.5 group">
-            <BrandLogo imageClassName="h-8 w-auto max-w-[170px]" caption="Candidate assessment" className="gap-3" />
-          </Link>
+    <div className="flex min-h-screen flex-col text-left font-sans text-ink relative z-10">
+      <LayoutGroup id="candidate-topbar">
+        <header
+          onMouseLeave={() => setHoveredNav(null)}
+          className="glass-topbar sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-2 px-3 sm:px-6 md:px-8"
+        >
+          <div className="flex items-center gap-2 sm:gap-4 min-w-0">
+            <Link to="/candidate" className="flex items-center gap-2 shrink-0">
+              <BrandLogo imageClassName="h-7 sm:h-8 w-auto max-w-[135px] sm:max-w-[165px]" className="gap-2" />
+            </Link>
 
-          {/* Navigation Tabs */}
-          <nav className="hidden md:flex items-center space-x-1">
-            <NavLink
-              to="/candidate"
-              end
-              className={({ isActive }) =>
-                `px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
-                  isActive
-                    ? 'bg-slate-100 text-slate-900 font-semibold'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
-                }`
-              }
-            >
-              My Assessments
-            </NavLink>
-            <NavLink
-              to="/candidate/practice"
-              className={({ isActive }) =>
-                `px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
-                  isActive
-                    ? 'bg-slate-100 text-slate-900 font-semibold'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
-                }`
-              }
-            >
-              Practice Sandbox
-            </NavLink>
-          </nav>
-        </div>
+            <ServicesDropdown
+              compact
+              navHovered={(hoveredNav || 'services') === 'services'}
+              navLayoutId="candidate-topbar-pill"
+              onNavHover={() => setHoveredNav('services')}
+            />
 
-        {/* Right Utility & Profile */}
-        <div className="flex items-center space-x-3">
-          
-          {/* Integrity Badge */}
-          <div className="hidden sm:flex items-center space-x-1.5 bg-slate-50 border border-slate-200 px-2.5 py-1 rounded-md text-[11px] text-slate-600 font-medium">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-            <span>Fairness & Integrity Verified</span>
+            <nav className="hidden items-center gap-1 sm:flex">
+              <NavLink
+                to="/candidate"
+                end
+                onMouseEnter={() => setHoveredNav('assessments')}
+                className={tabClass}
+              >
+                {(hoveredNav || 'services') === 'assessments' && (
+                  <motion.span
+                    layoutId="candidate-topbar-pill"
+                    transition={{ type: 'spring', stiffness: 460, damping: 32, mass: 0.45 }}
+                    className="glass-pill absolute inset-0 z-0 rounded-control pointer-events-none"
+                  />
+                )}
+                <span className="relative z-10 inline-flex items-center gap-1.5">
+                  <AnimatedEmoji name="camera" size={14} className="text-brand" active={hoveredNav === 'assessments'} />
+                  <span>Assessments</span>
+                </span>
+              </NavLink>
+              <NavLink
+                to="/candidate/practice"
+                onMouseEnter={() => setHoveredNav('practice')}
+                className={tabClass}
+              >
+                {(hoveredNav || 'services') === 'practice' && (
+                  <motion.span
+                    layoutId="candidate-topbar-pill"
+                    transition={{ type: 'spring', stiffness: 460, damping: 32, mass: 0.45 }}
+                    className="glass-pill absolute inset-0 z-0 rounded-control pointer-events-none"
+                  />
+                )}
+                <span className="relative z-10 inline-flex items-center gap-1.5">
+                  <AnimatedEmoji name="laptop" size={14} className="text-brand" active={hoveredNav === 'practice'} />
+                  <span>Practice</span>
+                </span>
+              </NavLink>
+            </nav>
+          </div>
+
+        <div className="flex items-center gap-3">
+          <div className="hidden items-center gap-1.5 rounded-control border border-line bg-white/75 px-2.5 py-1 text-[11px] font-medium text-body sm:flex">
+            <ShieldCheck className="h-3.5 w-3.5 text-success" />
+            <span>Verified fair assessment</span>
           </div>
 
           <button
             onClick={() => setGuideModalOpen(true)}
-            className="text-xs font-medium text-slate-500 hover:text-slate-900 transition-colors p-1.5 rounded-md hover:bg-slate-100 flex items-center space-x-1 cursor-pointer"
-            title="Assessment Guidelines"
+            className="flex cursor-pointer items-center gap-1 rounded-control p-1.5 text-xs font-medium text-body transition-colors hover:bg-tint hover:text-ink"
+            title="Assessment guidelines"
           >
-            <HelpCircle className="w-3.5 h-3.5" />
-            <span className="hidden lg:inline text-[11px]">Guidelines</span>
+            <HelpCircle className="h-3.5 w-3.5" />
+            <span className="hidden text-[11px] lg:inline">Guidelines</span>
           </button>
 
-          {/* Candidate Profile Dropdown */}
           <div className="relative" ref={accountMenuRef}>
             <button
               onClick={() => setAccountMenuOpen((prev) => !prev)}
-              className="flex items-center space-x-2 p-1.5 rounded-lg border border-slate-200 hover:border-slate-300 bg-white transition-colors cursor-pointer"
+              className="flex cursor-pointer items-center gap-2 rounded-control border border-line bg-white/75 p-1.5 transition-colors hover:border-brand/30"
             >
-              <div className="w-6 h-6 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-[10px] font-bold flex items-center justify-center">
+              <div className="flex h-6 w-6 items-center justify-center rounded-full border border-brand/20 bg-tint-strong text-[10px] font-semibold text-brand-deep">
                 {candidateInitials}
               </div>
-              <span className="text-xs font-semibold text-slate-800 max-w-[120px] truncate hidden sm:inline">
+              <span className="hidden max-w-[120px] truncate text-xs font-medium text-ink sm:inline">
                 {candidateName}
               </span>
-              <ChevronDown className="w-3 h-3 text-slate-400" />
+              <ChevronDown className="h-3 w-3 text-muted" />
             </button>
 
             {accountMenuOpen && (
-              <div className="absolute right-0 mt-1.5 w-60 bg-white border border-slate-200 rounded-xl shadow-dropdown z-50 p-2 text-xs text-left animate-fade-in">
-                <div className="p-2 border-b border-slate-100 mb-1">
-                  <span className="font-semibold text-slate-900 block truncate">{candidateName}</span>
-                  <span className="text-[11px] text-slate-500 block truncate">{candidateEmail}</span>
-                  <span className="text-[10px] text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded mt-1.5 inline-block font-medium">
+              <div className="glass-overlay absolute right-0 z-50 mt-1.5 w-60 rounded-panel p-2 text-left text-xs">
+                <div className="mb-1 border-b border-line p-2">
+                  <span className="block truncate font-semibold text-ink">{candidateName}</span>
+                  <span className="block truncate text-[11px] text-muted">{candidateEmail}</span>
+                  <span className="mt-1.5 inline-block rounded-md bg-tint px-1.5 py-0.5 text-[10px] font-medium text-brand-deep">
                     {candidateRole}
                   </span>
                 </div>
@@ -186,83 +215,80 @@ export const CandidateLayout = ({ children }) => {
                 <Link
                   to="/candidate"
                   onClick={() => setAccountMenuOpen(false)}
-                  className="w-full flex items-center space-x-2 px-2.5 py-2 rounded-lg text-slate-700 hover:bg-slate-50 font-medium"
+                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 font-medium text-body hover:bg-tint hover:text-ink"
                 >
-                  <Video className="w-3.5 h-3.5 text-slate-400" />
-                  <span>My Assigned Assessments</span>
+                  <Video className="h-3.5 w-3.5 text-muted" />
+                  <span>My assigned assessments</span>
                 </Link>
 
                 <Link
                   to="/candidate/practice"
                   onClick={() => setAccountMenuOpen(false)}
-                  className="w-full flex items-center space-x-2 px-2.5 py-2 rounded-lg text-slate-700 hover:bg-slate-50 font-medium"
+                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 font-medium text-body hover:bg-tint hover:text-ink"
                 >
-                  <BookOpen className="w-3.5 h-3.5 text-slate-400" />
-                  <span>Practice Sandbox (Unscored)</span>
+                  <BookOpen className="h-3.5 w-3.5 text-muted" />
+                  <span>Practice sandbox (unscored)</span>
                 </Link>
 
-                <div className="border-t border-slate-100 my-1 pt-1">
+                <div className="my-1 border-t border-line pt-1">
                   <button
                     onClick={() => {
                       setAccountMenuOpen(false);
                       setLogoutModalOpen(true);
                     }}
-                    className="w-full flex items-center space-x-2 px-2.5 py-2 rounded-lg text-red-600 hover:bg-red-50 font-medium cursor-pointer"
+                    className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 font-medium text-danger hover:bg-danger/10"
                   >
-                    <LogOut className="w-3.5 h-3.5 text-red-600" />
-                    <span>Leave Assessment Session</span>
+                    <LogOut className="h-3.5 w-3.5" />
+                    <span>Leave assessment session</span>
                   </button>
                 </div>
               </div>
             )}
           </div>
-
         </div>
-
       </header>
+      </LayoutGroup>
 
-      {/* Main Candidate Canvas */}
-      <main className="flex-1 flex flex-col w-full max-w-5xl mx-auto p-4 sm:p-6 lg:p-8">
-        {children}
-      </main>
+      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col p-4 sm:p-6 lg:p-8">{children}</main>
 
-      {/* Assessment Guidelines Modal */}
       <Modal
         isOpen={guideModalOpen}
         onClose={() => setGuideModalOpen(false)}
-        title="Candidate Assessment Protocol"
+        title="Assessment guidelines"
         size="md"
       >
-        <div className="space-y-4 text-xs text-slate-600 text-left">
+        <div className="space-y-4 text-left text-xs text-body">
           <p className="leading-relaxed">
-            Thozhil provides a standardized, fair assessment environment designed to evaluate technical competencies objectively.
+            Thozhil runs a standardised assessment environment so every candidate is scored
+            on the same evidence.
           </p>
 
-          <div className="space-y-2.5 bg-slate-50 p-3.5 rounded-lg border border-slate-200">
-            <div className="flex items-start space-x-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-              <div>
-                <span className="font-semibold text-slate-900 block">Substantive Technical Scoring</span>
-                <span className="text-[11px] text-slate-500">Evaluations focus strictly on technical reasoning, trade-off understanding, and correctness.</span>
+          <div className="space-y-2.5 rounded-card border border-line bg-tint/60 p-3.5">
+            {[
+              [
+                'Technical scoring',
+                'Evaluation focuses on reasoning, trade-offs and correctness.',
+              ],
+              [
+                'Language is not penalised',
+                'English, Tamil, or a mix of both are scored on technical substance.',
+              ],
+              [
+                'Environment',
+                'Use a quiet room, a working microphone and webcam, and a stable connection.',
+              ],
+            ].map(([title, copy]) => (
+              <div key={title} className="flex items-start gap-2">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success" />
+                <div>
+                  <span className="block font-medium text-ink">{title}</span>
+                  <span className="text-[11px] text-muted">{copy}</span>
+                </div>
               </div>
-            </div>
-            <div className="flex items-start space-x-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-              <div>
-                <span className="font-semibold text-slate-900 block">Multilingual Accessibility</span>
-                <span className="text-[11px] text-slate-500">Responses in English, Tamil, or Tamil+English code-mixing are evaluated on technical substance with zero language penalty.</span>
-              </div>
-            </div>
-            <div className="flex items-start space-x-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-              <div>
-                <span className="font-semibold text-slate-900 block">Environment Recommendations</span>
-                <span className="text-[11px] text-slate-500">Use a quiet environment with a functional microphone, webcam, and stable internet connection.</span>
-              </div>
-            </div>
+            ))}
           </div>
 
-          <div className="pt-2 flex justify-end">
+          <div className="flex justify-end pt-2">
             <Button onClick={() => setGuideModalOpen(false)} variant="primary" size="sm">
               Understood
             </Button>
@@ -270,63 +296,43 @@ export const CandidateLayout = ({ children }) => {
         </div>
       </Modal>
 
-      {/* Sign Out Confirmation Modal */}
       <Modal
         isOpen={logoutModalOpen}
         onClose={() => !isLoggingOut && setLogoutModalOpen(false)}
-        title="Exit Candidate Session?"
+        title="Exit candidate session?"
         size="sm"
       >
-        <div className="space-y-4 text-xs text-slate-600 text-left">
+        <div className="space-y-4 text-left text-xs text-body">
           <p className="leading-relaxed">
-            Are you sure you want to exit your candidate session? In-progress assessment rooms can be resumed from your assigned link.
+            You can resume an in-progress assessment from your assigned link after exiting.
           </p>
 
-          <div className="flex items-center justify-end space-x-2 pt-2">
-            <Button
-              onClick={() => setLogoutModalOpen(false)}
-              variant="secondary"
-              size="sm"
-              disabled={isLoggingOut}
-            >
-              Stay in Session
+          <div className="flex items-center justify-end gap-2 pt-2">
+            <Button onClick={() => setLogoutModalOpen(false)} variant="secondary" size="sm" disabled={isLoggingOut}>
+              Stay in session
             </Button>
-            <Button
-              onClick={handleConfirmLogout}
-              variant="danger"
-              size="sm"
-              loading={isLoggingOut}
-            >
-              Exit Session
+            <Button onClick={handleConfirmLogout} variant="danger" size="sm" loading={isLoggingOut}>
+              Exit session
             </Button>
           </div>
         </div>
       </Modal>
 
-      {/* Global Toast Container */}
-      <div className="fixed bottom-5 right-5 z-50 flex flex-col space-y-2 pointer-events-none">
+      <div className="pointer-events-none fixed bottom-5 right-5 z-50 flex flex-col gap-2">
         {(toasts || []).map((t) => (
           <div
             key={t.id}
-            className={`pointer-events-auto px-4 py-2.5 rounded-lg border text-xs font-medium shadow-dropdown flex items-center justify-between space-x-3 transition-all ${
-              t.type === 'danger'
-                ? 'bg-red-50 text-red-900 border-red-200'
-                : t.type === 'success'
-                ? 'bg-emerald-50 text-emerald-900 border-emerald-200'
-                : 'bg-slate-900 text-white border-slate-800'
+            className={`pointer-events-auto flex items-center justify-between gap-3 rounded-card border border-line border-l-4 bg-white/75 px-4 py-2.5 text-xs font-medium text-ink shadow-float backdrop-blur-xl ${
+              TOAST_TONE[t.type] || TOAST_TONE.primary
             }`}
           >
             <span>{t.message}</span>
-            <button
-              onClick={() => dismissToast(t.id)}
-              className="text-current opacity-60 hover:opacity-100 text-xs font-bold cursor-pointer"
-            >
-              ✕
+            <button onClick={() => dismissToast(t.id)} className="text-muted hover:text-ink" aria-label="Dismiss">
+              <X className="h-3.5 w-3.5" />
             </button>
           </div>
         ))}
       </div>
-
     </div>
   );
 };

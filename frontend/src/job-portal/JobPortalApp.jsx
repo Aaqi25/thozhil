@@ -1,7 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { motion, LayoutGroup } from 'framer-motion';
 import { apiRequest, getStoredToken, portalApi, storeToken } from './api';
 import BrandLogo from '../components/BrandLogo';
+import { ServicesDropdown } from '../components/navigation/ModelsDropdown';
+import { Interactive3DSurface, Button3D } from '../components/motion/Interactive3D';
+import { AnimatedEmoji } from '../components/motion/AnimatedEmoji';
+import { GlassSelect, INDIA_JOB_LOCATIONS } from '../components/ui/GlassSelect';
 import './job-portal.css';
 
 const emptyJob = {
@@ -49,70 +54,109 @@ function AuthScreen({ onAuthenticated }) {
 
   return (
     <main className="jp-auth-page">
-      <section className="jp-auth-card">
-        <Link className="jp-brand" to="/">
-          <BrandLogo imageClassName="h-8 w-auto max-w-[190px]" caption="Job portal" className="gap-2.5" />
-        </Link>
-        <h1>{mode === 'register' ? 'Create your account' : 'Welcome back'}</h1>
-        <p className="jp-muted">Find your next opportunity or build your team.</p>
-        <div className="jp-tabs" role="tablist" aria-label="Account action">
-          <button type="button" className={mode === 'login' ? 'active' : ''} onClick={() => setMode('login')}>Login</button>
-          <button type="button" className={mode === 'register' ? 'active' : ''} onClick={() => setMode('register')}>Sign up</button>
-        </div>
-        <form className="jp-form" onSubmit={submit}>
-          {mode === 'register' && (
-            <>
-              <label>
-                Account type
-                <select value={role} onChange={(event) => setRole(event.target.value)}>
-                  <option value="job_seeker">Regular user / Job seeker</option>
-                  <option value="employer">Business operator / Employer</option>
-                </select>
-              </label>
-              <label>
-                Name
-                <input required minLength="2" maxLength="100" value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} />
-              </label>
-            </>
-          )}
-          <label>
-            Email
-            <input required type="email" autoComplete="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} />
-          </label>
-          <label>
-            Password
-            <input required type="password" minLength={mode === 'register' ? 10 : 1} autoComplete={mode === 'register' ? 'new-password' : 'current-password'} value={form.password} onChange={(event) => setForm({ ...form, password: event.target.value })} />
-            {mode === 'register' && <small>Use at least 10 characters.</small>}
-          </label>
-          {error && <p className="jp-alert error" role="alert">{error}</p>}
-          <button className="jp-button primary full" disabled={busy}>{busy ? 'Please wait…' : mode === 'register' ? 'Create account' : 'Login'}</button>
-        </form>
-        <Link className="jp-back-link" to="/">Back to THOZHIL</Link>
-      </section>
+      <Interactive3DSurface tiltStrength={3} liftZ={4} className="w-full max-w-[460px] rounded-[20px]">
+        <motion.section
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.22 }}
+          className="jp-auth-card"
+        >
+          <Link className="jp-brand" to="/">
+            <BrandLogo imageClassName="h-8 w-auto max-w-[190px]" caption="Job portal" className="gap-2.5" />
+          </Link>
+          <h1>{mode === 'register' ? 'Create Your Account' : 'Sign In to Job Portal'}</h1>
+          <p className="jp-muted">Find your next opportunity or build your team.</p>
+          <div className="jp-tabs" role="tablist" aria-label="Account action">
+            <button type="button" className={mode === 'login' ? 'active' : ''} onClick={() => setMode('login')}>Login</button>
+            <button type="button" className={mode === 'register' ? 'active' : ''} onClick={() => setMode('register')}>Sign up</button>
+          </div>
+          <form className="jp-form" onSubmit={submit}>
+            {mode === 'register' && (
+              <>
+                <label>
+                  Account type
+                  <select value={role} onChange={(event) => setRole(event.target.value)}>
+                    <option value="job_seeker">Regular user / Job seeker</option>
+                    <option value="employer">Business operator / Employer</option>
+                  </select>
+                </label>
+                <label>
+                  Name
+                  <input required minLength="2" maxLength="100" value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} />
+                </label>
+              </>
+            )}
+            <label>
+              Email
+              <input required type="email" autoComplete="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} />
+            </label>
+            <label>
+              Password
+              <input required type="password" minLength={mode === 'register' ? 10 : 1} autoComplete={mode === 'register' ? 'new-password' : 'current-password'} value={form.password} onChange={(event) => setForm({ ...form, password: event.target.value })} />
+              {mode === 'register' && <small>Use at least 10 characters.</small>}
+            </label>
+            {error && <p className="jp-alert error" role="alert">{error}</p>}
+            <Button3D type="submit" className="jp-button primary full" disabled={busy}>
+              <span>{busy ? 'Please wait…' : mode === 'register' ? 'Create account' : 'Login'}</span>
+            </Button3D>
+          </form>
+          <Link className="jp-back-link" to="/">Back to THOZHIL</Link>
+        </motion.section>
+      </Interactive3DSurface>
     </main>
   );
 }
 
 function PortalHeader({ user, active, onNavigate, onLogout }) {
+  const [hoveredNav, setHoveredNav] = useState(null);
   const items = user.role === 'employer'
-    ? [['jobs', 'Vacancies'], ['company', 'Company profile']]
-    : [['jobs', 'Find jobs'], ['applications', 'My applications'], ['profile', 'My profile']];
+    ? [['jobs', 'Vacancies', 'jobs'], ['company', 'Company profile', 'building']]
+    : [['jobs', 'Find jobs', 'jobs'], ['applications', 'My applications', 'memo'], ['profile', 'My profile', 'user']];
 
   return (
-    <header className="jp-header">
-      <Link to="/" className="jp-brand">
-        <BrandLogo imageClassName="h-8 w-auto max-w-[190px]" caption="Job portal" className="gap-2.5" />
-      </Link>
-      <nav aria-label="Job portal">
-        {items.map(([id, label]) => (
-          <button type="button" key={id} className={active === id ? 'selected' : ''} onClick={() => onNavigate(id)}>{label}</button>
-        ))}
-      </nav>
-      <div className="jp-user-menu">
-        <span>{user.name} <small>{user.role === 'employer' ? 'Employer' : 'Job seeker'}</small></span>
-        <button type="button" className="jp-button subtle" onClick={onLogout}>Sign out</button>
-      </div>
-    </header>
+    <LayoutGroup id="jp-topbar">
+      <header onMouseLeave={() => setHoveredNav(null)} className="jp-header">
+        <Link to="/" className="jp-brand">
+          <BrandLogo imageClassName="h-8 w-auto max-w-[190px]" caption="Job portal" className="gap-2.5" />
+        </Link>
+        <ServicesDropdown
+          compact
+          navHovered={(hoveredNav || active) === 'services'}
+          navLayoutId="jp-topbar-pill"
+          onNavHover={() => setHoveredNav('services')}
+        />
+        <nav aria-label="Job portal">
+          {items.map(([id, label, emoji]) => {
+            const isHovered = (hoveredNav || active) === id;
+            return (
+              <button
+                type="button"
+                key={id}
+                onMouseEnter={() => setHoveredNav(id)}
+                className={`relative inline-flex items-center ${active === id ? 'selected' : ''}`}
+                onClick={() => onNavigate(id)}
+              >
+                {isHovered && (
+                  <motion.span
+                    layoutId="jp-topbar-pill"
+                    transition={{ type: 'spring', stiffness: 460, damping: 32, mass: 0.45 }}
+                    className="glass-pill absolute inset-0 z-0 rounded-control pointer-events-none"
+                  />
+                )}
+                <span className="relative z-10 inline-flex items-center gap-1.5">
+                  <AnimatedEmoji name={emoji} size={14} className="text-brand" active={isHovered} />
+                  <span>{label}</span>
+                </span>
+              </button>
+            );
+          })}
+        </nav>
+        <div className="jp-user-menu">
+          <span>{user.name} <small>{user.role === 'employer' ? 'Employer' : 'Job seeker'}</small></span>
+          <button type="button" className="jp-button subtle" onClick={onLogout}>Sign out</button>
+        </div>
+      </header>
+    </LayoutGroup>
   );
 }
 
@@ -485,18 +529,51 @@ function CandidatePortal({ user, onLogout }) {
               <label>Job title<input value={filters.title} onChange={(event) => setFilters({ ...filters, title: event.target.value })} placeholder="e.g. Product designer" /></label>
               <label>Company<input value={filters.company} onChange={(event) => setFilters({ ...filters, company: event.target.value })} /></label>
               <label>Skills<input value={filters.skill} onChange={(event) => setFilters({ ...filters, skill: event.target.value })} /></label>
-              <label>Location<input value={filters.location} onChange={(event) => setFilters({ ...filters, location: event.target.value })} /></label>
-              <label>Employment
-                <select value={filters.employment_type} onChange={(event) => setFilters({ ...filters, employment_type: event.target.value })}>
-                  <option value="">All types</option>
-                  {['Full-time', 'Part-time', 'Internship', 'Contract'].map((type) => <option key={type}>{type}</option>)}
-                </select>
-              </label>
-              <label>Sort
-                <select value={filters.sort} onChange={(event) => setFilters({ ...filters, sort: event.target.value })}>
-                  <option value="recent">Most recent</option><option value="salary_desc">Salary: high to low</option><option value="salary_asc">Salary: low to high</option><option value="deadline">Closing soon</option>
-                </select>
-              </label>
+              <div>Location
+                <GlassSelect
+                  value={filters.location}
+                  onChange={(val) => setFilters({ ...filters, location: val })}
+                  options={INDIA_JOB_LOCATIONS}
+                  placeholder="All India"
+                  iconName="map"
+                  ariaLabel="Filter by Indian city"
+                  searchable
+                  className="rounded-control border border-white/85 bg-white/60"
+                />
+              </div>
+              <div>Employment
+                <GlassSelect
+                  value={filters.employment_type}
+                  onChange={(val) => setFilters({ ...filters, employment_type: val })}
+                  options={[
+                    { value: '', label: 'All types' },
+                    { value: 'Full-time', label: 'Full-time' },
+                    { value: 'Part-time', label: 'Part-time' },
+                    { value: 'Internship', label: 'Internship' },
+                    { value: 'Contract', label: 'Contract' },
+                  ]}
+                  placeholder="All types"
+                  iconName="briefcase"
+                  ariaLabel="Employment type"
+                  className="rounded-control border border-white/85 bg-white/60"
+                />
+              </div>
+              <div>Sort
+                <GlassSelect
+                  value={filters.sort}
+                  onChange={(val) => setFilters({ ...filters, sort: val })}
+                  options={[
+                    { value: 'recent', label: 'Most recent' },
+                    { value: 'salary_desc', label: 'Salary: high to low' },
+                    { value: 'salary_asc', label: 'Salary: low to high' },
+                    { value: 'deadline', label: 'Closing soon' },
+                  ]}
+                  placeholder="Most recent"
+                  iconName="target"
+                  ariaLabel="Sort openings"
+                  className="rounded-control border border-white/85 bg-white/60"
+                />
+              </div>
               <button className="jp-button primary">Search jobs</button>
             </form>
             {selected && (

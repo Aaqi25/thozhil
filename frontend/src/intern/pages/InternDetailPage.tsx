@@ -63,20 +63,20 @@ export const InternDetailPage: React.FC = () => {
       <div>
         <button
           onClick={() => navigate('/interns')}
-          className="inline-flex items-center gap-1.5 text-xs text-blue-600 hover:text-blue-700 font-medium mb-3"
+          className="inline-flex items-center gap-1.5 text-xs text-brand hover:text-brand-deep font-medium mb-3"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Intern Directory
         </button>
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-3">
+            <h1 className="text-2xl font-semibold text-ink flex items-center gap-3">
               <span>Intern Record: {intern.internId}</span>
-              <span className="px-3 py-1 rounded-full text-xs font-mono bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <span className="px-3 py-1 rounded-full text-xs font-mono bg-success/10 text-success border border-success/25">
                 Verified Candidate Profile
               </span>
             </h1>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-xs text-muted mt-1">
               Cross-module assessment profile orchestrated under Thozhil Platform.
             </p>
           </div>
@@ -85,86 +85,86 @@ export const InternDetailPage: React.FC = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Intern Overview Card */}
-        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm lg:col-span-1">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white text-xl font-bold mb-4 shadow-lg shadow-blue-500/20">
+        <div className="bg-white/75 p-6 rounded-2xl border border-line shadow-sm lg:col-span-1">
+          <div className="w-16 h-16 rounded-2xl bg-brand flex items-center justify-center text-white text-xl font-semibold mb-4 shadow-float shadow-card">
             {intern.name.substring(0, 2).toUpperCase()}
           </div>
-          <h2 className="text-lg font-bold text-slate-900">{intern.name}</h2>
-          <p className="text-xs text-blue-600 font-mono mb-4">{intern.role}</p>
+          <h2 className="text-lg font-semibold text-ink">{intern.name}</h2>
+          <p className="text-xs text-brand font-mono mb-4">{intern.role}</p>
           
-          <div className="space-y-3 pt-4 border-t border-slate-100 text-xs text-slate-600">
+          <div className="space-y-3 pt-4 border-t border-line text-xs text-body">
             <div className="flex items-center gap-2">
-              <Mail className="w-4 h-4 text-slate-400" />
+              <Mail className="w-4 h-4 text-muted" />
               <span>{intern.email}</span>
             </div>
             <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
-              <span>Status: <strong className="text-slate-900">Evaluated Across 4 Modules</strong></span>
+              <ShieldCheck className="w-4 h-4 text-success" />
+              <span>Status: <strong className="text-ink">Evaluated Across 4 Modules</strong></span>
             </div>
           </div>
         </div>
 
         {/* Modular Assessment Scores */}
-        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm lg:col-span-2 space-y-4">
-          <h3 className="text-sm font-bold text-slate-900 mb-2">Cross-Module Candidate Score Breakdown</h3>
+        <div className="bg-white/75 p-6 rounded-2xl border border-line shadow-sm lg:col-span-2 space-y-4">
+          <h3 className="text-sm font-semibold text-ink mb-2">Cross-Module Candidate Score Breakdown</h3>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+            <div className="p-4 rounded-xl bg-rail/60 border border-line flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <FileText className="w-5 h-5 text-blue-600" />
+                <FileText className="w-5 h-5 text-brand" />
                 <div>
-                  <p className="text-xs font-semibold text-slate-900">AI Resume Screener</p>
-                  <p className="text-[11px] text-slate-500">Parsing & Keyword Fit</p>
+                  <p className="text-xs font-semibold text-ink">AI Resume Screener</p>
+                  <p className="text-[11px] text-muted">Parsing & Keyword Fit</p>
                 </div>
               </div>
-              <span className="text-base font-bold font-mono text-slate-900">{intern.scores.resumeMatch}%</span>
+              <span className="text-base font-semibold font-mono text-ink">{intern.scores.resumeMatch}%</span>
             </div>
 
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+            <div className="p-4 rounded-xl bg-rail/60 border border-line flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <Video className="w-5 h-5 text-indigo-600" />
+                <Video className="w-5 h-5 text-brand" />
                 <div>
-                  <p className="text-xs font-semibold text-slate-900">AI Video Interviewer</p>
-                  <p className="text-[11px] text-slate-500">Communication & Depth</p>
+                  <p className="text-xs font-semibold text-ink">AI Video Interviewer</p>
+                  <p className="text-[11px] text-muted">Communication & Depth</p>
                 </div>
               </div>
-              <span className="text-base font-bold font-mono text-slate-900">{intern.scores.interviewEvaluation}/100</span>
+              <span className="text-base font-semibold font-mono text-ink">{intern.scores.interviewEvaluation}/100</span>
             </div>
 
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+            <div className="p-4 rounded-xl bg-rail/60 border border-line flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <FolderKanban className="w-5 h-5 text-purple-600" />
+                <FolderKanban className="w-5 h-5 text-brand" />
                 <div>
-                  <p className="text-xs font-semibold text-slate-900">AI Project Analyser</p>
-                  <p className="text-[11px] text-slate-500">Repository Review</p>
+                  <p className="text-xs font-semibold text-ink">AI Project Analyser</p>
+                  <p className="text-[11px] text-muted">Repository Review</p>
                 </div>
               </div>
-              <span className="text-xs font-bold text-slate-900">{intern.scores.projectAnalysis}</span>
+              <span className="text-xs font-semibold text-ink">{intern.scores.projectAnalysis}</span>
             </div>
 
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+            <div className="p-4 rounded-xl bg-rail/60 border border-line flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <Code2 className="w-5 h-5 text-emerald-600" />
+                <Code2 className="w-5 h-5 text-success" />
                 <div>
-                  <p className="text-xs font-semibold text-slate-900">AI Coding Interviewer</p>
-                  <p className="text-[11px] text-slate-500">Monaco Execution</p>
+                  <p className="text-xs font-semibold text-ink">AI Coding Interviewer</p>
+                  <p className="text-[11px] text-muted">Monaco Execution</p>
                 </div>
               </div>
-              <span className="text-base font-bold font-mono text-slate-900">{intern.scores.codingTestCasesPassed}</span>
+              <span className="text-base font-semibold font-mono text-ink">{intern.scores.codingTestCasesPassed}</span>
             </div>
           </div>
 
           {/* Hiring Authority Decision Control */}
-          <div className="pt-6 border-t border-slate-100 space-y-4">
-            <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">Hiring Decision & Evaluator Notes</h4>
+          <div className="pt-6 border-t border-line space-y-4">
+            <h4 className="text-xs font-semibold text-ink">Hiring Decision & Evaluator Notes</h4>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Decision Status</label>
+                <label className="block text-xs font-medium text-body mb-1">Decision Status</label>
                 <select
                   value={decisionInput}
                   onChange={(e) => setDecisionInput(e.target.value)}
-                  className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl p-2.5 font-medium text-slate-900 focus:outline-none focus:border-blue-500"
+                  className="w-full text-xs bg-rail/60 border border-line rounded-xl p-2.5 font-medium text-ink focus:outline-none focus:border-brand"
                 >
                   <option value="APPROVE">APPROVE — Accept Candidate</option>
                   <option value="PENDING_REVIEW">PENDING_REVIEW — Under Discussion</option>
@@ -173,12 +173,12 @@ export const InternDetailPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">Manager Evaluation Notes</label>
+                <label className="block text-xs font-medium text-body mb-1">Manager Evaluation Notes</label>
                 <textarea
                   rows={3}
                   value={notesInput}
                   onChange={(e) => setNotesInput(e.target.value)}
-                  className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-slate-900 focus:outline-none focus:border-blue-500"
+                  className="w-full text-xs bg-rail/60 border border-line rounded-xl p-2.5 text-ink focus:outline-none focus:border-brand"
                   placeholder="Enter decision rationale or feedback..."
                 />
               </div>
@@ -187,7 +187,7 @@ export const InternDetailPage: React.FC = () => {
             <button
               onClick={saveDecision}
               disabled={isSaving}
-              className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs transition-colors flex items-center gap-2 shadow-sm"
+              className="px-5 py-2.5 rounded-xl bg-brand hover:bg-brand-deep text-white font-medium text-xs transition-colors flex items-center gap-2 shadow-sm"
             >
               <Save className="w-4 h-4" />
               <span>{isSaving ? 'Saving Decision...' : 'Save Decision Record'}</span>

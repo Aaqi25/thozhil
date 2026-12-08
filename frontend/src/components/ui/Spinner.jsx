@@ -1,27 +1,27 @@
 import React from 'react';
 
-export const Spinner = ({
-  size = 'md',
-  color = 'primary',
-  className = '',
-}) => {
+export const Spinner = ({ size = 'md', color = 'primary', className = '' }) => {
   const sizes = {
-    xs: 'w-3.5 h-3.5 border-1.5',
-    sm: 'w-4.5 h-4.5 border-2',
-    md: 'w-8 h-8 border-3',
-    lg: 'w-12 h-12 border-4',
+    xs: 'h-3.5 w-3.5 border',
+    sm: 'h-4 w-4 border-2',
+    md: 'h-8 w-8 border-2',
+    lg: 'h-12 w-12 border-[3px]',
   };
 
   const colors = {
-    primary: 'border-primary/20 border-t-primary',
-    white: 'border-white/20 border-t-white',
-    gray: 'border-gray-200 border-t-gray-500',
+    primary: 'border-brand/25 border-t-brand',
+    white: 'border-white/25 border-t-white',
+    gray: 'border-line border-t-muted',
   };
 
   return (
     <div
-      className={`rounded-full animate-spin ${sizes[size]} ${colors[color]} ${className}`}
+      className={`animate-spin rounded-full ${sizes[size] || sizes.md} ${colors[color] || colors.primary} ${className}`}
       style={{ borderStyle: 'solid' }}
+      role="status"
+      aria-label="Loading"
     />
   );
 };
+
+export default Spinner;

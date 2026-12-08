@@ -1,180 +1,235 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Cpu } from 'lucide-react';
+import { motion, AnimatePresence, LayoutGroup, useReducedMotion } from 'framer-motion';
+import { Menu, X, ArrowRight } from 'lucide-react';
 import { VltButton } from './VltButton';
 import BrandLogo from '../BrandLogo';
-import { MOTION_CONFIG } from '../../config/motion';
+import { ServicesDropdown } from '../navigation/ModelsDropdown';
+import { THOZHIL_SERVICES } from '../../config/models';
+import { AnimatedEmoji } from '../motion/AnimatedEmoji';
 
-export const VltNavbar = ({ isDark = false }) => {
+const SCROLL_AT = 14;
+
+const NAV_LINKS = [
+  { id: 'jobs', label: 'Job portal', to: '/job-portal', emoji: 'jobs', type: 'route' },
+  { id: 'sandbox', label: 'Sandbox', to: '/candidate/practice', emoji: 'sandbox', type: 'route', hideCompact: true },
+];
+
+export const VltNavbar = () => {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
+  const [hoveredNav, setHoveredNav] = useState(null);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
-    let lastScrollY = window.scrollY;
-    let ticking = false;
-
-    const onScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const currentScrollY = window.scrollY;
-          const diff = currentScrollY - lastScrollY;
-
-          // Detect scrolled distance
-          setScrolled(currentScrollY > MOTION_CONFIG.navbar.scrolledAt);
-
-          // Detect direction for auto-hiding
-          if (Math.abs(diff) > MOTION_CONFIG.navbar.threshold) {
-            if (diff > 0 && currentScrollY > MOTION_CONFIG.navbar.hideOffset) {
-              setHidden(true);
-            } else {
-              setHidden(false);
-            }
-            lastScrollY = currentScrollY;
-          }
-
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-
+    const onScroll = () => setScrolled(window.scrollY > SCROLL_AT);
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close mobile drawer on route change
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [location.pathname]);
 
-  const navClasses = [
-    'fixed top-0 left-0 right-0 z-50 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
-    hidden ? '-translate-y-full' : 'translate-y-0',
-    scrolled
-      ? isDark
-        ? 'bg-[#071324]/95 backdrop-blur-md border-b border-slate-800 shadow-sm'
-        : 'bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs'
-      : isDark
-      ? 'bg-[#071324]/40 backdrop-blur-sm border-b border-transparent'
-      : 'bg-white/70 backdrop-blur-sm border-b border-transparent',
-  ].join(' ');
-
-  const textClasses = isDark ? 'text-white' : 'text-slate-900';
-  const mutedClasses = isDark ? 'text-slate-400 hover:text-white' : 'text-slate-600 hover:text-blue-700';
+  const activePill = hoveredNav || 'services';
 
   return (
-    <header className={navClasses} style={{ height: 'var(--nav-h, 88px)' }}>
-      <div className="max-w-[1600px] mx-auto h-full px-6 md:px-12 flex items-center justify-between">
-        
-        {/* Left: Brand Identity */}
-        <Link to="/" className="flex items-center gap-3 group">
-          <BrandLogo 
-            imageClassName="h-8 w-auto max-w-[170px]" 
-            caption="Enterprise Platform" 
-            className="gap-3" 
-          />
-        </Link>
-
-        {/* Center: Module Navigation Links */}
-        <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-8 text-xs font-semibold uppercase tracking-[0.14em]">
-          <Link 
-            to="/job-portal" 
-            className={`${mutedClasses} hover:${textClasses} transition-colors duration-200`}
-          >
-            Seek Thozhil
-          </Link>
-          <a 
-            href="#modules" 
-            className={`${mutedClasses} hover:${textClasses} transition-colors duration-200`}
-          >
-            Modules
-          </a>
-          <a 
-            href="#sandbox" 
-            className={`${mutedClasses} hover:${textClasses} transition-colors duration-200 flex items-center gap-1.5`}
-          >
-            <Cpu className="w-3.5 h-3.5 text-neutral-500" />
-            AI Coding Sandbox
-          </a>
-        </nav>
-
-        {/* Right: Actions */}
-        <div className="hidden sm:flex items-center gap-4">
-          <Link
-            to="/login"
-            state={{ defaultTab: 'candidate' }}
-            className={`text-xs font-bold uppercase tracking-[0.14em] px-3 py-2 ${mutedClasses} hover:${textClasses} transition-colors`}
-          >
-            Candidate Sign In
-          </Link>
-
-          <VltButton
-            to="/login"
-            state={{ defaultTab: 'admin' }}
-            variant="solid"
-            size="sm"
-            showArrow
-          >
-            Employer Portal
-          </VltButton>
-        </div>
-
-        {/* Mobile Hamburger Toggle */}
-        <button
-          type="button"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className={`lg:hidden p-2 ${textClasses}`}
-          aria-label="Toggle menu"
-        >
-          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
-      </div>
-
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div 
-          className={`lg:hidden fixed inset-x-0 top-[88px] min-h-[calc(100vh-88px)] p-6 flex flex-col justify-between ${
-            isDark ? 'bg-black text-white' : 'bg-white text-black'
+    <motion.header
+      initial={reducedMotion ? false : { y: -12, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-200 ${
+        scrolled ? 'px-3 sm:px-6 pt-2.5' : 'px-0 pt-0'
+      }`}
+    >
+      <LayoutGroup id="vlt-topbar-group">
+        <div
+          onMouseLeave={() => setHoveredNav(null)}
+          className={`glass-topbar mx-auto flex items-center justify-between gap-2 px-4 sm:px-6 md:px-8 transition-all duration-200 ${
+            scrolled
+              ? 'max-w-[1540px] h-[60px] rounded-2xl border border-white/85 shadow-float'
+              : 'max-w-full h-[var(--nav-h,72px)] rounded-none border-b border-white/80'
           }`}
-          data-lenis-prevent
         >
-          <nav className="flex flex-col gap-6 text-sm font-semibold uppercase tracking-[0.14em] pt-4">
-            <Link to="/job-portal" className="py-2 border-b border-black/10">
-              Seek Thozhil - Job Platform
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <Link to="/" className="flex items-center gap-2.5 shrink-0" aria-label="THOZHIL home">
+              <BrandLogo imageClassName="h-7 sm:h-8 w-auto max-w-[140px] sm:max-w-[170px]" className="gap-2" />
             </Link>
-            <a href="#modules" onClick={() => setMobileMenuOpen(false)} className="py-2 border-b border-black/10">
-              Capabilities & Modules
-            </a>
-            <a href="#sandbox" onClick={() => setMobileMenuOpen(false)} className="py-2 border-b border-black/10">
-              AI Coding Sandbox
-            </a>
-          </nav>
 
-          <div className="flex flex-col gap-3 pb-8">
+            <ServicesDropdown
+              compact
+              navHovered={activePill === 'services'}
+              navLayoutId="vlt-navbar-hover-pill"
+              onNavHover={() => setHoveredNav('services')}
+            />
+
+            <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex">
+              {NAV_LINKS.map((item) => {
+                const isHovered = activePill === item.id;
+                const inner = (
+                  <>
+                    {isHovered && (
+                      <motion.span
+                        layoutId="vlt-navbar-hover-pill"
+                        transition={{ type: 'spring', stiffness: 460, damping: 32, mass: 0.45 }}
+                        className="glass-pill absolute inset-0 z-0 rounded-control pointer-events-none"
+                      />
+                    )}
+                    <span className="relative z-10 inline-flex items-center gap-1.5">
+                      <AnimatedEmoji
+                        name={item.emoji}
+                        size={15}
+                        className="text-brand"
+                        active={isHovered}
+                      />
+                      <span>{item.label}</span>
+                    </span>
+                  </>
+                );
+
+                const sharedClass = `${
+                  item.hideCompact ? 'hidden lg:inline-flex' : 'inline-flex'
+                } relative items-center rounded-control px-3 py-1.5 text-xs lg:text-sm font-medium ${
+                  isHovered ? 'text-brand-deep' : 'text-body'
+                } transition-colors duration-120 hover:text-ink whitespace-nowrap`;
+
+                if (item.type === 'anchor') {
+                  return (
+                    <a
+                      key={item.id}
+                      href={item.to}
+                      onMouseEnter={() => setHoveredNav(item.id)}
+                      className={sharedClass}
+                    >
+                      {inner}
+                    </a>
+                  );
+                }
+                return (
+                  <Link
+                    key={item.id}
+                    to={item.to}
+                    onMouseEnter={() => setHoveredNav(item.id)}
+                    className={sharedClass}
+                  >
+                    {inner}
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
+
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <Link
+              to="/login"
+              state={{ defaultTab: 'candidate' }}
+              onMouseEnter={() => setHoveredNav('candidate')}
+              className={`hidden sm:inline-flex relative items-center rounded-control px-3 py-1.5 text-xs lg:text-sm font-medium ${
+                activePill === 'candidate' ? 'text-brand-deep' : 'text-body'
+              } transition-colors duration-120 hover:text-ink whitespace-nowrap`}
+            >
+              {activePill === 'candidate' && (
+                <motion.span
+                  layoutId="vlt-navbar-hover-pill"
+                  transition={{ type: 'spring', stiffness: 460, damping: 32, mass: 0.45 }}
+                  className="glass-pill absolute inset-0 z-0 rounded-control pointer-events-none"
+                />
+              )}
+              <span className="relative z-10 inline-flex items-center gap-1.5">
+                <AnimatedEmoji name="wave" size={15} className="text-brand" active={activePill === 'candidate'} />
+                <span>Candidate</span>
+              </span>
+            </Link>
+
             <VltButton
               to="/login"
               state={{ defaultTab: 'admin' }}
               variant="solid"
-              size="md"
-              className="w-full justify-center"
+              size="sm"
+              className="hidden sm:inline-flex"
             >
-              Sign In as Employer / Admin
+              <AnimatedEmoji name="rocket" size={14} className="text-white" />
+              <span>Employer</span>
             </VltButton>
-            <VltButton
-              to="/login"
-              state={{ defaultTab: 'candidate' }}
-              variant="outline"
-              size="md"
-              className="w-full justify-center"
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((open) => !open)}
+              className="glass-pill rounded-control p-2 text-ink transition-colors hover:bg-white/80 md:hidden"
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileMenuOpen}
             >
-              Sign In as Candidate
-            </VltButton>
+              {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
           </div>
         </div>
-      )}
-    </header>
+      </LayoutGroup>
+
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -10, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+            className="glass-overlay fixed inset-x-3 top-[78px] flex max-h-[calc(100vh-92px)] flex-col justify-between overflow-y-auto rounded-panel p-5 md:hidden"
+            data-lenis-prevent
+          >
+            <div className="space-y-4">
+              <div>
+                <p className="text-xs font-semibold text-muted mb-2">Our Services</p>
+                <div className="grid grid-cols-1 gap-1.5">
+                  {THOZHIL_SERVICES.map((service) => (
+                    <Link
+                      key={service.id}
+                      to={service.to}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center justify-between rounded-card border border-white/75 bg-white/60 px-3 py-2.5 text-sm font-medium text-ink hover:bg-white/85"
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <AnimatedEmoji name={service.emojiName} size={18} className="text-brand" />
+                        <span>{service.name}</span>
+                      </span>
+                      <ArrowRight className="h-4 w-4 text-brand" />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-col border-t border-white/60 pt-2">
+                <Link
+                  to="/job-portal"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center gap-2 py-2.5 text-sm font-medium text-ink"
+                >
+                  <AnimatedEmoji name="jobs" size={16} className="text-brand" />
+                  <span>Job portal</span>
+                </Link>
+                <Link
+                  to="/candidate/practice"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center gap-2 py-2.5 text-sm font-medium text-ink"
+                >
+                  <AnimatedEmoji name="sandbox" size={16} className="text-brand" />
+                  <span>Sandbox</span>
+                </Link>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-2.5 pt-4 border-t border-white/60 mt-4">
+              <VltButton to="/login" state={{ defaultTab: 'admin' }} variant="solid" className="w-full justify-center">
+                Employer sign in
+              </VltButton>
+              <VltButton to="/login" state={{ defaultTab: 'candidate' }} variant="outline" className="w-full justify-center">
+                Candidate sign in
+              </VltButton>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.header>
   );
 };
 

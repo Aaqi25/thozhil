@@ -8,6 +8,7 @@ import {
   Plus,
   Trash2,
   CheckCircle,
+  Check,
   Upload,
   FileText,
   Sparkles
@@ -223,21 +224,21 @@ export const CreateInterview = () => {
   const stepsList = ['Job Details', 'Questions', 'Interview Rules', 'Review & Publish'];
 
   return (
-    <div className="space-y-6 flex-1 flex flex-col max-w-4xl mx-auto w-full font-sans text-slate-900 text-left">
+    <div className="space-y-6 flex-1 flex flex-col max-w-4xl mx-auto w-full font-sans text-ink text-left">
       {/* Back button */}
       <div className="flex items-center justify-between select-none">
         <button
           onClick={() => navigate('/recruiter/interviews')}
-          className="inline-flex items-center text-xs font-medium text-slate-500 hover:text-slate-900 space-x-1 transition-colors"
+          className="inline-flex items-center text-xs font-medium text-muted hover:text-ink space-x-1 transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Interviews</span>
         </button>
-        <span className="text-xs text-slate-500 font-medium">Step {step} of 4</span>
+        <span className="text-xs text-muted font-medium">Step {step} of 4</span>
       </div>
 
       {/* Progress Stepper Bar */}
-      <div className="bg-white border border-slate-200 rounded-xl p-4 flex items-center justify-between select-none shadow-xs">
+      <div className="glass-card rounded-card p-4 flex items-center justify-between select-none">
         {stepsList.map((stepName, idx) => {
           const stepNum = idx + 1;
           const isCompleted = stepNum < step;
@@ -246,20 +247,20 @@ export const CreateInterview = () => {
           return (
             <div key={idx} className="flex-1 flex items-center">
               {idx > 0 && (
-                <div className={`h-0.5 flex-grow border-t mx-2 ${isCompleted ? 'border-blue-600' : 'border-slate-200'}`} />
+                <div className={`h-0.5 flex-grow border-t mx-2 ${isCompleted ? 'border-brand' : 'border-line'}`} />
               )}
               <div className="flex items-center space-x-2">
                 <span className={`w-6 h-6 rounded-md flex items-center justify-center text-xs font-semibold ${
                   isCompleted
-                    ? 'bg-blue-600 text-white'
+                    ? 'bg-brand text-white'
                     : isActive
-                    ? 'bg-blue-50 text-blue-700 border border-blue-600'
-                    : 'bg-slate-100 text-slate-500 border border-slate-200'
+                    ? 'bg-tint-strong text-brand-deep border border-brand'
+                    : 'bg-tint text-muted border border-line'
                 }`}>
-                  {isCompleted ? '✓' : stepNum}
+                  {isCompleted ? <Check className="w-3.5 h-3.5" /> : stepNum}
                 </span>
                 <span className={`text-xs hidden sm:inline ${
-                  isActive ? 'text-slate-900 font-semibold' : 'text-slate-500'
+                  isActive ? 'text-ink font-semibold' : 'text-muted'
                 }`}>
                   {stepName}
                 </span>
@@ -273,10 +274,10 @@ export const CreateInterview = () => {
       <div className="flex-1">
         {/* Step 1: Role Specifications */}
         {step === 1 && (
-          <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-7 shadow-xs space-y-5">
+          <div className="glass-card rounded-card p-6 sm:p-7 space-y-5">
             <div>
-              <h2 className="text-base font-bold text-slate-900">Interview Setup</h2>
-              <p className="text-xs text-slate-500 mt-0.5">Choose how you want to set up questions for this role.</p>
+              <h2 className="text-base font-semibold text-ink">Interview Setup</h2>
+              <p className="text-xs text-muted mt-0.5">Choose how you want to set up questions for this role.</p>
             </div>
 
             {/* Assessment Strategy Mode Cards */}
@@ -286,17 +287,17 @@ export const CreateInterview = () => {
                   setCreationMode('standard');
                   setPopulateMethod('template');
                 }}
-                className={`p-4 rounded-xl border cursor-pointer transition-all ${
+                className={`p-4 rounded-xl border cursor-pointer transition-colors ${
                   creationMode === 'standard'
-                    ? 'border-blue-600 bg-blue-50/50 shadow-xs ring-1 ring-blue-500'
-                    : 'border-slate-200 bg-white hover:border-slate-300'
+                    ? 'border-brand bg-tint-strong/50  ring-1 ring-brand'
+                    : 'border-line bg-white/75 hover:border-line'
                 }`}
               >
                 <div className="flex items-center space-x-2">
-                  <span className={`w-2.5 h-2.5 rounded-full ${creationMode === 'standard' ? 'bg-blue-600' : 'bg-slate-300'}`} />
-                  <span className="text-xs font-bold text-slate-900">Use Pre-made Template</span>
+                  <span className={`w-2.5 h-2.5 rounded-full ${creationMode === 'standard' ? 'bg-brand' : 'bg-line'}`} />
+                  <span className="text-xs font-semibold text-ink">Use Pre-made Template</span>
                 </div>
-                <p className="text-[11px] text-slate-500 mt-1.5 leading-relaxed">
+                <p className="text-[11px] text-muted mt-1.5 leading-relaxed">
                   Use ready-made questions chosen for standard engineering roles.
                 </p>
               </div>
@@ -306,17 +307,17 @@ export const CreateInterview = () => {
                   setCreationMode('custom');
                   setPopulateMethod('manual');
                 }}
-                className={`p-4 rounded-xl border cursor-pointer transition-all ${
+                className={`p-4 rounded-xl border cursor-pointer transition-colors ${
                   creationMode === 'custom'
-                    ? 'border-blue-600 bg-blue-50/50 shadow-xs ring-1 ring-blue-500'
-                    : 'border-slate-200 bg-white hover:border-slate-300'
+                    ? 'border-brand bg-tint-strong/50  ring-1 ring-brand'
+                    : 'border-line bg-white/75 hover:border-line'
                 }`}
               >
                 <div className="flex items-center space-x-2">
-                  <Sparkles className={`w-3.5 h-3.5 ${creationMode === 'custom' ? 'text-blue-600' : 'text-slate-400'}`} />
-                  <span className="text-xs font-bold text-slate-900">Custom Questions</span>
+                  <Sparkles className={`w-3.5 h-3.5 ${creationMode === 'custom' ? 'text-brand' : 'text-muted'}`} />
+                  <span className="text-xs font-semibold text-ink">Custom Questions</span>
                 </div>
-                <p className="text-[11px] text-slate-500 mt-1.5 leading-relaxed">
+                <p className="text-[11px] text-muted mt-1.5 leading-relaxed">
                   Upload a candidate resume or pick specific skills and difficulty levels.
                 </p>
               </div>
@@ -324,19 +325,19 @@ export const CreateInterview = () => {
 
             {/* Custom Mode Progressive Disclosure */}
             {creationMode === 'custom' && (
-              <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
-                <div className="flex items-center space-x-2 text-xs font-bold text-slate-800">
-                  <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+              <div className="p-4 bg-rail/60 border border-line rounded-xl space-y-3">
+                <div className="flex items-center space-x-2 text-xs font-semibold text-ink">
+                  <Sparkles className="w-3.5 h-3.5 text-brand" />
                   <span>Role & Skill Options</span>
                 </div>
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div className="space-y-1">
-                    <label className="font-semibold text-slate-700 block">Experience Level</label>
+                    <label className="font-semibold text-body block">Experience Level</label>
                     <select
                       value={targetSeniority}
                       onChange={(e) => setTargetSeniority(e.target.value)}
-                      className="w-full bg-white border border-slate-200 rounded-md px-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-blue-600 font-medium"
+                      className="w-full bg-white/75 border border-line rounded-md px-3 py-1.5 text-xs text-ink focus:outline-none focus:border-brand font-medium"
                     >
                       <option value="Junior">Junior (1-2 years) — Core fundamentals</option>
                       <option value="Mid-Level">Mid-Level (3-5 years) — Practical coding & design</option>
@@ -346,7 +347,7 @@ export const CreateInterview = () => {
                   </div>
 
                   <div className="space-y-1">
-                    <label className="font-semibold text-slate-700 block">Skills & Topics to Test</label>
+                    <label className="font-semibold text-body block">Skills & Topics to Test</label>
                     <div className="flex flex-wrap gap-1.5 pt-0.5">
                       {['React & Web UI', 'Node.js & APIs', 'System Design', 'PostgreSQL & Databases', 'Microservices & Caching', 'Cloud & DevOps'].map((topic) => {
                         const isSelected = customFocusTopics.includes(topic);
@@ -361,13 +362,14 @@ export const CreateInterview = () => {
                                 setCustomFocusTopics((prev) => [...prev, topic]);
                               }
                             }}
-                            className={`text-[10px] px-2 py-0.5 rounded-md font-semibold transition-colors ${
+                            className={`inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-md font-semibold transition-colors ${
                               isSelected
-                                ? 'bg-blue-600 text-white'
-                                : 'bg-white border border-slate-200 text-slate-700 hover:border-slate-300'
+                                ? 'bg-brand text-white'
+                                : 'bg-white/75 border border-line text-body hover:border-line'
                             }`}
                           >
-                            {isSelected ? '✓ ' : '+ '}{topic}
+                            {isSelected ? <Check className="w-3 h-3" /> : <Plus className="w-3 h-3" />}
+                            <span>{topic}</span>
                           </button>
                         );
                       })}
@@ -377,24 +379,24 @@ export const CreateInterview = () => {
               </div>
             )}
 
-            <div className="space-y-4 pt-1 border-t border-slate-100">
+            <div className="space-y-4 pt-1 border-t border-line">
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-slate-700 block">Position Title *</label>
+                <label className="text-xs font-semibold text-body block">Position Title *</label>
                 <input
                   type="text"
                   placeholder="e.g. Senior Frontend Engineer"
                   {...register('title', { required: 'Position Title is required.' })}
-                  className="w-full bg-white border border-slate-200 rounded-md px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-600"
+                  className="w-full bg-white/75 border border-line rounded-md px-3 py-2 text-xs text-ink focus:outline-none focus:border-brand"
                 />
-                {errors.title && <span className="text-[11px] text-red-600 font-medium">{errors.title.message}</span>}
+                {errors.title && <span className="text-[11px] text-danger font-medium">{errors.title.message}</span>}
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-slate-700 block">Department</label>
+                  <label className="text-xs font-semibold text-body block">Department</label>
                   <select
                     {...register('department')}
-                    className="w-full bg-white border border-slate-200 rounded-md px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-600"
+                    className="w-full bg-white/75 border border-line rounded-md px-3 py-2 text-xs text-ink focus:outline-none focus:border-brand"
                   >
                     <option value="Engineering">Engineering</option>
                     <option value="Product">Product Management</option>
@@ -404,7 +406,7 @@ export const CreateInterview = () => {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-slate-700 block">Assessment Duration (Minutes) *</label>
+                  <label className="text-xs font-semibold text-body block">Assessment Duration (Minutes) *</label>
                   <input
                     type="number"
                     placeholder="30"
@@ -413,18 +415,18 @@ export const CreateInterview = () => {
                       min: { value: 5, message: 'Minimum duration is 5 minutes.' },
                       max: { value: 90, message: 'Maximum duration is 90 minutes.' }
                     })}
-                    className="w-full bg-white border border-slate-200 rounded-md px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-600"
+                    className="w-full bg-white/75 border border-line rounded-md px-3 py-2 text-xs text-ink focus:outline-none focus:border-brand"
                   />
-                  {errors.duration && <span className="text-[11px] text-red-600 font-medium">{errors.duration.message}</span>}
+                  {errors.duration && <span className="text-[11px] text-danger font-medium">{errors.duration.message}</span>}
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-slate-700 block">Interview Format</label>
+                  <label className="text-xs font-semibold text-body block">Interview Format</label>
                   <select
                     {...register('interviewType')}
-                    className="w-full bg-white border border-slate-200 rounded-md px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-600"
+                    className="w-full bg-white/75 border border-line rounded-md px-3 py-2 text-xs text-ink focus:outline-none focus:border-brand"
                   >
                     <option value="async">Recorded Assessment (Asynchronous)</option>
                     <option value="live">Live Interview (Real-Time Conversational)</option>
@@ -432,10 +434,10 @@ export const CreateInterview = () => {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-slate-700 block">Interview Language</label>
+                  <label className="text-xs font-semibold text-body block">Interview Language</label>
                   <select
                     {...register('interviewLanguage')}
-                    className="w-full bg-white border border-slate-200 rounded-md px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-600 font-medium"
+                    className="w-full bg-white/75 border border-line rounded-md px-3 py-2 text-xs text-ink focus:outline-none focus:border-brand font-medium"
                   >
                     <option value="en-IN">English</option>
                     <option value="ta-IN-native">தமிழ் (Tamil)</option>
@@ -444,10 +446,10 @@ export const CreateInterview = () => {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-slate-700 block">Publication Status</label>
+                  <label className="text-xs font-semibold text-body block">Publication Status</label>
                   <select
                     {...register('status')}
-                    className="w-full bg-white border border-slate-200 rounded-md px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-600"
+                    className="w-full bg-white/75 border border-line rounded-md px-3 py-2 text-xs text-ink focus:outline-none focus:border-brand"
                   >
                     <option value="Active">Active</option>
                     <option value="Draft">Draft</option>
@@ -474,24 +476,24 @@ export const CreateInterview = () => {
                   onClick={() => setPopulateMethod(method.id)}
                   className={`p-4 rounded-xl border cursor-pointer transition-colors ${
                     populateMethod === method.id
-                      ? 'border-blue-600 bg-blue-50/40 shadow-xs'
-                      : 'border-slate-200 bg-white hover:border-slate-300'
+                      ? 'border-brand bg-tint-strong/40 '
+                      : 'border-line bg-white/75 hover:border-line'
                   }`}
                 >
-                  <span className="text-xs font-semibold text-slate-900 block">{method.label}</span>
-                  <span className="text-[11px] text-slate-500 mt-1 block leading-relaxed">{method.desc}</span>
+                  <span className="text-xs font-semibold text-ink block">{method.label}</span>
+                  <span className="text-[11px] text-muted mt-1 block leading-relaxed">{method.desc}</span>
                 </div>
               ))}
             </div>
 
             {/* Template selector */}
             {populateMethod === 'template' && (
-              <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-3">
-                <label className="text-xs font-semibold text-slate-900 block">Select a Template</label>
+              <div className="glass-card rounded-card p-5 space-y-3">
+                <label className="text-xs font-semibold text-ink block">Select a Template</label>
                 <select
                   value={selectedTemplateId}
                   onChange={(e) => setSelectedTemplateId(e.target.value)}
-                  className="w-full bg-white border border-slate-200 rounded-md px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-600"
+                  className="w-full bg-white/75 border border-line rounded-md px-3 py-2 text-xs text-ink focus:outline-none focus:border-brand"
                 >
                   <option value="">Select a template...</option>
                   {templates.map((t) => (
@@ -505,14 +507,14 @@ export const CreateInterview = () => {
 
             {/* Resume Upload */}
             {populateMethod === 'resume' && (
-              <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-4">
+              <div className="glass-card rounded-card p-5 space-y-4">
                 <div>
-                  <h3 className="text-xs font-semibold text-slate-900">Upload Resume</h3>
-                  <p className="text-xs text-slate-500 mt-0.5">Upload a resume (PDF, DOCX, or TXT) to automatically create questions based on candidate skills.</p>
+                  <h3 className="text-xs font-semibold text-ink">Upload Resume</h3>
+                  <p className="text-xs text-muted mt-0.5">Upload a resume (PDF, DOCX, or TXT) to automatically create questions based on candidate skills.</p>
                 </div>
 
                 {!resumeFileName ? (
-                  <div className="border border-dashed border-slate-300 rounded-lg p-6 text-center hover:border-blue-500 transition-colors relative cursor-pointer bg-slate-50/50">
+                  <div className="border border-dashed border-line rounded-lg p-6 text-center hover:border-brand transition-colors relative cursor-pointer bg-rail/60">
                     <input
                       type="file"
                       accept=".pdf,.doc,.docx,.txt"
@@ -521,23 +523,23 @@ export const CreateInterview = () => {
                       className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
                     />
                     <div className="flex flex-col items-center justify-center space-y-2">
-                      <Upload className="w-5 h-5 text-slate-400" />
-                      <span className="text-xs font-medium text-slate-800">Upload resume file</span>
-                      <span className="text-[11px] text-slate-400">PDF, DOCX, or TXT up to 5MB</span>
+                      <Upload className="w-5 h-5 text-muted" />
+                      <span className="text-xs font-medium text-ink">Upload resume file</span>
+                      <span className="text-[11px] text-muted">PDF, DOCX, or TXT up to 5MB</span>
                     </div>
                   </div>
                 ) : (
-                  <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg flex items-center justify-between shadow-xs">
+                  <div className="p-3 bg-rail/60 border border-line rounded-lg flex items-center justify-between">
                     <div className="flex items-center space-x-2.5">
-                      <FileText className="w-4 h-4 text-blue-600" />
+                      <FileText className="w-4 h-4 text-brand" />
                       <div>
-                        <span className="text-xs font-medium text-slate-900">{resumeFileName}</span>
-                        <span className="text-[10px] text-slate-400 block">{resumeFileSize}</span>
+                        <span className="text-xs font-medium text-ink">{resumeFileName}</span>
+                        <span className="text-[10px] text-muted block">{resumeFileSize}</span>
                       </div>
                     </div>
                     <button
                       onClick={handleResetResume}
-                      className="text-xs text-slate-500 hover:text-red-600 font-medium"
+                      className="text-xs text-muted hover:text-danger font-medium"
                     >
                       Remove
                     </button>
@@ -545,8 +547,8 @@ export const CreateInterview = () => {
                 )}
 
                 {analyzingResume && (
-                  <div className="p-3 bg-blue-50/60 border border-blue-100 rounded-lg flex items-center space-x-2.5 text-xs text-blue-800">
-                    <div className="w-3.5 h-3.5 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
+                  <div className="p-3 bg-tint-strong/60 border border-line rounded-lg flex items-center space-x-2.5 text-xs text-brand-deep">
+                    <div className="w-3.5 h-3.5 border-2 border-brand border-t-transparent rounded-full animate-spin" />
                     <span>{analysisProgress || 'Analyzing resume...'}</span>
                   </div>
                 )}
@@ -555,21 +557,21 @@ export const CreateInterview = () => {
 
             {/* Manual Add Question */}
             {populateMethod === 'manual' && (
-              <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-3">
-                <h3 className="text-xs font-semibold text-slate-900">Add Custom Question</h3>
+              <div className="glass-card rounded-card p-5 space-y-3">
+                <h3 className="text-xs font-semibold text-ink">Add Custom Question</h3>
                 <div className="space-y-3">
                   <input
                     type="text"
                     placeholder="Enter question prompt..."
                     value={newQuestionText}
                     onChange={(e) => setNewQuestionText(e.target.value)}
-                    className="w-full bg-white border border-slate-200 rounded-md px-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-blue-600"
+                    className="w-full bg-white/75 border border-line rounded-md px-3 py-1.5 text-xs text-ink focus:outline-none focus:border-brand"
                   />
                   <div className="grid grid-cols-3 gap-2.5">
                     <select
                       value={newQuestionCategory}
                       onChange={(e) => setNewQuestionCategory(e.target.value)}
-                      className="bg-white border border-slate-200 rounded-md px-2.5 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-blue-600"
+                      className="bg-white/75 border border-line rounded-md px-2.5 py-1.5 text-xs text-ink focus:outline-none focus:border-brand"
                     >
                       <option value="React">React</option>
                       <option value="System Design">System Design</option>
@@ -582,7 +584,7 @@ export const CreateInterview = () => {
                       placeholder="Time (sec)"
                       value={newQuestionDuration}
                       onChange={(e) => setNewQuestionDuration(e.target.value)}
-                      className="bg-white border border-slate-200 rounded-md px-2.5 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-blue-600"
+                      className="bg-white/75 border border-line rounded-md px-2.5 py-1.5 text-xs text-ink focus:outline-none focus:border-brand"
                     />
                     <Button onClick={handleAddQuestion} size="xs" variant="secondary" icon={Plus}>
                       Add
@@ -595,13 +597,13 @@ export const CreateInterview = () => {
             {/* Question List Preview */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-900">
+                <span className="text-xs font-semibold text-ink">
                   Questions Selected ({selectedQuestions.length})
                 </span>
                 {selectedQuestions.length > 0 && (
                   <button
                     onClick={() => setSelectedQuestions([])}
-                    className="text-[11px] text-red-600 hover:underline"
+                    className="text-[11px] text-danger hover:underline"
                   >
                     Clear all
                   </button>
@@ -609,27 +611,27 @@ export const CreateInterview = () => {
               </div>
 
               {selectedQuestions.length === 0 ? (
-                <div className="p-8 text-center border border-dashed border-slate-200 rounded-xl bg-white">
-                  <p className="text-xs text-slate-500">No questions added yet. Pick a template, upload a resume, or add custom questions above.</p>
+                <div className="p-8 text-center border border-dashed border-line rounded-xl bg-white/75">
+                  <p className="text-xs text-muted">No questions added yet. Pick a template, upload a resume, or add custom questions above.</p>
                 </div>
               ) : (
                 <div className="space-y-2 max-h-72 overflow-y-auto">
                   {selectedQuestions.map((q, idx) => (
                     <div
                       key={q.id || idx}
-                      className="p-3 bg-white border border-slate-200 rounded-lg flex items-start justify-between space-x-3 shadow-xs"
+                      className="p-3 glass-card rounded-control flex items-start justify-between space-x-3"
                     >
                       <div className="space-y-1 flex-1">
                         <div className="flex items-center space-x-2">
-                          <span className="text-[11px] font-bold text-blue-600">Q{idx + 1}</span>
+                          <span className="text-[11px] font-semibold text-brand">Q{idx + 1}</span>
                           <Badge variant="secondary" size="xs">{q.category}</Badge>
-                          <span className="text-[10px] text-slate-400">{q.duration || 180}s</span>
+                          <span className="text-[10px] text-muted">{q.duration || 180}s</span>
                         </div>
-                        <p className="text-xs text-slate-800 font-medium">{q.text}</p>
+                        <p className="text-xs text-ink font-medium">{q.text}</p>
                       </div>
                       <button
                         onClick={() => handleRemoveQuestion(q.id)}
-                        className="text-slate-400 hover:text-red-600 p-1"
+                        className="text-muted hover:text-danger p-1"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -643,58 +645,58 @@ export const CreateInterview = () => {
 
         {/* Step 3: Interview Rules & Proctoring */}
         {step === 3 && (
-          <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-7 shadow-xs space-y-5">
+          <div className="glass-card rounded-card p-6 sm:p-7 space-y-5">
             <div>
-              <h2 className="text-base font-bold text-slate-900">Interview Rules</h2>
-              <p className="text-xs text-slate-500 mt-0.5">Choose which rules to turn on for the candidate during the interview.</p>
+              <h2 className="text-base font-semibold text-ink">Interview Rules</h2>
+              <p className="text-xs text-muted mt-0.5">Choose which rules to turn on for the candidate during the interview.</p>
             </div>
 
             <div className="space-y-3">
-              <label className="flex items-start space-x-3 p-3.5 rounded-lg border border-slate-200 bg-slate-50/50 hover:bg-slate-50 cursor-pointer transition-colors">
+              <label className="flex items-start space-x-3 p-3.5 rounded-lg border border-line bg-rail/60 hover:bg-rail/60 cursor-pointer transition-colors">
                 <input
                   type="checkbox"
                   {...register('proctorTabSwitch')}
-                  className="mt-0.5 rounded text-blue-600 focus:ring-blue-500"
+                  className="mt-0.5 rounded text-brand focus:ring-brand"
                 />
                 <div>
-                  <span className="text-xs font-semibold text-slate-900 block">Track tab switching</span>
-                  <span className="text-[11px] text-slate-500">Alert if the candidate switches to another browser tab or window.</span>
+                  <span className="text-xs font-semibold text-ink block">Track tab switching</span>
+                  <span className="text-[11px] text-muted">Alert if the candidate switches to another browser tab or window.</span>
                 </div>
               </label>
 
-              <label className="flex items-start space-x-3 p-3.5 rounded-lg border border-slate-200 bg-slate-50/50 hover:bg-slate-50 cursor-pointer transition-colors">
+              <label className="flex items-start space-x-3 p-3.5 rounded-lg border border-line bg-rail/60 hover:bg-rail/60 cursor-pointer transition-colors">
                 <input
                   type="checkbox"
                   {...register('proctorBlockCopyPaste')}
-                  className="mt-0.5 rounded text-blue-600 focus:ring-blue-500"
+                  className="mt-0.5 rounded text-brand focus:ring-brand"
                 />
                 <div>
-                  <span className="text-xs font-semibold text-slate-900 block">Block copy and paste</span>
-                  <span className="text-[11px] text-slate-500">Prevent pasting code or text from outside sources into answers.</span>
+                  <span className="text-xs font-semibold text-ink block">Block copy and paste</span>
+                  <span className="text-[11px] text-muted">Prevent pasting code or text from outside sources into answers.</span>
                 </div>
               </label>
 
-              <label className="flex items-start space-x-3 p-3.5 rounded-lg border border-slate-200 bg-slate-50/50 hover:bg-slate-50 cursor-pointer transition-colors">
+              <label className="flex items-start space-x-3 p-3.5 rounded-lg border border-line bg-rail/60 hover:bg-rail/60 cursor-pointer transition-colors">
                 <input
                   type="checkbox"
                   {...register('proctorScreenShare')}
-                  className="mt-0.5 rounded text-blue-600 focus:ring-blue-500"
+                  className="mt-0.5 rounded text-brand focus:ring-brand"
                 />
                 <div>
-                  <span className="text-xs font-semibold text-slate-900 block">Require full-screen mode</span>
-                  <span className="text-[11px] text-slate-500">Ask candidates to stay in full screen during the interview.</span>
+                  <span className="text-xs font-semibold text-ink block">Require full-screen mode</span>
+                  <span className="text-[11px] text-muted">Ask candidates to stay in full screen during the interview.</span>
                 </div>
               </label>
 
-              <label className="flex items-start space-x-3 p-3.5 rounded-lg border border-slate-200 bg-slate-50/50 hover:bg-slate-50 cursor-pointer transition-colors">
+              <label className="flex items-start space-x-3 p-3.5 rounded-lg border border-line bg-rail/60 hover:bg-rail/60 cursor-pointer transition-colors">
                 <input
                   type="checkbox"
                   {...register('voiceGuide')}
-                  className="mt-0.5 rounded text-blue-600 focus:ring-blue-500"
+                  className="mt-0.5 rounded text-brand focus:ring-brand"
                 />
                 <div>
-                  <span className="text-xs font-semibold text-slate-900 block">Voice narration</span>
-                  <span className="text-[11px] text-slate-500">Read out interview questions aloud using a natural AI voice.</span>
+                  <span className="text-xs font-semibold text-ink block">Voice narration</span>
+                  <span className="text-[11px] text-muted">Read out interview questions aloud using a natural AI voice.</span>
                 </div>
               </label>
             </div>
@@ -703,30 +705,30 @@ export const CreateInterview = () => {
 
         {/* Step 4: Finalize & Review */}
         {step === 4 && (
-          <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-7 shadow-xs space-y-5">
+          <div className="glass-card rounded-card p-6 sm:p-7 space-y-5">
             <div>
-              <h2 className="text-base font-bold text-slate-900">Review & Publish Interview</h2>
-              <p className="text-xs text-slate-500 mt-0.5">Check your interview settings before publishing.</p>
+              <h2 className="text-base font-semibold text-ink">Review & Publish Interview</h2>
+              <p className="text-xs text-muted mt-0.5">Check your interview settings before publishing.</p>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-4 p-4 bg-slate-50 rounded-lg border border-slate-200 text-xs">
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-4 p-4 bg-rail/60 rounded-lg border border-line text-xs">
               <div>
-                <span className="text-slate-500 font-medium block">Position Title</span>
-                <span className="font-semibold text-slate-900 mt-0.5 block">{formValues.title}</span>
+                <span className="text-muted font-medium block">Position Title</span>
+                <span className="font-semibold text-ink mt-0.5 block">{formValues.title}</span>
               </div>
               <div>
-                <span className="text-slate-500 font-medium block">Department</span>
-                <span className="font-semibold text-slate-900 mt-0.5 block">{formValues.department}</span>
+                <span className="text-muted font-medium block">Department</span>
+                <span className="font-semibold text-ink mt-0.5 block">{formValues.department}</span>
               </div>
               <div>
-                <span className="text-slate-500 font-medium block">Format</span>
-                <span className="font-semibold text-slate-900 mt-0.5 block">
+                <span className="text-muted font-medium block">Format</span>
+                <span className="font-semibold text-ink mt-0.5 block">
                   {formValues.interviewType === 'live' ? 'Live Interview' : 'Recorded Assessment'}
                 </span>
               </div>
               <div>
-                <span className="text-slate-500 font-medium block">Language</span>
-                <span className="font-semibold text-slate-900 mt-0.5 block">
+                <span className="text-muted font-medium block">Language</span>
+                <span className="font-semibold text-ink mt-0.5 block">
                   {formValues.interviewLanguage === 'ta-IN-codemix'
                     ? 'Tamil + English'
                     : formValues.interviewLanguage === 'ta-IN-native'
@@ -735,19 +737,19 @@ export const CreateInterview = () => {
                 </span>
               </div>
               <div>
-                <span className="text-slate-500 font-medium block">Duration</span>
-                <span className="font-semibold text-slate-900 mt-0.5 block">{formValues.duration} mins</span>
+                <span className="text-muted font-medium block">Duration</span>
+                <span className="font-semibold text-ink mt-0.5 block">{formValues.duration} mins</span>
               </div>
             </div>
 
             <div className="space-y-2">
-              <span className="text-xs font-semibold text-slate-700 block">
+              <span className="text-xs font-semibold text-body block">
                 Configured Questions ({selectedQuestions.length})
               </span>
-              <div className="divide-y divide-slate-100 border border-slate-200 rounded-lg max-h-56 overflow-y-auto bg-white">
+              <div className="divide-y divide-line border border-line rounded-lg max-h-56 overflow-y-auto bg-white/75">
                 {selectedQuestions.map((q, idx) => (
-                  <div key={q.id || idx} className="p-3 text-xs flex justify-between items-center hover:bg-slate-50 transition-colors">
-                    <span className="text-slate-900 font-medium">{idx + 1}. {q.text}</span>
+                  <div key={q.id || idx} className="p-3 text-xs flex justify-between items-center hover:bg-rail/60 transition-colors">
+                    <span className="text-ink font-medium">{idx + 1}. {q.text}</span>
                     <Badge variant="secondary" size="xs">{q.category}</Badge>
                   </div>
                 ))}
@@ -758,7 +760,7 @@ export const CreateInterview = () => {
       </div>
 
       {/* Navigation Buttons */}
-      <div className="flex items-center justify-between pt-4 border-t border-slate-200 select-none">
+      <div className="flex items-center justify-between pt-4 border-t border-line select-none">
         <Button
           onClick={() => step > 1 && setStep(step - 1)}
           variant="secondary"

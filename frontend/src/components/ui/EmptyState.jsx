@@ -4,8 +4,8 @@ import { Button } from './Button';
 
 export const EmptyState = ({
   icon: Icon = Inbox,
-  title = 'No records found',
-  description = 'There are no active records in this view yet. Start by creating a new assessment.',
+  title = 'No records yet',
+  description = 'There is nothing in this view yet. Create an assessment to get started.',
   actionLabel = null,
   onAction = null,
   secondaryActionLabel = null,
@@ -13,13 +13,15 @@ export const EmptyState = ({
   className = '',
 }) => {
   return (
-    <div className={`flex flex-col items-center justify-center text-center p-8 md:p-12 border border-dashed border-slate-200 rounded-xl bg-slate-50/50 ${className}`}>
-      <div className="p-3.5 bg-blue-50 border border-blue-100 rounded-2xl text-blue-600 mb-4 shadow-xs">
-        <Icon className="w-7 h-7 stroke-[1.75]" />
+    <div
+      className={`flex flex-col items-center justify-center rounded-card border border-dashed border-line bg-white/75 p-8 text-center md:p-12 ${className}`}
+    >
+      <div className="mb-4 rounded-panel border border-line bg-tint-strong p-3.5 text-brand">
+        <Icon className="h-7 w-7 stroke-[1.5]" />
       </div>
-      <h3 className="text-sm md:text-base font-bold text-slate-900 mb-1.5">{title}</h3>
-      <p className="text-xs md:text-sm text-slate-500 max-w-md mb-6 leading-relaxed">{description}</p>
-      
+      <h3 className="mb-1.5 text-sm font-semibold text-ink md:text-base">{title}</h3>
+      <p className="mb-6 max-w-md text-xs leading-relaxed text-muted md:text-sm">{description}</p>
+
       <div className="flex flex-wrap items-center justify-center gap-2.5">
         {actionLabel && onAction && (
           <Button onClick={onAction} size="sm" variant="primary" icon={ArrowRight} iconPosition="right">

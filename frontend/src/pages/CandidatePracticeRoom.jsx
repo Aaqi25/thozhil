@@ -295,28 +295,28 @@ export const CandidatePracticeRoom = () => {
   const lineCount = (code.match(/\n/g) || []).length + 1;
 
   return (
-    <div className="h-screen w-screen flex flex-col bg-[#0b0f17] text-slate-200 font-sans select-none overflow-hidden text-left">
+    <div className="h-screen w-screen flex flex-col bg-canvas text-ink font-sans select-none overflow-hidden text-left">
       
       {/* Top Navigation Bar */}
-      <header className="h-14 bg-[#111827] border-b border-white/10 px-4 flex items-center justify-between shrink-0 z-30">
+      <header className="h-14 border-b border-line bg-white/70 px-4 flex items-center justify-between shrink-0 z-30">
         <div className="flex items-center space-x-3">
           <button
             onClick={() => navigate('/candidate/practice')}
-            className="flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-slate-300 hover:text-white transition-colors border border-white/5"
+            className="flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-white/70 hover:bg-tint text-xs text-muted hover:text-ink transition-colors border border-line/70"
             title="Return to Practice Sandbox Hub"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Exit Sandbox</span>
           </button>
 
-          <div className="h-4 w-px bg-white/10" />
+          <div className="h-4 w-px bg-white/70" />
 
           <div className="flex items-center space-x-2">
-            <span className="text-xs font-bold text-white tracking-tight truncate max-w-xs sm:max-w-md">
+            <span className="text-xs font-semibold text-ink tracking-tight truncate max-w-xs sm:max-w-md">
               {challenge.title}
             </span>
             <Badge variant="primary" size="xs">{challenge.track}</Badge>
-            <span className="text-[10px] font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 hidden md:inline">
+            <span className="text-[10px] font-semibold text-success bg-success/10 px-2 py-0.5 rounded border border-success/50 hidden md:inline">
               Ungraded Sandbox
             </span>
           </div>
@@ -332,22 +332,22 @@ export const CandidatePracticeRoom = () => {
               setIsMicActive(next);
               showToast(next ? 'Speech practice mic active — think out loud!' : 'Speech mic muted.', 'primary');
             }}
-            className={`flex items-center space-x-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all border ${
+            className={`flex items-center space-x-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors border ${
               isMicActive
-                ? 'bg-rose-600/20 border-rose-500/40 text-rose-300 animate-pulse'
-                : 'bg-white/5 border-white/10 text-slate-400 hover:text-white'
+                ? 'bg-danger/20 border-danger/40 text-danger'
+                : 'bg-white/70 border-line text-muted hover:text-ink'
             }`}
             title="Practice articulating your thoughts out loud"
           >
-            {isMicActive ? <Mic className="w-3.5 h-3.5 text-rose-400" /> : <MicOff className="w-3.5 h-3.5" />}
+            {isMicActive ? <Mic className="w-3.5 h-3.5 text-danger" /> : <MicOff className="w-3.5 h-3.5" />}
             <span className="hidden sm:inline">
               {isMicActive ? `Articulating (${formatTimer(micSeconds)})` : 'Practice Speaking'}
             </span>
           </button>
 
           {/* Session Timer */}
-          <div className="flex items-center space-x-1.5 text-xs font-mono bg-white/5 border border-white/10 px-2.5 py-1.5 rounded-lg text-slate-300">
-            <Clock className="w-3.5 h-3.5 text-blue-400" />
+          <div className="flex items-center space-x-1.5 text-xs font-mono bg-white/70 border border-line px-2.5 py-1.5 rounded-lg text-muted">
+            <Clock className="w-3.5 h-3.5 text-brand" />
             <span>{formatTimer(elapsedSeconds)}</span>
           </div>
 
@@ -358,7 +358,7 @@ export const CandidatePracticeRoom = () => {
                 setCode(challenge.starterCode || '');
               }
             }}
-            className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-colors border border-white/5"
+            className="p-1.5 rounded-lg bg-white/70 hover:bg-tint text-muted hover:text-ink transition-colors border border-line/70"
             title="Reset code to starter template"
           >
             <RotateCcw className="w-4 h-4" />
@@ -372,7 +372,7 @@ export const CandidatePracticeRoom = () => {
             size="sm"
             icon={Play}
             iconPosition="left"
-            className="bg-white/10 hover:bg-white/15 text-white border-white/15 text-xs"
+            className="bg-brand hover:bg-brand-deep text-ink border-transparent text-xs"
           >
             {isRunningTests ? 'Running...' : 'Run Tests'}
           </Button>
@@ -395,10 +395,10 @@ export const CandidatePracticeRoom = () => {
       <div className="flex-1 grid grid-cols-12 gap-0 overflow-hidden">
         
         {/* LEFT PANEL: Problem Statement, Test Cases, & AI Hints */}
-        <div className="col-span-12 lg:col-span-5 border-r border-white/10 bg-[#0e1420] flex flex-col h-full overflow-hidden">
+        <div className="col-span-12 lg:col-span-5 border-r border-line bg-white/50 flex flex-col h-full overflow-hidden">
           
           {/* Left Tabs Bar */}
-          <div className="h-10 bg-[#141b2d] border-b border-white/10 px-3 flex items-center space-x-1 text-xs shrink-0">
+          <div className="h-10 bg-tint/60 border-b border-line px-3 flex items-center space-x-1 text-xs shrink-0">
             {[
               { id: 'spec', label: 'Problem Spec', icon: FileCode },
               { id: 'tests', label: `Test Cases (${challenge.testCases?.length || 0})`, icon: CheckCircle2 },
@@ -411,8 +411,8 @@ export const CandidatePracticeRoom = () => {
                   onClick={() => setActiveLeftTab(tab.id)}
                   className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-md font-semibold transition-colors ${
                     activeLeftTab === tab.id
-                      ? 'bg-blue-600 text-white shadow-xs'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-brand text-white '
+                      : 'text-muted hover:text-ink'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -423,28 +423,28 @@ export const CandidatePracticeRoom = () => {
           </div>
 
           {/* Tab Content Container */}
-          <div className="flex-1 p-5 overflow-y-auto text-xs space-y-4 leading-relaxed font-sans text-slate-300">
+          <div className="flex-1 p-5 overflow-y-auto text-xs space-y-4 leading-relaxed font-sans text-muted">
             
             {/* 1. Problem Spec Tab */}
             {activeLeftTab === 'spec' && (
               <div className="space-y-4">
                 <div className="space-y-1">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-blue-400">
+                  <span className="text-[10px] font-semibold text-brand">
                     Challenge Description
                   </span>
-                  <h2 className="text-base font-bold text-white">{challenge.title}</h2>
+                  <h2 className="text-base font-semibold text-ink">{challenge.title}</h2>
                 </div>
 
-                <div className="p-4 bg-white/[0.03] rounded-xl border border-white/[0.06] text-slate-200 whitespace-pre-wrap leading-relaxed space-y-2">
+                <div className="p-4 bg-white/70 rounded-xl border border-line text-ink whitespace-pre-wrap leading-relaxed space-y-2">
                   {challenge.problemStatement || challenge.description}
                 </div>
 
-                <div className="p-3 bg-blue-500/10 border border-blue-500/20 rounded-xl space-y-1 text-blue-200">
-                  <div className="flex items-center space-x-1.5 font-bold text-xs">
-                    <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+                <div className="p-3 bg-brand/10 border border-brand/20 rounded-xl space-y-1 text-brand-soft">
+                  <div className="flex items-center space-x-1.5 font-semibold text-xs">
+                    <Sparkles className="w-3.5 h-3.5 text-brand" />
                     <span>Practice Articulation Tip:</span>
                   </div>
-                  <p className="text-[11px] text-blue-300 leading-snug">
+                  <p className="text-[11px] text-brand leading-snug">
                     Before writing code, spend 60 seconds explaining your intended data structures and Big-O targets out loud.
                   </p>
                 </div>
@@ -454,9 +454,9 @@ export const CandidatePracticeRoom = () => {
             {/* 2. Test Cases Tab */}
             {activeLeftTab === 'tests' && (
               <div className="space-y-3">
-                <div className="flex items-center justify-between pb-1 border-b border-white/10">
-                  <span className="font-bold text-white text-xs">Automated Test Execution</span>
-                  <span className="text-[10px] text-slate-400 font-mono">
+                <div className="flex items-center justify-between pb-1 border-b border-line">
+                  <span className="font-semibold text-ink text-xs">Automated Test Execution</span>
+                  <span className="text-[10px] text-muted font-mono">
                     {testResults.length > 0
                       ? `${testResults.filter((r) => r.passed).length}/${testResults.length} Passed`
                       : 'Awaiting execution'}
@@ -468,38 +468,38 @@ export const CandidatePracticeRoom = () => {
                     {testResults.map((res) => (
                       <div
                         key={res.id}
-                        className={`p-3 rounded-xl border text-xs space-y-1.5 transition-all ${
+                        className={`p-3 rounded-xl border text-xs space-y-1.5 transition-colors ${
                           res.passed
-                            ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-200'
-                            : 'bg-rose-500/10 border-rose-500/30 text-rose-200'
+                            ? 'bg-success/10 border-success/50 text-success'
+                            : 'bg-danger/10 border-danger/30 text-danger'
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <span className="font-bold font-mono text-[11px]">Test Case #{res.id}</span>
+                          <span className="font-semibold font-mono text-[11px]">Test Case #{res.id}</span>
                           <div className="flex items-center space-x-2">
-                            <span className="text-[10px] font-mono text-slate-400">{res.latencyMs}ms</span>
+                            <span className="text-[10px] font-mono text-muted">{res.latencyMs}ms</span>
                             <Badge variant={res.passed ? 'success' : 'danger'} size="xs">
                               {res.passed ? 'PASSED' : 'FAILED'}
                             </Badge>
                           </div>
                         </div>
 
-                        <div className="font-mono text-[11px] space-y-0.5 bg-black/40 p-2 rounded-lg text-slate-300">
-                          <div><span className="text-slate-500">Input:</span> {res.input}</div>
-                          <div><span className="text-slate-500">Expected:</span> <span className="text-emerald-300">{res.expected}</span></div>
-                          <div><span className="text-slate-500">Actual:</span> <span className={res.passed ? 'text-emerald-300' : 'text-rose-400 font-bold'}>{res.actual}</span></div>
+                        <div className="font-mono text-[11px] space-y-0.5 bg-rail/70 p-2 rounded-lg text-muted">
+                          <div><span className="text-muted">Input:</span> {res.input}</div>
+                          <div><span className="text-muted">Expected:</span> <span className="text-success">{res.expected}</span></div>
+                          <div><span className="text-muted">Actual:</span> <span className={res.passed ? 'text-success' : 'text-danger font-semibold'}>{res.actual}</span></div>
                         </div>
 
-                        {res.note && <p className="text-[10px] text-slate-400 italic">{res.note}</p>}
+                        {res.note && <p className="text-[10px] text-muted">{res.note}</p>}
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <div className="p-8 text-center text-slate-400 bg-white/[0.02] rounded-xl border border-white/[0.06] space-y-2">
-                    <Terminal className="w-8 h-8 text-slate-500 mx-auto" />
-                    <p className="font-semibold text-white">No test results yet.</p>
-                    <p className="text-[11px] text-slate-500">
-                      Click <strong className="text-blue-400">"Run Tests"</strong> (or press <kbd className="bg-white/10 px-1 py-0.5 rounded text-white">Cmd+Enter</kbd>) to validate your code.
+                  <div className="p-8 text-center text-muted bg-white/70 rounded-xl border border-line space-y-2">
+                    <Terminal className="w-8 h-8 text-muted mx-auto" />
+                    <p className="font-semibold text-ink">No test results yet.</p>
+                    <p className="text-[11px] text-muted">
+                      Click <strong className="text-brand">"Run Tests"</strong> (or press <kbd className="bg-white/70 px-1 py-0.5 rounded text-ink">Cmd+Enter</kbd>) to validate your code.
                     </p>
                   </div>
                 )}
@@ -510,8 +510,8 @@ export const CandidatePracticeRoom = () => {
             {activeLeftTab === 'hints' && (
               <div className="space-y-4">
                 <div className="space-y-1">
-                  <h3 className="font-bold text-white text-xs">Progressive AI Coaching Hints</h3>
-                  <p className="text-[11px] text-slate-400">
+                  <h3 className="font-semibold text-ink text-xs">Progressive AI Coaching Hints</h3>
+                  <p className="text-[11px] text-muted">
                     Reveal hints one level at a time to unblock your implementation without spoiling the solution.
                   </p>
                 </div>
@@ -524,14 +524,14 @@ export const CandidatePracticeRoom = () => {
                     return (
                       <div
                         key={level}
-                        className={`p-4 rounded-xl border transition-all ${
+                        className={`p-4 rounded-xl border transition-colors ${
                           isUnlocked
-                            ? 'bg-white/[0.04] border-white/15 text-slate-200'
-                            : 'bg-white/[0.01] border-white/[0.05] text-slate-500'
+                            ? 'bg-white/70 border-line text-ink'
+                            : 'bg-white/70 border-line text-muted'
                         }`}
                       >
                         <div className="flex items-center justify-between mb-1.5">
-                          <span className="font-bold text-xs flex items-center space-x-1.5 text-amber-400">
+                          <span className="font-semibold text-xs flex items-center space-x-1.5 text-warning">
                             <Lightbulb className="w-3.5 h-3.5" />
                             <span>Hint Level {level} {level === 1 ? '(Conceptual)' : level === 2 ? '(Edge Cases)' : '(Algorithm Blueprint)'}</span>
                           </span>
@@ -539,17 +539,17 @@ export const CandidatePracticeRoom = () => {
                           {!isUnlocked && (
                             <button
                               onClick={() => setUnlockedHintLevel(level)}
-                              className="text-[10px] font-semibold bg-blue-600 hover:bg-blue-500 text-white px-2.5 py-1 rounded transition-colors"
+                              className="text-[10px] font-semibold bg-brand hover:bg-brand-deep text-white px-2.5 py-1 rounded transition-colors"
                             >
-                              Unlock Hint
+                              Show Hint
                             </button>
                           )}
                         </div>
 
                         {isUnlocked ? (
-                          <p className="text-xs text-slate-300 leading-relaxed font-sans">{hintText}</p>
+                          <p className="text-xs text-muted leading-relaxed font-sans">{hintText}</p>
                         ) : (
-                          <p className="text-xs text-slate-600 italic">Hint locked. Click unlock if you need guidance.</p>
+                          <p className="text-xs text-body">Hint hidden. Select Show Hint if you need guidance.</p>
                         )}
                       </div>
                     );
@@ -562,29 +562,29 @@ export const CandidatePracticeRoom = () => {
         </div>
 
         {/* RIGHT PANEL: Code Editor & Live Workspace */}
-        <div className="col-span-12 lg:col-span-7 bg-[#0d1117] flex flex-col h-full overflow-hidden">
+        <div className="col-span-12 lg:col-span-7 bg-white/70 flex flex-col h-full overflow-hidden">
           
           {/* Editor Header Bar */}
-          <div className="h-10 bg-[#161b22] border-b border-white/10 px-4 flex items-center justify-between shrink-0 text-xs">
+          <div className="h-10 bg-tint/70 border-b border-line px-4 flex items-center justify-between shrink-0 text-xs">
             <div className="flex items-center space-x-2">
-              <span className="text-blue-400 font-semibold flex items-center space-x-1 bg-[#0d1117] px-2.5 py-1 rounded-t border-t border-x border-white/10 font-mono text-[11px]">
-                <Terminal className="w-3 h-3 text-blue-400" />
+              <span className="text-brand font-semibold flex items-center space-x-1 bg-white/70 px-2.5 py-1 rounded-t border-t border-x border-line font-mono text-[11px]">
+                <Terminal className="w-3 h-3 text-brand" />
                 <span>solution.js</span>
               </span>
-              <span className="text-[10px] text-slate-500 font-mono">UTF-8</span>
+              <span className="text-[10px] text-muted font-mono">UTF-8</span>
             </div>
 
-            <div className="flex items-center space-x-3 text-slate-400 text-[11px]">
+            <div className="flex items-center space-x-3 text-muted text-[11px]">
               <span className="font-mono">Lines: {lineCount}</span>
               <span>•</span>
-              <span className="hidden sm:inline">Press <kbd className="bg-white/10 px-1 py-0.5 rounded text-slate-200">Cmd+Enter</kbd> to Run</span>
+              <span className="hidden sm:inline">Press <kbd className="bg-white/70 px-1 py-0.5 rounded text-ink">Cmd+Enter</kbd> to Run</span>
             </div>
           </div>
 
           {/* Interactive Code Editor Area with Line Numbers */}
-          <div className="flex-1 flex overflow-hidden bg-[#0d1117]">
+          <div className="flex-1 flex overflow-hidden bg-white/70">
             {/* Line Numbers Gutter */}
-            <div className="w-12 bg-[#090d14] text-slate-600 font-mono text-xs text-right py-4 pr-3 select-none leading-relaxed border-r border-white/5 overflow-hidden">
+            <div className="w-12 bg-rail/70 text-body font-mono text-xs text-right py-4 pr-3 select-none leading-relaxed border-r border-line/70 overflow-hidden">
               {Array.from({ length: Math.max(lineCount, 25) }, (_, i) => (
                 <div key={i}>{i + 1}</div>
               ))}
@@ -597,7 +597,7 @@ export const CandidatePracticeRoom = () => {
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
                 onKeyDown={handleEditorKeyDown}
-                className="w-full h-full bg-transparent text-slate-100 font-mono text-xs p-4 focus:outline-none leading-relaxed resize-none whitespace-pre overflow-auto"
+                className="w-full h-full bg-transparent text-ink font-mono text-xs p-4 focus:outline-none leading-relaxed resize-none whitespace-pre overflow-auto"
                 spellCheck="false"
                 autoCapitalize="off"
                 autoComplete="off"
@@ -606,15 +606,15 @@ export const CandidatePracticeRoom = () => {
           </div>
 
           {/* Bottom Execution Bar */}
-          <div className="h-12 bg-[#161b22] border-t border-white/10 px-4 flex items-center justify-between shrink-0">
-            <div className="flex items-center space-x-2 text-xs text-slate-400">
+          <div className="h-12 bg-tint/70 border-t border-line px-4 flex items-center justify-between shrink-0">
+            <div className="flex items-center space-x-2 text-xs text-muted">
               {isMicActive ? (
-                <span className="text-rose-400 flex items-center space-x-1 text-[11px] font-semibold animate-pulse">
-                  <span className="w-2 h-2 rounded-full bg-rose-500" />
+                <span className="text-danger flex items-center space-x-1 text-[11px] font-semibold">
+                  <span className="w-2 h-2 rounded-full bg-danger" />
                   <span>Audio Speech Recording Active</span>
                 </span>
               ) : (
-                <span className="text-slate-500 text-[11px]">Code is running in local client container</span>
+                <span className="text-muted text-[11px]">Code is running in local client container</span>
               )}
             </div>
 
@@ -652,34 +652,34 @@ export const CandidatePracticeRoom = () => {
           title="Practice Sandbox Evaluation"
           size="lg"
         >
-          <div className="space-y-5 text-left text-slate-900 font-sans">
+          <div className="space-y-5 text-left text-ink font-sans">
             
             {/* Reassurance Banner */}
-            <div className="p-3 bg-blue-50 border border-blue-200 rounded-xl flex items-center justify-between text-xs text-blue-800">
+            <div className="p-3 bg-tint-strong border border-brand/20 rounded-xl flex items-center justify-between text-xs text-brand-deep">
               <span className="flex items-center space-x-1.5 font-semibold">
-                <ShieldCheck className="w-4 h-4 text-blue-600" />
+                <ShieldCheck className="w-4 h-4 text-brand" />
                 <span>100% Private Practice Record</span>
               </span>
-              <span className="text-[11px] text-blue-600">Not shared with recruiters</span>
+              <span className="text-[11px] text-brand">Not shared with recruiters</span>
             </div>
 
             {/* Overall Score Gauge */}
-            <div className="flex items-center justify-between p-5 bg-slate-50 border border-slate-200 rounded-xl">
+            <div className="flex items-center justify-between p-5 bg-rail/60 border border-line rounded-xl">
               <div>
-                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
+                <span className="text-xs font-semibold text-muted block">
                   Overall Practice Performance
                 </span>
-                <h3 className="text-2xl font-bold text-slate-900 mt-0.5">
+                <h3 className="text-2xl font-semibold text-ink mt-0.5">
                   {evalReport.overallScore}% Calibration Score
                 </h3>
-                <p className="text-xs text-slate-500 mt-1">
+                <p className="text-xs text-muted mt-1">
                   Elapsed Time: <strong>{evalReport.elapsedTime}</strong> • Speech Articulation: <strong>{evalReport.articulationTime}</strong>
                 </p>
               </div>
 
               <div className="text-right">
-                <span className="text-xs font-semibold text-slate-600 block">Test Validation</span>
-                <span className="text-xl font-bold text-emerald-600 block">
+                <span className="text-xs font-semibold text-body block">Test Validation</span>
+                <span className="text-xl font-semibold text-success block">
                   {evalReport.passedCount}/{evalReport.totalCount} Passed
                 </span>
               </div>
@@ -687,23 +687,23 @@ export const CandidatePracticeRoom = () => {
 
             {/* Complexity & Telemetry */}
             <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-1">
-                <span className="text-slate-500 font-medium block">Estimated Time Complexity:</span>
-                <span className="font-bold text-slate-900 font-mono">{evalReport.complexity.time}</span>
+              <div className="p-3 bg-rail/60 border border-line rounded-xl space-y-1">
+                <span className="text-muted font-medium block">Estimated Time Complexity:</span>
+                <span className="font-semibold text-ink font-mono">{evalReport.complexity.time}</span>
               </div>
-              <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-1">
-                <span className="text-slate-500 font-medium block">Estimated Space Complexity:</span>
-                <span className="font-bold text-slate-900 font-mono">{evalReport.complexity.space}</span>
+              <div className="p-3 bg-rail/60 border border-line rounded-xl space-y-1">
+                <span className="text-muted font-medium block">Estimated Space Complexity:</span>
+                <span className="font-semibold text-ink font-mono">{evalReport.complexity.space}</span>
               </div>
             </div>
 
             {/* Strengths & Observations */}
             <div className="space-y-2">
-              <span className="text-xs font-bold text-slate-800 block">Identified Technical Strengths:</span>
-              <ul className="space-y-1.5 text-xs text-slate-600">
+              <span className="text-xs font-semibold text-ink block">Identified Technical Strengths:</span>
+              <ul className="space-y-1.5 text-xs text-body">
                 {evalReport.strengths.map((s, idx) => (
                   <li key={idx} className="flex items-start space-x-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-success shrink-0 mt-0.5" />
                     <span>{s}</span>
                   </li>
                 ))}
@@ -712,11 +712,11 @@ export const CandidatePracticeRoom = () => {
 
             {/* Recommendations */}
             <div className="space-y-2">
-              <span className="text-xs font-bold text-slate-800 block">Preparation Recommendations:</span>
-              <ul className="space-y-1.5 text-xs text-slate-600">
+              <span className="text-xs font-semibold text-ink block">Preparation Recommendations:</span>
+              <ul className="space-y-1.5 text-xs text-body">
                 {evalReport.improvementAreas.map((a, idx) => (
                   <li key={idx} className="flex items-start space-x-2">
-                    <Lightbulb className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5" />
+                    <Lightbulb className="w-3.5 h-3.5 text-warning shrink-0 mt-0.5" />
                     <span>{a}</span>
                   </li>
                 ))}
@@ -724,7 +724,7 @@ export const CandidatePracticeRoom = () => {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex justify-end space-x-2 pt-3 border-t border-slate-100">
+            <div className="flex justify-end space-x-2 pt-3 border-t border-line">
               <Button
                 onClick={() => setEvalModalOpen(false)}
                 variant="secondary"

@@ -1,17 +1,11 @@
 import React from 'react';
 
-export const Card = ({
-  children,
-  className = '',
-  hoverEffect = false,
-  onClick = null,
-  ...props
-}) => {
+export const Card = ({ children, className = '', hoverEffect = false, onClick = null, ...props }) => {
   return (
     <div
       onClick={onClick}
-      className={`border border-slate-200 rounded-xl bg-white shadow-xs transition-colors duration-150 ${
-        hoverEffect ? 'hover:border-slate-300 hover:shadow-sm' : ''
+      className={`glass-card rounded-card transition-colors duration-150 ${
+        hoverEffect ? 'hover:border-brand/25 hover:shadow-float' : ''
       } ${onClick ? 'cursor-pointer' : ''} ${className}`}
       {...props}
     >
@@ -20,14 +14,10 @@ export const Card = ({
   );
 };
 
-export const CardHeader = ({
-  children,
-  className = '',
-  ...props
-}) => {
+export const CardHeader = ({ children, className = '', ...props }) => {
   return (
     <div
-      className={`px-5 py-3.5 border-b border-slate-100 flex items-center justify-between ${className}`}
+      className={`flex items-center justify-between border-b border-line px-5 py-3.5 ${className}`}
       {...props}
     >
       {children}
@@ -35,11 +25,7 @@ export const CardHeader = ({
   );
 };
 
-export const CardBody = ({
-  children,
-  className = '',
-  ...props
-}) => {
+export const CardBody = ({ children, className = '', ...props }) => {
   return (
     <div className={`p-5 ${className}`} {...props}>
       {children}
@@ -47,14 +33,10 @@ export const CardBody = ({
   );
 };
 
-export const CardFooter = ({
-  children,
-  className = '',
-  ...props
-}) => {
+export const CardFooter = ({ children, className = '', ...props }) => {
   return (
     <div
-      className={`px-5 py-3 bg-slate-50/80 border-t border-slate-100 rounded-b-xl flex items-center justify-between text-xs text-slate-500 ${className}`}
+      className={`flex items-center justify-between border-t border-line bg-tint/50 px-5 py-3 text-xs text-muted ${className}`}
       {...props}
     >
       {children}

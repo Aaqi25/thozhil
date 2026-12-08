@@ -1,10 +1,12 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import { AuthProvider } from './context/AuthContext';
 import { ThozhilAuthProvider } from './context/ThozhilAuthContext';
 import { AppProvider } from './context/AppContext';
 import { ProtectedRoute } from './components/auth/ProtectedRoute';
 import { SmoothScrollProvider } from './context/SmoothScrollProvider';
+import { CursorGlassField } from './components/motion/Interactive3D';
 
 // Layout wraps — these are tiny wrappers; keep eager
 import { LandingLayout } from './components/layout/LandingLayout';
@@ -13,15 +15,13 @@ import { AppProvider as InternProvider } from './intern/context/InternContext';
 
 // ─── Lightweight branded page-transition skeleton ─────────────────────────────
 const PageShell = () => (
-  <div className="min-h-screen flex flex-col items-center justify-center bg-white text-black gap-4">
+  <div className="flex min-h-screen flex-col items-center justify-center gap-4 text-ink">
     <div className="flex items-center gap-3">
-      <span className="w-2 h-2 rounded-full bg-black animate-pulse" />
-      <span className="text-xs uppercase tracking-[0.2em] font-mono text-neutral-500 select-none">
-        Loading
-      </span>
+      <span className="h-2 w-2 rounded-full bg-brand" />
+      <span className="select-none font-mono text-[11px] font-medium text-muted">Loading</span>
     </div>
-    <div className="w-32 h-[2px] bg-neutral-100 overflow-hidden rounded-full">
-      <div className="h-full bg-black animate-[loading_1s_cubic-bezier(0.4,0,0.6,1)_infinite]" />
+    <div className="h-[2px] w-32 overflow-hidden rounded-full bg-tint-strong">
+      <div className="h-full bg-brand animate-[loading_1s_cubic-bezier(0.4,0,0.6,1)_infinite]" />
     </div>
   </div>
 );
@@ -76,13 +76,15 @@ const InternDetailPage   = lazy(() => import('./intern/pages/InternDetailPage').
 // ─── Shell ─────────────────────────────────────────────────────────────────────
 function App() {
   return (
-    <AuthProvider>
-      <ThozhilAuthProvider>
-        <AppProvider>
-          <InternProvider>
-            <BrowserRouter>
-              <SmoothScrollProvider>
-                <Suspense fallback={<PageShell />}>
+    <MotionConfig reducedMotion="user" transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}>
+      <AuthProvider>
+        <ThozhilAuthProvider>
+          <AppProvider>
+            <InternProvider>
+              <BrowserRouter>
+                <SmoothScrollProvider>
+                  <CursorGlassField />
+                  <Suspense fallback={<PageShell />}>
                   <Routes>
 
                     {/* ── Public entry points (eager) ──────────────────── */}
@@ -184,13 +186,14 @@ function App() {
                     <Route path="*" element={<LandingLayout><NotFound /></LandingLayout>} />
 
                   </Routes>
-                </Suspense>
-              </SmoothScrollProvider>
-            </BrowserRouter>
-          </InternProvider>
-        </AppProvider>
-      </ThozhilAuthProvider>
-    </AuthProvider>
+                  </Suspense>
+                </SmoothScrollProvider>
+              </BrowserRouter>
+            </InternProvider>
+          </AppProvider>
+        </ThozhilAuthProvider>
+      </AuthProvider>
+    </MotionConfig>
   );
 }
 

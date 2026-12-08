@@ -852,69 +852,69 @@ export const LiveInterview = () => {
   // --- RENDERING FOLD 1: INTRODUCTION / PRE-JOIN ROOM ---
   if (!started) {
     return (
-      <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans select-none items-center justify-center p-6 text-left">
-        <div className="max-w-xl w-full bg-white border border-slate-200 rounded-xl text-slate-900 shadow-sm p-8 space-y-6 flex flex-col items-center">
+      <div className="min-h-screen bg-rail/60 text-ink flex flex-col font-sans select-none items-center justify-center p-6 text-left">
+        <div className="max-w-xl w-full glass-card rounded-card text-ink shadow-sm p-8 space-y-6 flex flex-col items-center">
           
           {/* Header Brand & Avatar */}
           <div className="flex flex-col items-center space-y-3">
-            <div className="flex items-center space-x-2 text-xs font-semibold text-blue-600 uppercase tracking-wider">
-              <span className="w-2 h-2 rounded-full bg-blue-600" />
+            <div className="flex items-center space-x-2 text-xs font-semibold text-brand">
+              <span className="w-2 h-2 rounded-full bg-brand" />
               <span>AI Video Interviewer • Conversational Assessment Track</span>
             </div>
             
-            <div className="w-16 h-16 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600">
+            <div className="w-16 h-16 rounded-xl bg-tint-strong border border-brand/20 flex items-center justify-center text-brand">
               <Video className="w-8 h-8 stroke-[1.75]" />
             </div>
 
             <div className="text-center space-y-1">
-              <h1 className="text-2xl font-bold tracking-tight text-slate-900">Technical Assessment Session</h1>
-              <p className="text-sm text-slate-500 max-w-sm mx-auto leading-relaxed">
+              <h1 className="text-2xl font-semibold tracking-tight text-ink">Technical Assessment Session</h1>
+              <p className="text-sm text-muted max-w-sm mx-auto leading-relaxed">
                 Participate in a calibrated, conversational technical evaluation guided by the AI Video Interviewer System.
               </p>
             </div>
           </div>
 
-          <div className="border-t border-slate-200 w-full" />
+          <div className="border-t border-line w-full" />
 
           {/* Session Metadata Grid */}
-          <div className="w-full text-xs space-y-3 bg-slate-50 border border-slate-200 p-4 rounded-xl">
+          <div className="w-full text-xs space-y-3 bg-rail/60 border border-line p-4 rounded-xl">
             <div className="flex justify-between items-center">
-              <span className="text-slate-500 font-normal">Position Opening</span>
-              <span className="font-semibold text-slate-900">{interview.jobRole || interview.title}</span>
+              <span className="text-muted font-normal">Position Opening</span>
+              <span className="font-semibold text-ink">{interview.jobRole || interview.title}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-slate-500 font-normal">Candidate</span>
-              <span className="font-semibold text-slate-900">{candidate.name}</span>
+              <span className="text-muted font-normal">Candidate</span>
+              <span className="font-semibold text-ink">{candidate.name}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-slate-500 font-normal">Interview Format</span>
-              <span className="font-semibold text-blue-600">Interactive Voice Assessment</span>
+              <span className="text-muted font-normal">Interview Format</span>
+              <span className="font-semibold text-brand">Interactive Voice Assessment</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-slate-500 font-normal">Interview Language</span>
-              <span className="font-semibold text-slate-900">
+              <span className="text-muted font-normal">Interview Language</span>
+              <span className="font-semibold text-ink">
                 {interviewLanguage.code === 'ta-IN' 
                   ? (interviewLanguage.mode === 'codemix' ? 'தமிழ் (Tamil + English)' : 'தமிழ் (Tamil)') 
                   : 'English (India)'}
               </span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-slate-500 font-normal">Session Integrity</span>
-              <span className="font-semibold text-emerald-700 flex items-center space-x-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+              <span className="text-muted font-normal">Session Integrity</span>
+              <span className="font-semibold text-success flex items-center space-x-1">
+                <ShieldCheck className="w-3.5 h-3.5 text-success" />
                 <span>Protected Exam Session</span>
               </span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-slate-500 font-normal">Allocated Time</span>
-              <span className="font-semibold text-slate-900">{interview.duration || 30} minutes</span>
+              <span className="text-muted font-normal">Allocated Time</span>
+              <span className="font-semibold text-ink">{interview.duration || 30} minutes</span>
             </div>
           </div>
 
           <Button
             onClick={handleStartAssessment}
             variant="primary"
-            className="w-full py-3 text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white rounded-lg shadow-sm"
+            className="w-full py-3 text-sm font-semibold bg-brand hover:bg-brand-deep text-white rounded-lg shadow-sm"
             icon={ArrowRight}
             iconPosition="right"
             size="lg"
@@ -945,7 +945,7 @@ export const LiveInterview = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans select-none overflow-hidden">
+    <div className="min-h-screen bg-rail/60 text-ink flex flex-col font-sans select-none overflow-hidden">
       
       {/* Proctoring Shield Enforcement */}
       <ProctorShield
@@ -960,46 +960,46 @@ export const LiveInterview = () => {
 
       {/* Reconnecting banner if disconnected */}
       {connectionStatus === 'reconnecting' && (
-        <div className="bg-amber-50 border-b border-amber-200 px-4 py-2 flex items-center justify-between text-xs text-amber-800 z-30">
+        <div className="bg-warning/10 border-b border-warning/25 px-4 py-2 flex items-center justify-between text-xs text-warning z-30">
           <div className="flex items-center space-x-2">
-            <RefreshCw className="w-4 h-4 animate-spin text-amber-600" />
+            <RefreshCw className="w-4 h-4 animate-spin text-warning" />
             <span className="font-medium">Connection lost. Reconnecting to live interview session...</span>
           </div>
-          <Button size="xs" variant="outline" onClick={retryConnection} className="text-amber-800 border-amber-300 rounded-lg">
+          <Button size="xs" variant="outline" onClick={retryConnection} className="text-warning border-warning/30 rounded-lg">
             Retry Now
           </Button>
         </div>
       )}
 
       {/* Top Bar Header */}
-      <header className="h-16 border-b border-slate-200 bg-white px-6 flex items-center justify-between shrink-0 z-20 shadow-xs">
+      <header className="h-16 border-b border-line bg-white/75 px-6 flex items-center justify-between shrink-0 z-20">
         <div className="flex items-center space-x-4 text-left">
           <div className="flex items-center space-x-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-blue-600" />
-            <span className="text-xs font-bold text-slate-900 tracking-tight">AI Video Interviewer</span>
+            <span className="w-2.5 h-2.5 rounded-full bg-brand" />
+            <span className="text-xs font-semibold text-ink tracking-tight">AI Video Interviewer</span>
           </div>
-          <span className="text-slate-300">|</span>
+          <span className="text-muted">|</span>
           <div>
             <div className="flex items-center space-x-2">
-              <h2 className="text-xs font-semibold text-slate-900">
+              <h2 className="text-xs font-semibold text-ink">
                 {interview.title || interview.jobRole || 'Live Technical Assessment'}
               </h2>
-              <span className="bg-slate-100 text-slate-700 text-[10px] px-2 py-0.5 rounded-md font-semibold border border-slate-200">
+              <span className="bg-tint text-body text-[10px] px-2 py-0.5 rounded-md font-semibold border border-line">
                 Question {Math.min((currentQuestionIndex || 0) + 1, totalQuestions || 5)} of {totalQuestions || 5}
               </span>
-              <span className="bg-blue-50 text-blue-700 text-[10px] px-2 py-0.5 rounded-md font-semibold border border-blue-200">
+              <span className="bg-tint-strong text-brand-deep text-[10px] px-2 py-0.5 rounded-md font-semibold border border-brand/20">
                 {interviewLanguage.code === 'ta-IN' 
                   ? (interviewLanguage.mode === 'codemix' ? 'தமிழ் + English' : 'தமிழ்') 
                   : 'English'}
               </span>
               {isFollowUp && (
-                <span className="bg-amber-50 text-amber-700 border border-amber-200 text-[10px] px-2 py-0.5 rounded-md font-semibold">
+                <span className="bg-warning/10 text-warning border border-warning/25 text-[10px] px-2 py-0.5 rounded-md font-semibold">
                   Follow-Up
                 </span>
               )}
             </div>
-            <span className="text-[10px] text-slate-500">
-              Candidate: <strong className="text-slate-700">{candidate.name}</strong>
+            <span className="text-[10px] text-muted">
+              Candidate: <strong className="text-body">{candidate.name}</strong>
             </span>
           </div>
         </div>
@@ -1008,9 +1008,9 @@ export const LiveInterview = () => {
         <div className="flex items-center space-x-2.5">
           {/* Continuous Video Recording Chip */}
           {recordingState === RECORDING_STATES.RECORDING && (
-            <div className="flex items-center space-x-1.5 bg-red-50 border border-red-200 px-2.5 py-1 rounded-lg">
-              <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse" />
-              <span className="text-xs font-semibold text-red-600">
+            <div className="flex items-center space-x-1.5 bg-danger/10 border border-danger/25 px-2.5 py-1 rounded-lg">
+              <span className="w-1.5 h-1.5 rounded-full bg-danger" />
+              <span className="text-xs font-semibold text-danger">
                 REC {formatTimer(recordingDuration)}
               </span>
             </div>
@@ -1019,22 +1019,22 @@ export const LiveInterview = () => {
           {/* Tab Focus Detection Chip */}
           <div className={`flex items-center space-x-1.5 px-2.5 py-1 rounded-lg border text-xs font-medium ${
             tabSwitchCount > 0 
-              ? 'bg-amber-50 border-amber-200 text-amber-700'
-              : 'bg-slate-50 border-slate-200 text-slate-600'
+              ? 'bg-warning/10 border-warning/25 text-warning'
+              : 'bg-rail/60 border-line text-body'
           }`}>
             <Eye className="w-3.5 h-3.5" />
             <span>{tabSwitchCount > 0 ? `${tabSwitchCount} Tab Change${tabSwitchCount > 1 ? 's' : ''}` : 'Screen Focused'}</span>
           </div>
 
           {/* Session Timer Chip */}
-          <div className="bg-slate-50 border border-slate-200 px-3 py-1 rounded-lg text-xs font-semibold text-blue-600">
+          <div className="bg-rail/60 border border-line px-3 py-1 rounded-lg text-xs font-semibold text-brand">
             {formatTimer(timerSeconds)}
           </div>
 
           {/* Fullscreen Mode Toggle */}
           <button
             onClick={toggleFullscreen}
-            className="p-1.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+            className="p-1.5 rounded-lg bg-rail/60 border border-line text-muted hover:text-ink hover:bg-tint transition-colors"
             title={isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
           >
             {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
@@ -1047,43 +1047,43 @@ export const LiveInterview = () => {
         
         {/* Left Panel: AI Interviewer (Ava) Presence */}
         <div className="lg:col-span-7 flex flex-col space-y-4">
-          <div className="flex-grow bg-white border border-slate-200 rounded-xl flex flex-col justify-between p-6 relative overflow-hidden shadow-xs">
+          <div className="flex-grow glass-card rounded-card flex flex-col justify-between p-6 relative overflow-hidden">
             
             {/* Top Identity & Status Badge Bar */}
             <div className="flex items-center justify-between z-10">
               <div className="flex items-center space-x-3">
-                <div className="w-8 h-8 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-xs shadow-xs">
+                <div className="w-8 h-8 rounded-full bg-brand text-white font-semibold flex items-center justify-center text-xs">
                   IX
                 </div>
                 <div className="text-left">
-                  <h4 className="text-xs font-bold text-slate-900">Lead Evaluator</h4>
-                  <span className="text-[10px] text-slate-500 font-normal">Standardized Assessment</span>
+                  <h4 className="text-xs font-semibold text-ink">Lead Evaluator</h4>
+                  <span className="text-[10px] text-muted font-normal">Standardized Assessment</span>
                 </div>
               </div>
 
               {/* Turn-Taking State Badges */}
               <div className="flex items-center space-x-2">
                 {isAiSpeaking && (
-                  <div className="flex items-center space-x-2 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full text-xs font-semibold text-blue-700">
+                  <div className="flex items-center space-x-2 bg-tint-strong border border-brand/20 px-3 py-1 rounded-full text-xs font-semibold text-brand-deep">
                     <Waveform isSpeaking={true} />
                     <span>Interviewer Speaking</span>
                   </div>
                 )}
                 {isListening && (
-                  <div className="flex items-center space-x-2 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full text-xs font-semibold text-emerald-700">
-                    <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
+                  <div className="flex items-center space-x-2 bg-success/10 border border-success/25 px-3 py-1 rounded-full text-xs font-semibold text-success">
+                    <span className="w-2 h-2 rounded-full bg-success" />
                     <span>Listening to your response...</span>
                   </div>
                 )}
                 {isThinking && (
-                  <div className="flex items-center space-x-2 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full text-xs font-semibold text-amber-700">
-                    <Loader2 className="w-3.5 h-3.5 animate-spin text-amber-600" />
+                  <div className="flex items-center space-x-2 bg-warning/10 border border-warning/25 px-3 py-1 rounded-full text-xs font-semibold text-warning">
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-warning" />
                     <span>Evaluating Response...</span>
                   </div>
                 )}
                 {sessionState === LIVE_STATES.COMPLETED && (
-                  <div className="flex items-center space-x-2 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full text-xs font-semibold text-emerald-700">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                  <div className="flex items-center space-x-2 bg-success/10 border border-success/25 px-3 py-1 rounded-full text-xs font-semibold text-success">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-success" />
                     <span>Assessment Completed</span>
                   </div>
                 )}
@@ -1103,10 +1103,10 @@ export const LiveInterview = () => {
             </div>
 
             {/* Active Interview Prompt Card */}
-            <div className="bg-slate-50 border border-slate-200 p-4 rounded-xl text-left z-10 space-y-1.5 shadow-xs">
+            <div className="bg-rail/60 border border-line p-4 rounded-xl text-left z-10 space-y-1.5">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] uppercase font-bold text-blue-700 tracking-wider flex items-center space-x-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
+                <span className="text-[10px] font-semibold text-brand-deep flex items-center space-x-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-brand" />
                   <span>
                     {currentPhraseType === 'intro'
                       ? 'Interviewer Introduction'
@@ -1115,23 +1115,23 @@ export const LiveInterview = () => {
                         : `Assessment Question (Q${(currentQuestionIndex || 0) + 1})`}
                   </span>
                 </span>
-                <span className="text-[10px] text-slate-500 font-semibold bg-white border border-slate-200 px-2 py-0.5 rounded-md">
+                <span className="text-[10px] text-muted font-semibold bg-white/75 border border-line px-2 py-0.5 rounded-md">
                   Voice Session Synced
                 </span>
               </div>
-              <p className="text-sm text-slate-900 font-semibold leading-relaxed">
+              <p className="text-sm text-ink font-semibold leading-relaxed">
                 "{currentAiPhrase || currentQuestion?.text || 'Initializing assessment questions...'}"
               </p>
             </div>
 
             {/* Session Completed Banner & Action Buttons */}
             {sessionState === LIVE_STATES.COMPLETED && (
-              <div className="mt-4 p-5 bg-emerald-50 border border-emerald-200 rounded-xl text-left space-y-3 z-20 shadow-xs">
-                <div className="flex items-center space-x-2 text-emerald-900 font-bold text-sm">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+              <div className="mt-4 p-5 bg-success/10 border border-success/25 rounded-xl text-left space-y-3 z-20">
+                <div className="flex items-center space-x-2 text-success font-semibold text-sm">
+                  <CheckCircle2 className="w-5 h-5 text-success shrink-0" />
                   <span>Interview Completed and Evaluated</span>
                 </div>
-                <p className="text-xs text-emerald-800 leading-relaxed">
+                <p className="text-xs text-success leading-relaxed">
                   All candidate responses and session integrity metrics have been securely submitted and evaluated.
                 </p>
                 <div className="flex items-center space-x-3 pt-1">
@@ -1148,7 +1148,7 @@ export const LiveInterview = () => {
                     size="sm"
                     variant="outline"
                     onClick={() => navigate('/candidate')}
-                    className="bg-white border-slate-200"
+                    className="bg-white/75 border-line"
                   >
                     Candidate Dashboard
                   </Button>
@@ -1158,12 +1158,12 @@ export const LiveInterview = () => {
 
             {/* Error banner if any */}
             {errorMessage && sessionState !== LIVE_STATES.COMPLETED && (
-              <div className="mt-3 p-3.5 bg-red-50 border border-red-200 rounded-xl text-xs text-red-700 text-left flex items-center justify-between shadow-2xs">
+              <div className="mt-3 p-3.5 bg-danger/10 border border-danger/25 rounded-xl text-xs text-danger text-left flex items-center justify-between">
                 <div className="flex items-center space-x-2">
-                  <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
+                  <AlertCircle className="w-4 h-4 shrink-0 text-danger" />
                   <span>{errorMessage}</span>
                 </div>
-                <Button size="xs" variant="outline" onClick={retryConnection} className="text-red-700 border-red-200 rounded-lg hover:bg-red-100 shrink-0 ml-2">
+                <Button size="xs" variant="outline" onClick={retryConnection} className="text-danger border-danger/25 rounded-lg hover:bg-danger/15 shrink-0 ml-2">
                   Retry
                 </Button>
               </div>
@@ -1171,29 +1171,30 @@ export const LiveInterview = () => {
 
             {/* Candidate Response Input Bar (during LISTENING state) */}
             {isListening && (
-              <div className="mt-4 p-4 bg-white border border-emerald-300 rounded-xl space-y-3 z-10 shadow-xs">
+              <div className="mt-4 p-4 bg-white/75 border border-success/30 rounded-xl space-y-3 z-10">
                 {/* Coding Assessment Guidance Banner */}
                 {isAiCodingQuestion && (
-                  <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg flex items-center justify-between shadow-xs">
+                  <div className="p-3 bg-tint-strong border border-brand/20 rounded-lg flex items-center justify-between">
                     <div className="flex items-center space-x-2.5">
-                      <div className="w-7 h-7 rounded-md bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                      <div className="w-7 h-7 rounded-md bg-brand text-white flex items-center justify-center shrink-0">
                         <Code2 className="w-4 h-4" />
                       </div>
                       <div className="text-left">
-                        <p className="text-xs font-bold text-blue-950">Coding Assessment Question</p>
-                        <p className="text-[11px] text-blue-700">Write, test, and submit your code directly in the Coding IDE on the right.</p>
+                        <p className="text-xs font-semibold text-brand-deep">Coding Assessment Question</p>
+                        <p className="text-[11px] text-brand-deep">Write, test, and submit your code directly in the Coding IDE on the right.</p>
                       </div>
                     </div>
                     <button
                       type="button"
                       onClick={() => setWorkspaceMode('editor')}
-                      className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all shadow-xs shrink-0 ${
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors shrink-0 ${
                         workspaceMode === 'editor'
-                          ? 'bg-blue-600 text-white'
-                          : 'bg-white border border-blue-300 text-blue-700 hover:bg-blue-100'
+                          ? 'bg-brand text-white'
+                          : 'bg-white/75 border border-brand/30 text-brand-deep hover:bg-brand-soft'
                       }`}
                     >
-                      {workspaceMode === 'editor' ? 'IDE Active 👉' : 'Open Coding IDE 💻'}
+                      <Code2 className="w-3.5 h-3.5" />
+                      <span>{workspaceMode === 'editor' ? 'IDE Active' : 'Open Coding IDE'}</span>
                     </button>
                   </div>
                 )}
@@ -1201,10 +1202,10 @@ export const LiveInterview = () => {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-2">
                     <span className="relative flex h-2.5 w-2.5">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                      <span className="hidden"></span>
+                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-success"></span>
                     </span>
-                    <span className="text-xs font-bold text-emerald-800">
+                    <span className="text-xs font-semibold text-success">
                       {isListeningSpeech ? 'Listening to your voice...' : 'Microphone Active — Speak your response'}
                     </span>
                   </div>
@@ -1226,7 +1227,7 @@ export const LiveInterview = () => {
                         variant="danger"
                         icon={Square}
                         onClick={stopMicRecording}
-                        className="text-xs bg-red-600 hover:bg-red-700 text-white rounded-lg animate-pulse font-semibold"
+                        className="rounded-lg bg-danger text-xs font-semibold text-white hover:bg-danger/90"
                       >
                         Done Speaking
                       </Button>
@@ -1236,23 +1237,23 @@ export const LiveInterview = () => {
 
                 {/* Processing audio state */}
                 {localAudioProcessing && (
-                  <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg flex items-center space-x-2.5 text-xs text-blue-800 shadow-xs">
-                    <Loader2 className="w-4 h-4 animate-spin text-blue-600 shrink-0" />
+                  <div className="p-3 bg-tint-strong border border-brand/20 rounded-lg flex items-center space-x-2.5 text-xs text-brand-deep">
+                    <Loader2 className="w-4 h-4 animate-spin text-brand shrink-0" />
                     <span className="font-semibold">Processing your speech response...</span>
                   </div>
                 )}
 
                 {/* Real-time streaming speech preview */}
                 {liveSpeechTranscript && !localAudioProcessing && (
-                  <div className="p-3 bg-slate-50 border border-emerald-200 rounded-lg text-left shadow-xs">
+                  <div className="p-3 bg-rail/60 border border-success/25 rounded-lg text-left">
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[10px] text-emerald-800 font-bold uppercase tracking-wider flex items-center space-x-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                      <span className="text-[10px] text-success font-semibold flex items-center space-x-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-success" />
                         <span>Speech Preview</span>
                       </span>
-                      <span className="text-[10px] text-slate-400">Listening to voice...</span>
+                      <span className="text-[10px] text-muted">Listening to voice...</span>
                     </div>
-                    <p className="text-xs text-slate-800 italic font-medium">
+                    <p className="text-xs text-ink font-medium">
                       "{liveSpeechTranscript}"
                     </p>
                   </div>
@@ -1268,7 +1269,7 @@ export const LiveInterview = () => {
                     }}
                     onKeyDown={(e) => e.key === 'Enter' && handleManualAnswerSubmit()}
                     placeholder="Speak naturally or type your answer here..."
-                    className="flex-grow bg-slate-50 border border-slate-300 rounded-lg px-3.5 py-2 text-xs text-slate-900 outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 shadow-xs transition-all"
+                    className="flex-grow bg-rail/60 border border-line rounded-lg px-3.5 py-2 text-xs text-ink outline-none focus:bg-white/75 focus:border-brand focus:ring-2 focus:ring-brand/20 transition-colors"
                     disabled={localAudioProcessing}
                   />
                   <Button
@@ -1291,7 +1292,7 @@ export const LiveInterview = () => {
         <div className="lg:col-span-5 flex flex-col space-y-4 overflow-hidden">
           
           {/* Candidate camera feed container */}
-          <div className="aspect-video bg-slate-900 rounded-xl overflow-hidden relative border border-slate-200 shrink-0 select-none shadow-xs">
+          <div className="aspect-video bg-ink rounded-xl overflow-hidden relative border border-line shrink-0 select-none">
             <CameraFeed
               cameraActive={!camOff}
               muted={micMuted}
@@ -1302,40 +1303,40 @@ export const LiveInterview = () => {
             />
             
             {/* Top Left: Candidate Stream Badge */}
-            <div className="absolute top-3 left-3 bg-slate-900/80 backdrop-blur-xs border border-slate-700/80 px-2.5 py-1 rounded-md text-[10px] text-slate-200 font-medium flex items-center space-x-1.5 shadow-xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+            <div className="absolute top-3 left-3 bg-ink/80 backdrop-blur-xs border border-line/80 px-2.5 py-1 rounded-md text-[10px] text-white font-medium flex items-center space-x-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-success" />
               <span>Candidate Video Stream</span>
             </div>
             
             {/* Top Right: Recording Active Badge */}
             {recordingState === RECORDING_STATES.RECORDING && (
-              <div className="absolute top-3 right-3 bg-red-600/90 backdrop-blur-xs border border-red-500 px-2.5 py-1 rounded-md text-[10px] text-white font-semibold flex items-center space-x-1.5 shadow-xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+              <div className="absolute top-3 right-3 bg-danger/90 backdrop-blur-xs border border-danger/50 px-2.5 py-1 rounded-md text-[10px] text-white font-semibold flex items-center space-x-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-white/75" />
                 <span>REC ACTIVE</span>
               </div>
             )}
 
             {/* Bottom Left: Candidate Identity & Mic Status */}
-            <div className="absolute bottom-3 left-3 bg-slate-900/80 backdrop-blur-xs border border-slate-700/80 px-2.5 py-1 rounded-md text-[10px] text-slate-200 font-medium flex items-center space-x-2 shadow-xs">
+            <div className="absolute bottom-3 left-3 bg-ink/80 backdrop-blur-xs border border-line/80 px-2.5 py-1 rounded-md text-[10px] text-white font-medium flex items-center space-x-2">
               <span className="font-semibold text-white">{candidate?.name || 'Candidate'}</span>
-              <span className="text-slate-500">•</span>
-              <span className={`flex items-center space-x-1 ${micMuted ? 'text-red-400' : 'text-emerald-400'}`}>
-                <span className={`w-1.5 h-1.5 rounded-full ${micMuted ? 'bg-red-400' : 'bg-emerald-400'}`} />
+              <span className="text-muted">•</span>
+              <span className={`flex items-center space-x-1 ${micMuted ? 'text-danger' : 'text-success'}`}>
+                <span className={`w-1.5 h-1.5 rounded-full ${micMuted ? 'bg-danger' : 'bg-success'}`} />
                 <span>{micMuted ? 'Muted' : 'Mic Active'}</span>
               </span>
             </div>
           </div>
 
           {/* Workspace Mode Switcher (Transcript vs Coding IDE) */}
-          <div className="bg-white border border-slate-200 rounded-xl px-3.5 py-2 flex items-center justify-between shadow-xs select-none shrink-0">
-            <div className="flex items-center space-x-1.5 bg-slate-100 p-1 rounded-lg border border-slate-200">
+          <div className="glass-card rounded-card px-3.5 py-2 flex items-center justify-between select-none shrink-0">
+            <div className="flex items-center space-x-1.5 bg-tint p-1 rounded-lg border border-line">
               <button
                 type="button"
                 onClick={() => setWorkspaceMode('transcript')}
-                className={`flex items-center space-x-1.5 px-3 py-1 text-xs font-bold rounded-md transition-all ${
+                className={`flex items-center space-x-1.5 px-3 py-1 text-xs font-semibold rounded-md transition-colors ${
                   workspaceMode === 'transcript'
-                    ? 'bg-blue-600 text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
+                    ? 'bg-brand text-white '
+                    : 'text-body hover:text-ink hover:bg-line/60'
                 }`}
               >
                 <FileText className="w-3.5 h-3.5" />
@@ -1345,25 +1346,25 @@ export const LiveInterview = () => {
               <button
                 type="button"
                 onClick={() => setWorkspaceMode('editor')}
-                className={`flex items-center space-x-1.5 px-3 py-1 text-xs font-bold rounded-md transition-all ${
+                className={`flex items-center space-x-1.5 px-3 py-1 text-xs font-semibold rounded-md transition-colors ${
                   workspaceMode === 'editor'
-                    ? 'bg-blue-600 text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
+                    ? 'bg-brand text-white '
+                    : 'text-body hover:text-ink hover:bg-line/60'
                 }`}
               >
                 <Code2 className="w-3.5 h-3.5" />
                 <span>Coding IDE</span>
                 {isAiCodingQuestion && (
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse ml-0.5" />
+                  <span className="w-2 h-2 rounded-full bg-success ml-0.5" />
                 )}
               </button>
             </div>
 
-            <div className="flex items-center space-x-2 text-[11px] font-medium text-slate-500">
+            <div className="flex items-center space-x-2 text-[11px] font-medium text-muted">
               <span className="hidden sm:inline">
                 {workspaceMode === 'editor' ? 'Live Execution Sandbox' : 'Synchronized Stream'}
               </span>
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              <span className="w-2 h-2 rounded-full bg-success" />
             </div>
           </div>
 
@@ -1400,40 +1401,40 @@ export const LiveInterview = () => {
                   setLiveCodeLanguage(newLang);
                 }}
                 onSubmitToInterviewer={handleSubmitCodeToInterviewer}
-                className="h-full border border-slate-200 rounded-xl shadow-xs"
+                className="h-full border border-line rounded-xl"
               />
             </div>
           ) : (
             /* Live Transcript Stream Card */
-            <div className="flex-1 bg-white border border-slate-200 rounded-xl flex flex-col overflow-hidden text-left shadow-xs">
-              <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between select-none bg-slate-50/50">
-                <span className="text-xs font-bold text-slate-900">Live Transcript Stream</span>
-                <span className="bg-slate-100 text-slate-600 text-[10px] px-2 py-0.5 rounded-md font-medium border border-slate-200">
+            <div className="flex-1 glass-card rounded-card flex flex-col overflow-hidden text-left">
+              <div className="px-4 py-3 border-b border-line flex items-center justify-between select-none bg-rail/60">
+                <span className="text-xs font-semibold text-ink">Live Transcript Stream</span>
+                <span className="bg-tint text-body text-[10px] px-2 py-0.5 rounded-md font-medium border border-line">
                   Synchronized
                 </span>
               </div>
               
               <div className="p-4 flex-grow overflow-y-auto space-y-3.5 text-xs max-h-[320px] lg:max-h-none">
                 {transcripts.length === 0 ? (
-                  <div className="h-full flex flex-col items-center justify-center text-slate-400 text-center py-16 select-none space-y-2">
-                    <FileText className="w-7 h-7 mx-auto text-slate-300" />
-                    <p className="font-semibold text-xs text-slate-600">No transcripts recorded yet</p>
-                    <p className="text-[10px] text-slate-400 max-w-xs">Speech and code solutions will transcribe and stream here in real time as the conversation progresses.</p>
+                  <div className="h-full flex flex-col items-center justify-center text-muted text-center py-16 select-none space-y-2">
+                    <FileText className="w-7 h-7 mx-auto text-muted" />
+                    <p className="font-semibold text-xs text-body">No transcripts recorded yet</p>
+                    <p className="text-[10px] text-muted max-w-xs">Speech and code solutions will transcribe and stream here in real time as the conversation progresses.</p>
                   </div>
                 ) : (
                   transcripts.map((t, idx) => (
                     <div key={idx} className="space-y-1">
-                      <div className="flex justify-between items-center text-[10px] text-slate-500 select-none">
-                        <span className={`font-semibold flex items-center space-x-1 ${t.speaker.includes('You') ? 'text-blue-600' : 'text-slate-900'}`}>
-                          {t.isCode && <Code2 className="w-3 h-3 text-blue-600 inline" />}
+                      <div className="flex justify-between items-center text-[10px] text-muted select-none">
+                        <span className={`font-semibold flex items-center space-x-1 ${t.speaker.includes('You') ? 'text-brand' : 'text-ink'}`}>
+                          {t.isCode && <Code2 className="w-3 h-3 text-brand inline" />}
                           <span>{t.speaker.includes('You') ? 'You (Candidate)' : 'Lead Evaluator'}</span>
                         </span>
                         <span>{t.timestamp}</span>
                       </div>
                       <div className={`p-3 rounded-lg text-xs leading-relaxed ${
-                        t.isCode || t.text?.includes('💻 [Submitted')
-                          ? 'bg-slate-900 text-emerald-400 font-mono border border-slate-800 whitespace-pre-wrap'
-                          : 'bg-slate-50 border border-slate-200 text-slate-800 font-normal'
+                        t.isCode || t.text?.includes('[Submitted')
+                          ? 'border border-line bg-rail/70 font-mono text-brand-deep whitespace-pre-wrap'
+                          : 'bg-rail/60 border border-line text-ink font-normal'
                       }`}>
                         {t.text}
                       </div>
@@ -1450,20 +1451,20 @@ export const LiveInterview = () => {
       </main>
 
       {/* Floating Action Bar / Video Call Controls Bottom Bar */}
-      <footer className="h-20 bg-white border-t border-slate-200 flex items-center justify-between px-6 shrink-0 z-20 select-none shadow-xs">
+      <footer className="h-20 bg-white/75 border-t border-line flex items-center justify-between px-6 shrink-0 z-20 select-none">
         
         {/* Session status indicators */}
         <div className="flex items-center space-x-3">
           <div className="flex items-center space-x-1.5">
-            <span className="text-[10px] text-slate-500 font-medium">Session:</span>
-            <span className={`text-xs font-semibold ${connectionStatus === 'connected' ? 'text-emerald-600' : 'text-amber-600'}`}>
+            <span className="text-[10px] text-muted font-medium">Session:</span>
+            <span className={`text-xs font-semibold ${connectionStatus === 'connected' ? 'text-success' : 'text-warning'}`}>
               {connectionStatus === 'connected' ? 'Connected & Active' : 'Connecting...'}
             </span>
           </div>
-          <span className="text-slate-200">|</span>
+          <span className="text-white">|</span>
           <div className="flex items-center space-x-1.5">
-            <span className="text-[10px] text-slate-500 font-medium">Integrity:</span>
-            <span className="text-xs font-medium text-slate-700">
+            <span className="text-[10px] text-muted font-medium">Integrity:</span>
+            <span className="text-xs font-medium text-body">
               {tabSwitchCount > 0 ? `${tabSwitchCount} tab switch${tabSwitchCount > 1 ? 'es' : ''} logged` : 'Focused'}
             </span>
           </div>
@@ -1474,8 +1475,8 @@ export const LiveInterview = () => {
           <button
             onClick={() => setMicMuted(!micMuted)}
             className={`p-3 rounded-lg border transition-colors ${micMuted
-              ? 'bg-red-600 border-red-600 text-white'
-              : 'bg-slate-50 border-slate-200 text-slate-700 hover:text-slate-900 hover:bg-slate-100'
+              ? 'bg-danger border-danger text-white'
+              : 'bg-rail/60 border-line text-body hover:text-ink hover:bg-tint'
             }`}
             title={micMuted ? 'Unmute microphone' : 'Mute microphone'}
           >
@@ -1484,8 +1485,8 @@ export const LiveInterview = () => {
           <button
             onClick={() => setCamOff(!camOff)}
             className={`p-3 rounded-lg border transition-colors ${camOff
-              ? 'bg-red-600 border-red-600 text-white'
-              : 'bg-slate-50 border-slate-200 text-slate-700 hover:text-slate-900 hover:bg-slate-100'
+              ? 'bg-danger border-danger text-white'
+              : 'bg-rail/60 border-line text-body hover:text-ink hover:bg-tint'
             }`}
             title={camOff ? 'Enable camera stream' : 'Disable camera stream'}
           >
@@ -1494,15 +1495,15 @@ export const LiveInterview = () => {
           <button
             onClick={() => setSpeakerMuted(!speakerMuted)}
             className={`p-3 rounded-lg border transition-colors ${speakerMuted
-              ? 'bg-red-600 border-red-600 text-white'
-              : 'bg-slate-50 border-slate-200 text-slate-700 hover:text-slate-900 hover:bg-slate-100'
+              ? 'bg-danger border-danger text-white'
+              : 'bg-rail/60 border-line text-body hover:text-ink hover:bg-tint'
             }`}
             title={speakerMuted ? 'Enable speaker' : 'Mute speaker'}
           >
             {speakerMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
           </button>
 
-          <span className="text-slate-200">|</span>
+          <span className="text-white">|</span>
 
           {/* Quick Coding IDE Switcher Button */}
           <button
@@ -1510,15 +1511,15 @@ export const LiveInterview = () => {
             onClick={() => setWorkspaceMode(prev => prev === 'editor' ? 'transcript' : 'editor')}
             className={`px-3 py-2 rounded-lg border text-xs font-semibold flex items-center space-x-1.5 transition-colors ${
               workspaceMode === 'editor'
-                ? 'bg-blue-600 border-blue-600 text-white shadow-xs'
-                : 'bg-slate-50 border-slate-200 text-slate-700 hover:text-slate-900 hover:bg-slate-100'
+                ? 'bg-brand border-brand text-white '
+                : 'bg-rail/60 border-line text-body hover:text-ink hover:bg-tint'
             }`}
             title="Toggle Coding IDE Sandbox"
           >
             <Code2 className="w-4 h-4" />
             <span>Coding IDE</span>
             {isAiCodingQuestion && (
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-success" />
             )}
           </button>
         </div>
@@ -1528,7 +1529,7 @@ export const LiveInterview = () => {
           onClick={() => setShowEndModal(true)}
           variant="danger"
           size="sm"
-          className="bg-red-600 hover:bg-red-700 text-white rounded-lg px-4 py-2 font-semibold"
+          className="bg-danger hover:bg-danger/90 text-white rounded-lg px-4 py-2 font-semibold"
           icon={PhoneOff}
         >
           End Interview
@@ -1537,14 +1538,14 @@ export const LiveInterview = () => {
 
       {/* Confirmation Modal */}
       {showEndModal && (
-        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center z-[9999] select-none text-left p-4">
-          <div className="bg-white border border-slate-200 rounded-xl p-6 max-w-sm w-full space-y-4 text-slate-900 shadow-xl">
-            <div className="flex items-center space-x-2 text-red-600">
+        <div className="fixed inset-0 bg-ink/40 backdrop-blur-xs flex items-center justify-center z-[9999] select-none text-left p-4">
+          <div className="glass-overlay rounded-card p-6 max-w-sm w-full space-y-4 text-ink">
+            <div className="flex items-center space-x-2 text-danger">
               <ShieldAlert className="w-6 h-6 shrink-0" />
-              <h4 className="text-sm font-semibold text-slate-900">End Interview Assessment?</h4>
+              <h4 className="text-sm font-semibold text-ink">End Interview Assessment?</h4>
             </div>
             
-            <p className="text-xs text-slate-500 leading-normal">
+            <p className="text-xs text-muted leading-normal">
               You will complete and submit your live interview assessment and video recording. Are you ready to finalize?
             </p>
 
@@ -1552,7 +1553,7 @@ export const LiveInterview = () => {
               <Button
                 onClick={() => setShowEndModal(false)}
                 variant="ghost"
-                className="flex-1 text-slate-700 hover:text-slate-900 border border-slate-200 hover:bg-slate-50 rounded-lg text-xs"
+                className="flex-1 text-body hover:text-ink border border-line hover:bg-rail/60 rounded-lg text-xs"
                 size="sm"
               >
                 Continue Interview
@@ -1560,7 +1561,7 @@ export const LiveInterview = () => {
               <Button
                 onClick={handleEndAssessment}
                 variant="danger"
-                className="flex-1 bg-red-600 hover:bg-red-700 text-white rounded-lg text-xs font-medium"
+                className="flex-1 bg-danger hover:bg-danger/90 text-white rounded-lg text-xs font-medium"
                 size="sm"
                 loading={endingSession}
               >

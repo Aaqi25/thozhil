@@ -2,164 +2,92 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import BrandLogo from '../BrandLogo';
 
+const COLUMNS = [
+  {
+    title: 'Modules',
+    links: [
+      { label: 'Job portal', to: '/job-portal' },
+      { label: 'Resume screening', to: '/recruiter/resume-screener' },
+      { label: 'Project analysis', to: '/recruiter/intern-logs' },
+      { label: 'Video interview', to: '/recruiter/interviews' },
+      { label: 'Coding assessment', to: '/recruiter/coding-assessments' },
+    ],
+  },
+  {
+    title: 'Candidates',
+    links: [
+      { label: 'Open roles', to: '/job-portal' },
+      { label: 'Practice room', to: '/candidate/practice' },
+      { label: 'Code workspace', to: '/candidate/coding-workspace' },
+      { label: 'Sprint logs', to: '/intern' },
+      { label: 'Candidate sign in', to: '/login', state: { defaultTab: 'candidate' } },
+    ],
+  },
+  {
+    title: 'Recruiters',
+    links: [
+      { label: 'Command center', to: '/recruiter' },
+      { label: 'Applicant pipeline', to: '/recruiter/candidates' },
+      { label: 'Governance', to: '/authority' },
+      { label: 'Scorecards', to: '/recruiter/analytics' },
+      { label: 'Employer sign in', to: '/login', state: { defaultTab: 'admin' } },
+    ],
+  },
+];
+
 export const VltFooter = () => {
   return (
-    <footer className="theme-dark border-t border-neutral-850 pt-20 pb-12 overflow-hidden">
-      <div className="max-w-[1600px] mx-auto px-6 md:px-12">
-        
-        {/* Top Grid: Columns */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 pb-16 border-b border-neutral-850">
-          
-          {/* Col 1: About Platform */}
-          <div className="lg:col-span-2 pr-0 lg:pr-8">
-            <Link to="/" className="inline-block mb-4">
-              <BrandLogo 
-                imageClassName="h-8 w-auto max-w-[180px] brightness-0 invert" 
-                caption="Enterprise Talent Operating System" 
-                className="gap-3 text-white" 
-              />
+    <footer className="glass relative z-10 border-t border-white/75 pt-16 pb-10">
+      <div className="mx-auto max-w-[1600px] px-6 md:px-8">
+        <div className="grid grid-cols-1 gap-10 pb-12 md:grid-cols-2 lg:grid-cols-5 lg:gap-8">
+          <div className="lg:col-span-2 lg:pr-8">
+            <Link to="/" className="mb-4 inline-flex items-center">
+              <BrandLogo imageClassName="h-8 w-auto max-w-[180px]" caption="Talent platform" className="gap-3" />
             </Link>
-            <p className="text-neutral-400 text-sm leading-relaxed max-w-sm mb-6">
-              THOZHIL unites job discovery, resume intelligence, work-log analysis, conversational AI video interviewing, and hardened Docker coding evaluation into one sovereign hiring engine.
+            <p className="max-w-sm text-sm leading-relaxed text-body">
+              THOZHIL scores resumes, interviews, code and project work, then hands
+              employers one ranked decision with the evidence attached.
             </p>
           </div>
 
-          {/* Col 2: Core Modules */}
-          <div>
-            <h3 className="text-xs uppercase tracking-[0.14em] text-neutral-500 font-bold mb-5 font-sans">
-              Platform Modules
-            </h3>
-            <ul className="space-y-3 text-sm">
-              <li>
-                <Link to="/job-portal" className="text-neutral-300 hover:text-white transition-colors">
-                  Seek Thozhil - Job Seeking Platform
-                </Link>
-              </li>
-              <li>
-                <Link to="/recruiter/resume-screener" className="text-neutral-300 hover:text-white transition-colors">
-                  AI Resume Screener
-                </Link>
-              </li>
-              <li>
-                <Link to="/recruiter/intern-logs" className="text-neutral-300 hover:text-white transition-colors">
-                  AI Project Analyser
-                </Link>
-              </li>
-              <li>
-                <Link to="/recruiter/interviews" className="text-neutral-300 hover:text-white transition-colors">
-                  AI Video Interviewer
-                </Link>
-              </li>
-              <li>
-                <Link to="/recruiter/coding-assessments" className="text-neutral-300 hover:text-white transition-colors">
-                  AI Coding Interviewer
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 3: Candidate Experience */}
-          <div>
-            <h3 className="text-xs uppercase tracking-[0.14em] text-neutral-500 font-bold mb-5 font-sans">
-              Candidate Hub
-            </h3>
-            <ul className="space-y-3 text-sm">
-              <li>
-                <Link to="/job-portal" className="text-neutral-300 hover:text-white transition-colors">
-                  Explore Opportunities
-                </Link>
-              </li>
-              <li>
-                <Link to="/candidate/practice" className="text-neutral-300 hover:text-white transition-colors">
-                  Interview Practice Room
-                </Link>
-              </li>
-              <li>
-                <Link to="/candidate/coding-workspace" className="text-neutral-300 hover:text-white transition-colors">
-                  Monaco Code Workspace
-                </Link>
-              </li>
-              <li>
-                <Link to="/intern" className="text-neutral-300 hover:text-white transition-colors">
-                  Intern Sprint Logs
-                </Link>
-              </li>
-              <li>
-                <Link to="/login" state={{ defaultTab: 'candidate' }} className="text-neutral-300 hover:text-white transition-colors">
-                  Candidate Portal Login
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 4: Recruiter & Governance */}
-          <div>
-            <h3 className="text-xs uppercase tracking-[0.14em] text-neutral-500 font-bold mb-5 font-sans">
-              Recruiter & Admin
-            </h3>
-            <ul className="space-y-3 text-sm">
-              <li>
-                <Link to="/recruiter" className="text-neutral-300 hover:text-white transition-colors">
-                  Recruiter Command Center
-                </Link>
-              </li>
-              <li>
-                <Link to="/recruiter/candidates" className="text-neutral-300 hover:text-white transition-colors">
-                  Applicant Pipeline
-                </Link>
-              </li>
-              <li>
-                <Link to="/authority" className="text-neutral-300 hover:text-white transition-colors">
-                  Authority Governance
-                </Link>
-              </li>
-              <li>
-                <Link to="/recruiter/analytics" className="text-neutral-300 hover:text-white transition-colors">
-                  Evaluation Scorecards
-                </Link>
-              </li>
-              <li>
-                <Link to="/login" state={{ defaultTab: 'admin' }} className="text-neutral-300 hover:text-white transition-colors">
-                  Employer Sign In
-                </Link>
-              </li>
-            </ul>
-          </div>
-
+          {COLUMNS.map((column) => (
+            <div key={column.title}>
+              <h3 className="mb-4 text-xs font-semibold text-muted">{column.title}</h3>
+              <ul className="space-y-2.5 text-sm">
+                {column.links.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      to={link.to}
+                      state={link.state}
+                      className="text-body transition-colors hover:text-brand-deep"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
-        {/* Giant Monolithic Wordmark: THOZHIL */}
-        <div className="py-12 select-none border-b border-neutral-850">
-          <svg
-            viewBox="0 0 1400 240"
-            className="w-full h-auto overflow-visible text-white/95"
-            xmlns="http://www.w3.org/2000/svg"
-          >
+        <div className="overflow-hidden border-t border-line py-10 select-none" aria-hidden="true">
+          <svg viewBox="0 0 1400 220" className="h-auto w-full" xmlns="http://www.w3.org/2000/svg">
             <text
               x="50%"
-              y="60%"
+              y="58%"
               textAnchor="middle"
               dominantBaseline="middle"
-              className="font-sans font-extrabold"
-              fill="currentColor"
-              style={{
-                fontSize: 'clamp(110px, 18.5vw, 250px)',
-                letterSpacing: '-0.06em',
-                fontWeight: 900
-              }}
+              fill="var(--tint-deep)"
+              style={{ fontSize: 'clamp(90px, 17vw, 220px)', letterSpacing: '-0.05em', fontWeight: 600 }}
             >
               THOZHIL
             </text>
           </svg>
         </div>
 
-        {/* Bottom Legal Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500 font-mono">
-          <div>
-            &copy; {new Date().getFullYear()} THOZHIL Ecosystem. All rights reserved.
-          </div>
+        <div className="flex flex-col items-center justify-between gap-3 pt-8 text-xs text-muted sm:flex-row">
+          <p>© {new Date().getFullYear()} THOZHIL. All rights reserved.</p>
         </div>
-
       </div>
     </footer>
   );

@@ -87,7 +87,7 @@ export const CandidateList = () => {
   };
 
   const getRecommendationBadge = (rec, score) => {
-    if (!rec && score === undefined) return <span className="text-slate-400">—</span>;
+    if (!rec && score === undefined) return <span className="text-muted">—</span>;
     const r = (rec || '').toUpperCase().trim();
 
     if (
@@ -138,17 +138,17 @@ export const CandidateList = () => {
   const activeInterviews = (interviews || []).filter(i => i.status === 'Active' || !i.status);
 
   return (
-    <div className="space-y-6 flex-1 flex flex-col text-left font-sans text-slate-900">
+    <div className="space-y-6 flex-1 flex flex-col text-left font-sans text-ink">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-line">
         <div>
           <div className="flex items-center space-x-2.5">
-            <h1 className="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">Candidates</h1>
-            <span className="text-xs font-medium bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full border border-slate-200">
+            <h1 className="text-xl md:text-2xl font-semibold text-ink tracking-tight">Candidates</h1>
+            <span className="text-xs font-medium bg-tint text-body px-2 py-0.5 rounded-full border border-line">
               {candidates?.length || 0} total
             </span>
           </div>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-muted mt-1">
             Review candidate profiles, assessment status, overall performance scores, and evaluation reports.
           </p>
         </div>
@@ -164,25 +164,25 @@ export const CandidateList = () => {
 
       {/* Summary Metrics Bar */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
-          <span className="text-xs font-medium text-slate-500 block">Total Pipeline</span>
-          <span className="text-2xl font-bold text-slate-900 mt-1 block">{candidates?.length || 0}</span>
+        <div className="glass-card rounded-card p-4">
+          <span className="text-xs font-medium text-muted block">Total Pipeline</span>
+          <span className="text-2xl font-semibold text-ink mt-1 block">{candidates?.length || 0}</span>
         </div>
-        <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
-          <span className="text-xs font-medium text-slate-500 block">Evaluated</span>
-          <span className="text-2xl font-bold text-emerald-600 mt-1 block">
+        <div className="glass-card rounded-card p-4">
+          <span className="text-xs font-medium text-muted block">Evaluated</span>
+          <span className="text-2xl font-semibold text-success mt-1 block">
             {(candidates || []).filter(c => c.status === 'Completed' || c.status === 'Evaluated' || c.overall_score || c.overallScore).length}
           </span>
         </div>
-        <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
-          <span className="text-xs font-medium text-slate-500 block">In Progress</span>
-          <span className="text-2xl font-bold text-amber-600 mt-1 block">
+        <div className="glass-card rounded-card p-4">
+          <span className="text-xs font-medium text-muted block">In Progress</span>
+          <span className="text-2xl font-semibold text-warning mt-1 block">
             {(candidates || []).filter(c => c.status === 'Reviewing' || c.status === 'In Progress').length}
           </span>
         </div>
-        <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
-          <span className="text-xs font-medium text-slate-500 block">Invited</span>
-          <span className="text-2xl font-bold text-blue-600 mt-1 block">
+        <div className="glass-card rounded-card p-4">
+          <span className="text-xs font-medium text-muted block">Invited</span>
+          <span className="text-2xl font-semibold text-brand mt-1 block">
             {(candidates || []).filter(c => c.status === 'Invited' || (!c.status && !c.overall_score && !c.overallScore)).length}
           </span>
         </div>
@@ -191,7 +191,7 @@ export const CandidateList = () => {
       {/* Filter & Search Toolbar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         {/* Status Filter Tabs */}
-        <div className="inline-flex p-1 bg-slate-100 rounded-lg border border-slate-200 space-x-1">
+        <div className="inline-flex p-1 bg-tint rounded-lg border border-line space-x-1">
           {[
             { id: 'ALL', label: 'All' },
             { id: 'Completed', label: 'Evaluated' },
@@ -203,8 +203,8 @@ export const CandidateList = () => {
               onClick={() => setFilter(tab.id)}
               className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
                 filter === tab.id
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white/75 text-ink '
+                  : 'text-body hover:text-ink'
               }`}
             >
               {tab.label}
@@ -214,13 +214,13 @@ export const CandidateList = () => {
 
         {/* Candidate Search Box */}
         <div className="relative w-full sm:w-72">
-          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-3.5 h-3.5 text-muted absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search candidates by name, email, role..."
-            className="w-full bg-white border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600"
+            className="w-full glass-card rounded-control pl-8 pr-3 py-1.5 text-xs text-ink placeholder:text-muted focus:outline-none focus:border-brand"
           />
         </div>
       </div>
@@ -238,10 +238,10 @@ export const CandidateList = () => {
           onAction={() => setInviteModalOpen(true)}
         />
       ) : (
-        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
+        <div className="glass-card rounded-card overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              <thead className="bg-rail/60 border-b border-line text-[11px] font-semibold text-muted">
                 <tr>
                   <th className="px-5 py-3">Candidate</th>
                   <th className="px-5 py-3">Target Role</th>
@@ -251,21 +251,21 @@ export const CandidateList = () => {
                   <th className="px-5 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-line">
                 {filteredCandidates.map((cand) => {
                   const score = cand.overall_score ?? cand.overallScore;
                   const targetInterview = (interviews || []).find(i => i.id === (cand.interviewId || cand.interview_id));
                   const isEvaluated = cand.status === 'Completed' || cand.status === 'Evaluated' || score !== undefined;
 
                   return (
-                    <tr key={cand.id} className="hover:bg-slate-50/70 transition-colors">
+                    <tr key={cand.id} className="hover:bg-rail/70 transition-colors">
                       {/* Candidate Avatar & Details */}
                       <td className="px-5 py-3.5">
                         <div className="flex items-center space-x-3">
                           <Avatar name={cand.name} size="sm" />
                           <div className="flex flex-col min-w-0">
-                            <span className="font-semibold text-slate-900 truncate">{cand.name}</span>
-                            <span className="text-[11px] text-slate-500 truncate">{cand.email}</span>
+                            <span className="font-semibold text-ink truncate">{cand.name}</span>
+                            <span className="text-[11px] text-muted truncate">{cand.email}</span>
                           </div>
                         </div>
                       </td>
@@ -273,10 +273,10 @@ export const CandidateList = () => {
                       {/* Target Role & Assessment */}
                       <td className="px-5 py-3.5">
                         <div className="flex flex-col min-w-0">
-                          <span className="font-medium text-slate-900 truncate">
+                          <span className="font-medium text-ink truncate">
                             {cand.role || targetInterview?.jobRole || targetInterview?.title || 'General Engineering'}
                           </span>
-                          <span className="text-[11px] text-slate-500 truncate">
+                          <span className="text-[11px] text-muted truncate">
                             {targetInterview?.title || 'Standard Assessment'}
                           </span>
                         </div>
@@ -291,18 +291,18 @@ export const CandidateList = () => {
                       <td className="px-5 py-3.5">
                         {score !== undefined && score !== null ? (
                           <div className="flex items-center space-x-2">
-                            <span className="font-bold text-slate-900">{score}%</span>
-                            <div className="w-16 bg-slate-200 h-1.5 rounded-full overflow-hidden hidden md:block">
+                            <span className="font-semibold text-ink">{score}%</span>
+                            <div className="w-16 bg-line h-1.5 rounded-full overflow-hidden hidden md:block">
                               <div 
                                 className={`h-full rounded-full ${
-                                  score >= 75 ? 'bg-emerald-600' : score >= 60 ? 'bg-blue-600' : 'bg-amber-500'
+                                  score >= 75 ? 'bg-success' : score >= 60 ? 'bg-brand' : 'bg-warning'
                                 }`}
                                 style={{ width: `${score}%` }}
                               />
                             </div>
                           </div>
                         ) : (
-                          <span className="text-slate-400 font-medium">—</span>
+                          <span className="text-muted font-medium">—</span>
                         )}
                       </td>
 
@@ -323,7 +323,7 @@ export const CandidateList = () => {
                             View Report
                           </Button>
                         ) : (
-                          <span className="text-slate-400 text-[11px]">Awaiting assessment</span>
+                          <span className="text-muted text-[11px]">Awaiting assessment</span>
                         )}
                       </td>
                     </tr>
@@ -344,18 +344,18 @@ export const CandidateList = () => {
       >
         <form onSubmit={handleSubmit(handleInviteSubmit)} className="space-y-4 text-left">
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700 block">Full Name *</label>
+            <label className="text-xs font-semibold text-body block">Full Name *</label>
             <input
               type="text"
               placeholder="e.g. Jane Doe"
               {...register('name', { required: 'Candidate name is required.' })}
-              className="w-full bg-white border border-slate-200 rounded-md px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-600"
+              className="w-full bg-white/75 border border-line rounded-md px-3 py-2 text-xs text-ink focus:outline-none focus:border-brand"
             />
-            {errors.name && <span className="text-[11px] text-red-600 font-medium">{errors.name.message}</span>}
+            {errors.name && <span className="text-[11px] text-danger font-medium">{errors.name.message}</span>}
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700 block">Email Address *</label>
+            <label className="text-xs font-semibold text-body block">Email Address *</label>
             <input
               type="email"
               placeholder="e.g. jane.doe@example.com"
@@ -363,16 +363,16 @@ export const CandidateList = () => {
                 required: 'Candidate email is required.',
                 pattern: { value: /^\S+@\S+$/i, message: 'Please enter a valid email address.' }
               })}
-              className="w-full bg-white border border-slate-200 rounded-md px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-600"
+              className="w-full bg-white/75 border border-line rounded-md px-3 py-2 text-xs text-ink focus:outline-none focus:border-brand"
             />
-            {errors.email && <span className="text-[11px] text-red-600 font-medium">{errors.email.message}</span>}
+            {errors.email && <span className="text-[11px] text-danger font-medium">{errors.email.message}</span>}
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-700 block">Target Assessment Track *</label>
+            <label className="text-xs font-semibold text-body block">Target Assessment Track *</label>
             <select
               {...register('interviewId', { required: 'Please select an assessment track.' })}
-              className="w-full bg-white border border-slate-200 rounded-md px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-600"
+              className="w-full bg-white/75 border border-line rounded-md px-3 py-2 text-xs text-ink focus:outline-none focus:border-brand"
             >
               <option value="">Select assessment...</option>
               {activeInterviews.map((int) => (
@@ -381,10 +381,10 @@ export const CandidateList = () => {
                 </option>
               ))}
             </select>
-            {errors.interviewId && <span className="text-[11px] text-red-600 font-medium">{errors.interviewId.message}</span>}
+            {errors.interviewId && <span className="text-[11px] text-danger font-medium">{errors.interviewId.message}</span>}
           </div>
 
-          <div className="pt-3 border-t border-slate-100 flex items-center justify-end space-x-2">
+          <div className="pt-3 border-t border-line flex items-center justify-end space-x-2">
             <Button
               type="button"
               variant="outline"

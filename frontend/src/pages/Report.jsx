@@ -309,39 +309,39 @@ export const Report = () => {
       (score !== undefined && score !== null && score < 55)
     ) {
       return (
-        <span className="inline-flex items-center space-x-1.5 bg-red-50 text-red-800 border border-red-200 px-3 py-1 rounded-full text-xs font-semibold">
-          <XCircle className="w-3.5 h-3.5 text-red-600" />
+        <span className="inline-flex items-center space-x-1.5 bg-danger/10 text-danger border border-danger/25 px-3 py-1 rounded-full text-xs font-semibold">
+          <XCircle className="w-3.5 h-3.5 text-danger" />
           <span>Do Not Hire</span>
         </span>
       );
     }
     if (r.includes('STRONG HIRE') || (score >= 85 && !r.includes('RESERVATION'))) {
       return (
-        <span className="inline-flex items-center space-x-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1 rounded-full text-xs font-semibold">
-          <CheckCircle className="w-3.5 h-3.5 text-emerald-600" />
+        <span className="inline-flex items-center space-x-1.5 bg-success/10 text-success border border-success/25 px-3 py-1 rounded-full text-xs font-semibold">
+          <CheckCircle className="w-3.5 h-3.5 text-success" />
           <span>Strong Hire</span>
         </span>
       );
     }
     if (r.includes('RESERVATION') || (score >= 55 && score < 70)) {
       return (
-        <span className="inline-flex items-center space-x-1.5 bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1 rounded-full text-xs font-semibold">
-          <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
+        <span className="inline-flex items-center space-x-1.5 bg-warning/10 text-warning border border-warning/25 px-3 py-1 rounded-full text-xs font-semibold">
+          <AlertTriangle className="w-3.5 h-3.5 text-warning" />
           <span>Review Required</span>
         </span>
       );
     }
     if (r === 'HIRE' || (r.includes('HIRE') && !r.includes('NOT') && !r.includes('NO')) || score >= 70) {
       return (
-        <span className="inline-flex items-center space-x-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1 rounded-full text-xs font-semibold">
-          <Check className="w-3.5 h-3.5 text-emerald-600" />
+        <span className="inline-flex items-center space-x-1.5 bg-success/10 text-success border border-success/25 px-3 py-1 rounded-full text-xs font-semibold">
+          <Check className="w-3.5 h-3.5 text-success" />
           <span>Hire</span>
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center space-x-1.5 bg-red-50 text-red-800 border border-red-200 px-3 py-1 rounded-full text-xs font-semibold">
-        <XCircle className="w-3.5 h-3.5 text-red-600" />
+      <span className="inline-flex items-center space-x-1.5 bg-danger/10 text-danger border border-danger/25 px-3 py-1 rounded-full text-xs font-semibold">
+        <XCircle className="w-3.5 h-3.5 text-danger" />
         <span>Do Not Hire</span>
       </span>
     );
@@ -427,45 +427,45 @@ export const Report = () => {
   };
 
   return (
-    <div className="space-y-6 flex-1 flex flex-col text-left font-sans text-slate-900 pb-12 max-w-5xl mx-auto w-full">
+    <div className="space-y-6 flex-1 flex flex-col text-left font-sans text-ink pb-12 max-w-5xl mx-auto w-full">
       
       {/* Back Navigation Bar */}
       <div className="flex items-center justify-between select-none">
         <button
           onClick={() => navigate('/recruiter/candidates')}
-          className="inline-flex items-center space-x-1.5 text-xs font-medium text-slate-500 hover:text-slate-900 transition-colors"
+          className="inline-flex items-center space-x-1.5 text-xs font-medium text-muted hover:text-ink transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Candidate Directory</span>
         </button>
 
-        <div className="flex items-center space-x-2 text-xs text-slate-400">
+        <div className="flex items-center space-x-2 text-xs text-muted">
           <span>Candidate ID:</span>
-          <code className="bg-slate-100 px-2 py-0.5 rounded text-[11px] font-mono text-slate-700">{candidate?.id || id}</code>
+          <code className="bg-tint px-2 py-0.5 rounded text-[11px] font-mono text-body">{candidate?.id || id}</code>
         </div>
       </div>
 
       {/* 1. Executive Summary Dossier Card */}
-      <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-7 shadow-xs space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-100">
+      <div className="glass-card rounded-card p-6 sm:p-7 space-y-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-line">
           
           {/* Candidate Profile Info */}
           <div className="flex items-start sm:items-center space-x-4">
-            <Avatar name={candidateName} size="lg" className="w-14 h-14 text-base font-bold" />
+            <Avatar name={candidateName} size="lg" className="w-14 h-14 text-base font-semibold" />
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2.5">
-                <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">{candidateName}</h1>
+                <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-ink">{candidateName}</h1>
                 {getRecommendationPill(recommendation, overallScore)}
               </div>
-              <p className="text-xs sm:text-sm text-slate-500">
-                Target Role: <strong className="text-slate-800">{roleName}</strong> • {candidate?.email || 'Registered Candidate'}
+              <p className="text-xs sm:text-sm text-muted">
+                Target Role: <strong className="text-ink">{roleName}</strong> • {candidate?.email || 'Registered Candidate'}
               </p>
-              <div className="flex items-center space-x-2 text-[11px] text-slate-400 pt-0.5">
+              <div className="flex items-center space-x-2 text-[11px] text-muted pt-0.5">
                 <span>Standardized Technical Assessment</span>
                 <span>•</span>
                 <span>{questionAnalysis.length} Questions Evaluated</span>
                 <span>•</span>
-                <span className="text-blue-700 font-semibold bg-blue-50 border border-blue-200 px-2 py-0.5 rounded">
+                <span className="text-brand-deep font-semibold bg-tint-strong border border-brand/20 px-2 py-0.5 rounded">
                   {(() => {
                     const langObj = interview?.settings?.language || interview?.language;
                     const code = typeof langObj === 'object' ? langObj?.code : langObj;
@@ -477,7 +477,7 @@ export const Report = () => {
                   })()}
                 </span>
                 <span>•</span>
-                <span className="text-emerald-600 font-semibold flex items-center space-x-1">
+                <span className="text-success font-semibold flex items-center space-x-1">
                   <ShieldCheck className="w-3 h-3" />
                   <span>Proctor Audited</span>
                 </span>
@@ -485,28 +485,28 @@ export const Report = () => {
             </div>
           </div>
 
-          {/* Overall Score Badge */}
-          <div className="flex items-center space-x-4 bg-slate-50 border border-slate-200 p-4 rounded-xl shrink-0">
-            <div className="text-right">
-              <span className="text-[10px] uppercase font-bold tracking-wider text-slate-500 block">
-                Overall Score
-              </span>
-              <span className="text-2xl font-extrabold text-slate-900 leading-tight block">
-                {overallScore}%
-              </span>
-              <span className="text-[11px] text-slate-400">
-                Out of 100
-              </span>
+          {/* Overall Score Verdict Panel */}
+          <div className="bg-rail/70 border border-line p-4 rounded-xl shrink-0 min-w-[200px] space-y-2.5">
+            <div className="flex items-baseline justify-between gap-4">
+              <span className="text-xs font-medium text-muted">Overall Score</span>
+              <span className="text-xs font-mono text-muted tabular-nums">Pass ≥ 60%</span>
             </div>
-
-            <div className="w-12 h-12 rounded-full border-4 border-slate-200 flex items-center justify-center relative">
-              <div 
-                className={`w-12 h-12 rounded-full border-4 ${
-                  overallScore >= 75 ? 'border-emerald-600' : overallScore >= 60 ? 'border-blue-600' : 'border-amber-500'
-                } absolute -top-1 -left-1`}
-                style={{ clipPath: `polygon(0 0, 100% 0, 100% 100%, 0 100%)` }}
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-3xl font-medium text-ink leading-none tabular-nums">
+                {overallScore}
+              </span>
+              <span className="text-xs font-mono text-muted tabular-nums">/ 100</span>
+            </div>
+            <div className="relative h-2 w-full rounded-full bg-line overflow-visible">
+              <div
+                className={`h-full rounded-full ${overallScore >= 60 ? 'bg-brand' : 'bg-muted'}`}
+                style={{ width: `${Math.min(100, Math.max(0, overallScore))}%` }}
               />
-              <span className="text-xs font-bold text-slate-700">{overallScore}</span>
+              <span
+                className="absolute -top-1 bottom-[-4px] w-0.5 bg-brand-deep"
+                style={{ left: '60%' }}
+                title="Pass threshold: 60%"
+              />
             </div>
           </div>
 
@@ -514,8 +514,8 @@ export const Report = () => {
 
         {/* Executive Summary Statement */}
         <div className="space-y-1.5">
-          <span className="text-xs font-semibold text-slate-700 block">Executive Summary</span>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed bg-slate-50 border border-slate-200 p-4 rounded-lg">
+          <span className="text-xs font-semibold text-body block">Executive Summary</span>
+          <p className="text-xs sm:text-sm text-body leading-relaxed bg-rail/60 border border-line p-4 rounded-lg">
             {summaryText}
           </p>
         </div>
@@ -525,39 +525,36 @@ export const Report = () => {
       <div 
         ref={playerContainerRef}
         id="screen-recording-player"
-        className="bg-slate-950 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4 text-white relative overflow-hidden select-none"
+        className="glass-card rounded-panel p-5 sm:p-6 space-y-4 text-ink relative overflow-hidden select-none"
       >
-        {/* Subtle Ambient Studio Specular Glow */}
-        <div className="pointer-events-none absolute -top-32 -left-32 w-80 h-80 rounded-full bg-blue-600/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-32 -right-32 w-80 h-80 rounded-full bg-indigo-600/15 blur-3xl" />
 
         {/* Header & Stream Switcher */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/[0.08] relative z-10">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-line relative z-10">
           <div className="space-y-1">
             <div className="flex items-center space-x-2">
-              <div className="w-7 h-7 rounded-lg bg-blue-600/30 border border-blue-500/40 flex items-center justify-center text-blue-400">
+              <div className="w-7 h-7 rounded-lg bg-brand/30 border border-brand/40 flex items-center justify-center text-brand">
                 <Monitor className="w-4 h-4" />
               </div>
-              <h2 className="text-base font-bold text-white tracking-tight">
+              <h2 className="text-base font-semibold text-ink tracking-tight">
                 Assessment Screen & Session Recording
               </h2>
             </div>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-muted">
               Candidate display capture, real-time proctor integrity events, and evaluation audit records
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             {/* Stream View Tabs */}
-            <div className="flex items-center bg-white/[0.06] p-1 rounded-xl border border-white/[0.08]">
+            <div className="flex items-center bg-white/70 p-1 rounded-xl border border-line">
               <button
                 type="button"
                 data-testid="tab-screen"
                 onClick={() => setActiveStreamTab('screen')}
-                className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                   activeStreamTab === 'screen'
-                    ? 'bg-blue-600 text-white shadow-xs'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-brand text-white '
+                    : 'text-muted hover:text-ink'
                 }`}
               >
                 <Monitor className="w-3.5 h-3.5" />
@@ -568,10 +565,10 @@ export const Report = () => {
                 type="button"
                 data-testid="tab-webcam"
                 onClick={() => setActiveStreamTab('webcam')}
-                className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                   activeStreamTab === 'webcam'
-                    ? 'bg-blue-600 text-white shadow-xs'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-brand text-white '
+                    : 'text-muted hover:text-ink'
                 }`}
               >
                 <Video className="w-3.5 h-3.5" />
@@ -582,10 +579,10 @@ export const Report = () => {
                 type="button"
                 data-testid="tab-timeline"
                 onClick={() => setActiveStreamTab('timeline')}
-                className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                   activeStreamTab === 'timeline'
-                    ? 'bg-blue-600 text-white shadow-xs'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-brand text-white '
+                    : 'text-muted hover:text-ink'
                 }`}
               >
                 <Clock className="w-3.5 h-3.5" />
@@ -594,15 +591,15 @@ export const Report = () => {
             </div>
 
             {/* Verification Status Badge */}
-            <div className="hidden lg:flex items-center space-x-1.5 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-xl text-emerald-400 text-xs font-semibold">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <div className="hidden lg:flex items-center space-x-1.5 bg-success/10 border border-success/50 px-3 py-1.5 rounded-xl text-success text-xs font-semibold">
+              <span className="w-2 h-2 rounded-full bg-success" />
               <span>Proctored Assessment Record</span>
             </div>
           </div>
         </div>
 
         {/* Main Cinema View Canvas */}
-        <div className="relative aspect-video w-full bg-slate-900 rounded-xl overflow-hidden border border-white/[0.08] shadow-inner flex flex-col justify-between group">
+        <div className="relative aspect-video w-full bg-rail/70 rounded-xl overflow-hidden border border-line shadow-inner flex flex-col justify-between group">
           
           {/* TAB 1: SCREEN SHARE (PRIMARY DISPLAY) */}
           {activeStreamTab === 'screen' && (
@@ -628,13 +625,13 @@ export const Report = () => {
                   />
                 </div>
               ) : (
-                <div className="relative w-full h-full flex flex-col items-center justify-center p-8 bg-slate-950 text-slate-400 text-center space-y-3">
-                  <div className="w-12 h-12 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-slate-400">
+                <div className="relative w-full h-full flex flex-col items-center justify-center p-8 bg-white/60 text-muted text-center space-y-3">
+                  <div className="w-12 h-12 rounded-xl bg-white/70 border border-line flex items-center justify-center text-muted">
                     <Monitor className="w-6 h-6" />
                   </div>
                   <div className="space-y-1">
-                    <h4 className="text-sm font-semibold text-white">No Screen Recording Video File Archived</h4>
-                    <p className="text-xs text-slate-400 max-w-md">
+                    <h4 className="text-sm font-semibold text-ink">No Screen Recording Video File Archived</h4>
+                    <p className="text-xs text-muted max-w-md">
                       A screen recording was not captured for this candidate session. Candidate answers, code submissions, transcripts, and proctoring telemetry are detailed below.
                     </p>
                   </div>
@@ -645,43 +642,43 @@ export const Report = () => {
 
           {/* TAB 2: WEBCAM & PROCTOR FEED */}
           {activeStreamTab === 'webcam' && (
-            <div className="relative w-full h-full flex items-center justify-center bg-slate-950 p-6">
-              <div className="max-w-md w-full bg-slate-900 border border-white/10 rounded-2xl p-5 shadow-2xl space-y-4 text-center relative overflow-hidden">
-                <div className="relative w-28 h-28 mx-auto rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-blue-800 p-1 flex items-center justify-center shadow-lg border border-white/20">
-                  <Avatar name={candidateName} size="lg" className="w-full h-full text-2xl font-extrabold rounded-xl" />
-                  <div className="absolute -bottom-2 bg-emerald-500 text-slate-950 font-extrabold text-[10px] px-2.5 py-0.5 rounded-full shadow-xs flex items-center space-x-1">
+            <div className="relative w-full h-full flex items-center justify-center bg-rail/60 p-6">
+              <div className="max-w-md w-full bg-white/75 border border-line rounded-card p-5 shadow-float space-y-4 text-center relative overflow-hidden">
+                <div className="relative w-28 h-28 mx-auto rounded-2xl bg-brand p-1 flex items-center justify-center shadow-float border border-white/20">
+                  <Avatar name={candidateName} size="lg" className="w-full h-full text-2xl font-semibold rounded-xl" />
+                  <div className="absolute -bottom-2 bg-success text-ink font-semibold text-[10px] px-2.5 py-0.5 rounded-full flex items-center space-x-1">
                     <CheckCircle2 className="w-3 h-3" />
                     <span>RECORDED</span>
                   </div>
                 </div>
 
                 <div className="space-y-1">
-                  <h3 className="text-base font-bold text-white">{candidateName}</h3>
-                  <p className="text-xs text-slate-400">{roleName} • {candidate?.email || 'Verified Candidate'}</p>
+                  <h3 className="text-base font-semibold text-ink">{candidateName}</h3>
+                  <p className="text-xs text-muted">{roleName} • {candidate?.email || 'Verified Candidate'}</p>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2 text-left pt-2">
-                  <div className="p-2.5 bg-white/[0.04] rounded-xl border border-white/[0.06] space-y-0.5">
-                    <span className="text-[10px] text-slate-400 font-medium">Tab Switches Observed</span>
-                    <p className={`text-xs font-bold ${proctorSummary.tabHiddenCount > 0 ? 'text-amber-400' : 'text-emerald-400'}`}>
+                  <div className="p-2.5 bg-white/70 rounded-xl border border-line space-y-0.5">
+                    <span className="text-[10px] text-muted font-medium">Tab Switches Observed</span>
+                    <p className={`text-xs font-semibold ${proctorSummary.tabHiddenCount > 0 ? 'text-warning' : 'text-success'}`}>
                       {proctorSummary.tabHiddenCount ?? 0} {proctorSummary.tabHiddenCount === 1 ? 'Switch' : 'Switches'}
                     </p>
                   </div>
-                  <div className="p-2.5 bg-white/[0.04] rounded-xl border border-white/[0.06] space-y-0.5">
-                    <span className="text-[10px] text-slate-400 font-medium">Fullscreen Exits</span>
-                    <p className={`text-xs font-bold ${proctorSummary.fullscreenExits > 0 ? 'text-amber-400' : 'text-emerald-400'}`}>
+                  <div className="p-2.5 bg-white/70 rounded-xl border border-line space-y-0.5">
+                    <span className="text-[10px] text-muted font-medium">Fullscreen Exits</span>
+                    <p className={`text-xs font-semibold ${proctorSummary.fullscreenExits > 0 ? 'text-warning' : 'text-success'}`}>
                       {proctorSummary.fullscreenExits ?? 0} Exits
                     </p>
                   </div>
-                  <div className="p-2.5 bg-white/[0.04] rounded-xl border border-white/[0.06] space-y-0.5">
-                    <span className="text-[10px] text-slate-400 font-medium">Copy/Paste Violations</span>
-                    <p className="text-xs font-bold text-emerald-400">
+                  <div className="p-2.5 bg-white/70 rounded-xl border border-line space-y-0.5">
+                    <span className="text-[10px] text-muted font-medium">Copy/Paste Violations</span>
+                    <p className="text-xs font-semibold text-success">
                       {proctorSummary.copyAttempts ?? 0} Blocked
                     </p>
                   </div>
-                  <div className="p-2.5 bg-white/[0.04] rounded-xl border border-white/[0.06] space-y-0.5">
-                    <span className="text-[10px] text-slate-400 font-medium">Proctoring Telemetry</span>
-                    <p className="text-xs font-bold text-blue-400">
+                  <div className="p-2.5 bg-white/70 rounded-xl border border-line space-y-0.5">
+                    <span className="text-[10px] text-muted font-medium">Proctoring Telemetry</span>
+                    <p className="text-xs font-semibold text-brand">
                       {proctorEvents.length} Observations
                     </p>
                   </div>
@@ -692,17 +689,17 @@ export const Report = () => {
 
           {/* TAB 3: REAL INTEGRITY TIMELINE & PROCTOR EVENTS */}
           {activeStreamTab === 'timeline' && (
-            <div className="relative w-full h-full bg-slate-950 p-5 overflow-y-auto font-sans text-xs">
+            <div className="relative w-full h-full bg-white/60 p-5 overflow-y-auto font-sans text-xs">
               <div className="max-w-2xl mx-auto space-y-3">
-                <div className="flex items-center justify-between pb-2 border-b border-white/10">
+                <div className="flex items-center justify-between pb-2 border-b border-line">
                   <div>
-                    <span className="font-bold text-white text-sm">Real-time Proctor Integrity Log</span>
-                    <p className="text-[11px] text-slate-400">
+                    <span className="font-semibold text-ink text-sm">Real-time Proctor Integrity Log</span>
+                    <p className="text-[11px] text-muted">
                       {proctorEvents.length > 0 ? `${proctorEvents.length} security events logged during session` : 'Zero integrity violation events recorded'}
                     </p>
                   </div>
                   {proctorSummary.evidenceSummaryText && (
-                    <span className="text-[10px] font-medium text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded border border-amber-400/20">
+                    <span className="text-[10px] font-medium text-warning bg-warning/10 px-2 py-0.5 rounded border border-warning/20">
                       {proctorSummary.evidenceSummaryText}
                     </span>
                   )}
@@ -727,12 +724,12 @@ export const Report = () => {
 
                       return (
                         <div key={idx} className={`flex items-start space-x-3 p-2.5 rounded-xl border ${
-                          isViolation ? 'bg-amber-950/20 border-amber-500/30' : 'bg-white/[0.03] border-white/[0.06]'
+                          isViolation ? 'bg-warning/10 border-warning/50' : 'bg-white/70 border-line'
                         }`}>
-                          <span className="font-mono text-blue-400 font-semibold text-[11px] shrink-0 mt-0.5">{formattedTime}</span>
+                          <span className="font-mono text-brand font-semibold text-[11px] shrink-0 mt-0.5">{formattedTime}</span>
                           <div className="space-y-0.5 flex-1">
-                            <p className="font-semibold text-white text-xs">{eventTitle}</p>
-                            <p className="text-slate-400 text-[11px]">{eventDesc}</p>
+                            <p className="font-semibold text-ink text-xs">{eventTitle}</p>
+                            <p className="text-muted text-[11px]">{eventDesc}</p>
                           </div>
                           <Badge variant={isViolation ? "warning" : "secondary"} size="xs">
                             {evt.eventType}
@@ -742,10 +739,10 @@ export const Report = () => {
                     })}
                   </div>
                 ) : (
-                  <div className="p-8 text-center text-slate-400 space-y-2 bg-white/[0.02] rounded-xl border border-white/[0.06]">
-                    <ShieldCheck className="w-8 h-8 text-emerald-400 mx-auto" />
-                    <h4 className="text-sm font-semibold text-white">Continuous Proctor Active — No Violations</h4>
-                    <p className="text-xs text-slate-400 max-w-md mx-auto">
+                  <div className="p-8 text-center text-muted space-y-2 bg-white/70 rounded-xl border border-line">
+                    <ShieldCheck className="w-8 h-8 text-success mx-auto" />
+                    <h4 className="text-sm font-semibold text-ink">Continuous Proctor Active — No Violations</h4>
+                    <p className="text-xs text-muted max-w-md mx-auto">
                       Candidate remained in fullscreen mode on the assessment window throughout the session with zero tab switches and zero unauthorized attempts.
                     </p>
                   </div>
@@ -761,11 +758,11 @@ export const Report = () => {
           <div className="flex items-center space-x-2">
             {allAvailableRecordings.length > 0 ? (
               <div className="flex items-center space-x-2">
-                <span className="text-slate-400 text-[11px]">Available Recordings:</span>
+                <span className="text-muted text-[11px]">Available Recordings:</span>
                 <select
                   value={selectedRecordingUrl || primaryRecordingUrl || ''}
                   onChange={(e) => setSelectedRecordingUrl(e.target.value)}
-                  className="bg-slate-900 border border-slate-700 text-slate-200 rounded-lg px-2.5 py-1 text-xs focus:outline-none"
+                  className="glass-card text-ink rounded-lg px-2.5 py-1 text-xs focus:outline-none"
                 >
                   {allAvailableRecordings.map((rec, rIdx) => (
                     <option key={rec.id || rIdx} value={rec.publicUrl}>
@@ -775,7 +772,7 @@ export const Report = () => {
                 </select>
               </div>
             ) : (
-              <span className="text-slate-500 text-[11px]">No external video files uploaded.</span>
+              <span className="text-muted text-[11px]">No external video files uploaded.</span>
             )}
           </div>
 
@@ -784,10 +781,10 @@ export const Report = () => {
               <button
                 type="button"
                 onClick={handleDownloadRecording}
-                className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.08] text-xs text-slate-300 hover:text-white transition-colors"
+                className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-white/70 hover:bg-tint border border-line text-xs text-muted hover:text-ink transition-colors"
                 title="Download Recording File"
               >
-                <Download className="w-3.5 h-3.5 text-emerald-400" />
+                <Download className="w-3.5 h-3.5 text-success" />
                 <span>Export Media File</span>
               </button>
             )}
@@ -795,10 +792,10 @@ export const Report = () => {
             <button
               type="button"
               onClick={handleCopyVerificationHash}
-              className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.08] text-xs text-slate-300 hover:text-white transition-colors"
+              className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-white/70 hover:bg-tint border border-line text-xs text-muted hover:text-ink transition-colors"
               title="Copy Session Verification Hash"
             >
-              <Copy className="w-3.5 h-3.5 text-blue-400" />
+              <Copy className="w-3.5 h-3.5 text-brand" />
               <span className="hidden sm:inline">Verification Hash</span>
             </button>
           </div>
@@ -806,27 +803,27 @@ export const Report = () => {
       </div>
 
       {/* 3. Competency Breakdown Grid */}
-      <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-4">
-        <h2 className="text-sm font-semibold text-slate-900">Core Competency Breakdown</h2>
+      <div className="glass-card rounded-card p-6 space-y-4">
+        <h2 className="text-sm font-semibold text-ink">Core Competency Breakdown</h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {competencies.map((comp, idx) => (
-            <div key={idx} className="bg-slate-50 border border-slate-200 p-4 rounded-lg space-y-2">
+            <div key={idx} className="bg-rail/60 border border-line p-4 rounded-lg space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-900">{comp.label}</span>
-                <span className="text-xs font-bold text-slate-900">{comp.score}%</span>
+                <span className="text-xs font-semibold text-ink">{comp.label}</span>
+                <span className="text-xs font-semibold text-ink">{comp.score}%</span>
               </div>
               
-              <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+              <div className="w-full bg-line h-1.5 rounded-full overflow-hidden">
                 <div 
                   className={`h-full rounded-full ${
-                    comp.score >= 80 ? 'bg-emerald-600' : comp.score >= 60 ? 'bg-blue-600' : 'bg-amber-500'
+                    comp.score >= 80 ? 'bg-success' : comp.score >= 60 ? 'bg-brand' : 'bg-warning'
                   }`}
                   style={{ width: `${Math.min(100, Math.max(0, comp.score))}%` }}
                 />
               </div>
 
-              <p className="text-[11px] text-slate-500">{comp.desc}</p>
+              <p className="text-[11px] text-muted">{comp.desc}</p>
             </div>
           ))}
         </div>
@@ -835,15 +832,15 @@ export const Report = () => {
       {/* 4. Strengths & Development Areas */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {/* Identified Strengths */}
-        <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-3">
-          <div className="flex items-center space-x-2 text-slate-900 font-semibold text-xs">
-            <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" />
+        <div className="glass-card rounded-card p-5 space-y-3">
+          <div className="flex items-center space-x-2 text-ink font-semibold text-xs">
+            <CheckCircle className="w-4 h-4 text-success shrink-0" />
             <span>Key Strengths</span>
           </div>
-          <ul className="space-y-2 text-xs text-slate-600">
+          <ul className="space-y-2 text-xs text-body">
             {strengthsList.map((item, idx) => (
               <li key={idx} className="flex items-start space-x-2">
-                <span className="text-emerald-600 font-bold">•</span>
+                <span className="text-success font-semibold">•</span>
                 <span>{item}</span>
               </li>
             ))}
@@ -851,15 +848,15 @@ export const Report = () => {
         </div>
 
         {/* Development Areas */}
-        <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-3">
-          <div className="flex items-center space-x-2 text-slate-900 font-semibold text-xs">
-            <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
+        <div className="glass-card rounded-card p-5 space-y-3">
+          <div className="flex items-center space-x-2 text-ink font-semibold text-xs">
+            <AlertCircle className="w-4 h-4 text-warning shrink-0" />
             <span>Development Areas</span>
           </div>
-          <ul className="space-y-2 text-xs text-slate-600">
+          <ul className="space-y-2 text-xs text-body">
             {weaknessesList.map((item, idx) => (
               <li key={idx} className="flex items-start space-x-2">
-                <span className="text-amber-600 font-bold">•</span>
+                <span className="text-warning font-semibold">•</span>
                 <span>{item}</span>
               </li>
             ))}
@@ -868,11 +865,11 @@ export const Report = () => {
       </div>
 
       {/* 5. Question-by-Question Evaluation Evidence */}
-      <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+      <div className="glass-card rounded-card p-6 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-line">
           <div>
-            <h2 className="text-sm font-semibold text-slate-900">Question Evaluation Evidence</h2>
-            <span className="text-xs text-slate-500">Review individual candidate responses and recorded media</span>
+            <h2 className="text-sm font-semibold text-ink">Question Evaluation Evidence</h2>
+            <span className="text-xs text-muted">Review individual candidate responses and recorded media</span>
           </div>
 
           {/* Question Selector Tabs */}
@@ -883,8 +880,8 @@ export const Report = () => {
                 onClick={() => setActiveQuestionIdx(idx)}
                 className={`w-7 h-7 rounded-md text-xs font-semibold transition-colors ${
                   activeQuestionIdx === idx
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    ? 'bg-brand text-white'
+                    : 'bg-tint text-body hover:bg-line'
                 }`}
               >
                 Q{idx + 1}
@@ -895,18 +892,18 @@ export const Report = () => {
 
         {/* Selected Question Details */}
         <div className="space-y-4">
-          <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-1">
+          <div className="p-4 bg-rail/60 border border-line rounded-lg space-y-1">
             <div className="flex items-center space-x-2">
-              <span className="text-xs font-bold text-blue-600">Question {activeQuestionIdx + 1}</span>
+              <span className="text-xs font-semibold text-brand">Question {activeQuestionIdx + 1}</span>
               <Badge variant="secondary" size="xs">{activeQuestion.category || 'Technical'}</Badge>
             </div>
-            <p className="text-sm font-semibold text-slate-900 leading-snug">{activeQuestion.text}</p>
+            <p className="text-sm font-semibold text-ink leading-snug">{activeQuestion.text}</p>
           </div>
 
           {/* Candidate Response Transcript */}
           <div className="space-y-1.5">
-            <span className="text-xs font-semibold text-slate-700 block">Candidate Response Transcript</span>
-            <div className="p-4 bg-white border border-slate-200 rounded-lg text-xs text-slate-700 leading-relaxed font-mono whitespace-pre-wrap max-h-48 overflow-y-auto">
+            <span className="text-xs font-semibold text-body block">Candidate Response Transcript</span>
+            <div className="p-4 glass-card rounded-control text-xs text-body leading-relaxed font-mono whitespace-pre-wrap max-h-48 overflow-y-auto">
               "{activeTranscript}"
             </div>
           </div>
@@ -915,12 +912,12 @@ export const Report = () => {
           {activeQuestion.code && (
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-700">Code Submission</span>
-                <span className="text-[10px] font-mono font-semibold text-blue-600 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded">
+                <span className="text-xs font-semibold text-body">Code Submission</span>
+                <span className="text-[10px] font-mono font-semibold text-brand bg-tint-strong border border-brand/20 px-2 py-0.5 rounded">
                   {activeQuestion.language || 'javascript'}
                 </span>
               </div>
-              <div className="p-4 bg-slate-950 border border-slate-800 rounded-lg text-xs text-slate-200 font-mono leading-relaxed max-h-60 overflow-y-auto">
+              <div className="p-4 glass-card rounded-lg text-xs text-ink font-mono leading-relaxed max-h-60 overflow-y-auto">
                 <pre>{activeQuestion.code}</pre>
               </div>
             </div>
@@ -929,13 +926,13 @@ export const Report = () => {
           {/* Test Cases Outcomes (if present) */}
           {Array.isArray(activeQuestion.testCasesResult) && activeQuestion.testCasesResult.length > 0 && (
             <div className="space-y-2">
-              <span className="text-xs font-semibold text-slate-700 block">Automated Test Execution</span>
+              <span className="text-xs font-semibold text-body block">Automated Test Execution</span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {activeQuestion.testCasesResult.map((tc, tcIdx) => (
-                  <div key={tcIdx} className="p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs flex items-center justify-between">
+                  <div key={tcIdx} className="p-3 bg-rail/60 border border-line rounded-lg text-xs flex items-center justify-between">
                     <div>
-                      <p className="font-mono text-slate-800 font-medium">Input: {tc.input || 'N/A'}</p>
-                      <p className="font-mono text-slate-500 text-[11px]">Expected: {tc.expected || 'N/A'}</p>
+                      <p className="font-mono text-ink font-medium">Input: {tc.input || 'N/A'}</p>
+                      <p className="font-mono text-muted text-[11px]">Expected: {tc.expected || 'N/A'}</p>
                     </div>
                     <Badge variant={tc.passed ? 'success' : 'danger'} size="xs">
                       {tc.passed ? 'PASS' : 'FAIL'}
@@ -948,8 +945,8 @@ export const Report = () => {
 
           {/* Evaluator AI Feedback (if present) */}
           {activeQuestion.feedback && (
-            <div className="p-4 bg-blue-50/50 border border-blue-200 rounded-lg text-xs text-blue-900 space-y-1">
-              <span className="font-bold block text-blue-800">Evaluator Feedback</span>
+            <div className="p-4 bg-tint-strong/50 border border-brand/20 rounded-lg text-xs text-brand-deep space-y-1">
+              <span className="font-semibold block text-brand-deep">Evaluator Feedback</span>
               <p className="leading-relaxed">{activeQuestion.feedback}</p>
             </div>
           )}

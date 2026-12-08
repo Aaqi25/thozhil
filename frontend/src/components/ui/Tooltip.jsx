@@ -1,16 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-export const Tooltip = ({
-  content,
-  children,
-  position = 'top',
-  className = '',
-}) => {
+export const Tooltip = ({ content, children, position = 'top', className = '' }) => {
   const [active, setActive] = useState(false);
-
-  const showTip = () => setActive(true);
-  const hideTip = () => setActive(false);
 
   const positions = {
     top: 'bottom-full left-1/2 -translate-x-1/2 mb-2 origin-bottom',
@@ -22,20 +14,20 @@ export const Tooltip = ({
   return (
     <div
       className={`relative inline-block ${className}`}
-      onMouseEnter={showTip}
-      onMouseLeave={hideTip}
-      onFocus={showTip}
-      onBlur={hideTip}
+      onMouseEnter={() => setActive(true)}
+      onMouseLeave={() => setActive(false)}
+      onFocus={() => setActive(true)}
+      onBlur={() => setActive(false)}
     >
       {children}
       <AnimatePresence>
         {active && content && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            transition={{ duration: 0.15 }}
-            className={`absolute z-50 whitespace-nowrap bg-slate-900 text-white text-xs py-1.5 px-3.5 rounded-lg shadow-md pointer-events-none leading-normal ${positions[position]}`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.12 }}
+            className={`pointer-events-none absolute z-50 whitespace-nowrap rounded-lg border border-white/10 bg-ink px-3 py-1.5 text-xs leading-normal text-white shadow-float ${positions[position]}`}
           >
             {content}
           </motion.div>
@@ -44,3 +36,5 @@ export const Tooltip = ({
     </div>
   );
 };
+
+export default Tooltip;

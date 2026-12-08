@@ -2,27 +2,22 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 
-export const Breadcrumb = ({
-  items = [], // { label: string, path?: string }[]
-  className = '',
-}) => {
+export const Breadcrumb = ({ items = [], className = '' }) => {
   return (
-    <nav className={`flex items-center space-x-1 text-sm text-brandBody select-none ${className}`}>
+    <nav className={`flex select-none items-center gap-1 text-sm text-muted ${className}`}>
       {items.map((item, idx) => {
         const isLast = idx === items.length - 1;
-        
+
         return (
           <div key={idx} className="flex items-center">
-            {idx > 0 && <ChevronRight className="w-4 h-4 mx-1.5 text-gray-400 shrink-0" />}
-            
+            {idx > 0 && <ChevronRight className="mx-1 h-3.5 w-3.5 shrink-0 text-line" />}
+
             {isLast || !item.path ? (
-              <span className={`font-medium ${isLast ? 'text-brandHeading' : ''}`}>
-                {item.label}
-              </span>
+              <span className={`font-medium ${isLast ? 'text-ink' : ''}`}>{item.label}</span>
             ) : (
               <Link
                 to={item.path}
-                className="hover:text-brandHeading hover:underline transition-colors duration-150"
+                className="transition-colors duration-150 hover:text-brand-deep hover:underline"
               >
                 {item.label}
               </Link>
@@ -33,3 +28,5 @@ export const Breadcrumb = ({
     </nav>
   );
 };
+
+export default Breadcrumb;
